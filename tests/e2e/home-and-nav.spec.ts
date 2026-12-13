@@ -15,6 +15,13 @@ test("home page smoke test", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Home" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Announcements" })).toBeVisible();
   await expect(page.locator('iframe[src*="youtube.com"]')).toBeAttached();
+  // Home photos live in assets/ and go through Blowfish figure processing:
+  // lazy loading, responsive srcset, and intrinsic width/height (CLS).
+  const firstPhoto = page.locator("figure img").first();
+  await expect(firstPhoto).toHaveAttribute("loading", "lazy");
+  await expect(firstPhoto).toHaveAttribute("srcset", /800w/);
+  await expect(firstPhoto).toHaveAttribute("width", /^\d+$/);
+  await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
   const currentSponsors = page
     .getByText("2026-2027 Sponsors:")
