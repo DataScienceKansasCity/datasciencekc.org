@@ -24,7 +24,10 @@ disableTextInHeader = false
 
 # defaultBackgroundImage = "IMAGE.jpg" # used as default for background images
 # defaultFeaturedImage = "IMAGE.jpg" # used as default for featured images in all articles
-defaultSocialImage = "/img/dskc_logo.png" # used as default for social media sharing (Open Graph and Twitter)
+# Social share image (Open Graph / Twitter). Resolved via resources.Get, so the
+# file must exist under assets/; the identical copy under static/ is what gets
+# published at the URL. Keep both in sync.
+defaultSocialImage = "/img/dskc-social.png" # used as default for social media sharing (Open Graph and Twitter)
 
 # highlightCurrentMenuArea = true
 # smartTOC = true

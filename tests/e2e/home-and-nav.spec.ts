@@ -4,6 +4,19 @@ test("home page smoke test", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle(/Data Science Kansas City/i);
+  // Social share metadata must reference the social card, and the card must
+  // actually be served: the assets/ copy feeds resources.Get (tag rendering)
+  // while the static/ copy is what gets published at the URL.
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /\/img\/dskc-social\.png$/
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    "content",
+    /\/img\/dskc-social\.png$/
+  );
+  const socialCard = await page.request.get("/img/dskc-social.png");
+  expect(socialCard.status()).toBe(200);
   await expect(
     page.getByText("Connecting, Learning, and Growing Together in the Heart of America")
   ).toBeVisible();
