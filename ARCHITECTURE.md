@@ -154,7 +154,7 @@ This repository is configured for GitHub Pages deployment:
 
 1. Push changes to the `main` branch
 2. GitHub Actions will automatically build and deploy the site
-3. The site will be available at `https://datasciencekansascity.github.io`
+3. The site will be available at `https://datasciencekc.org` (GitHub Pages serves the custom domain)
 
 ### Manual Deployment
 
