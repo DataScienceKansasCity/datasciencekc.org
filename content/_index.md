@@ -1,5 +1,5 @@
 ---
-title: "Data Science Kansas City"
+title: "Data Science Kansas City | Meetup for the Data Community"
 description: "Meetup group in Kansas City fostering collaboration and growth for data professionals."
 hideTitle: true
 ---
