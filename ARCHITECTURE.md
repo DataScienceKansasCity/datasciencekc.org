@@ -15,6 +15,8 @@ Technical documentation for the Data Science Kansas City website built with Hugo
 - **CSS/HTML** - Styling and structure
 - **Git** - Version control
 
+Build tool versions (Hugo, Dart Sass) are single-sourced in [`versions.env`](versions.env): both GitHub workflows and the Netlify preview build read from it, and Renovate opens PRs to keep it current.
+
 ## 📁 Project Structure
 
 ```
