@@ -1,0 +1,49 @@
+// Renovate configuration for datasciencekc.org.
+// Docs: https://docs.renovatebot.com/configuration-options/
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+
+  // Supply-chain cooldown: don't propose a release until it has been
+  // available for 14 days, so withdrawn or broken/malicious releases are
+  // unlikely to ever reach us.
+  minimumReleaseAge: "14 days",
+
+  // Keep the repo quiet: open PRs only when something actually needs an
+  // update; no always-updated "Dependency Dashboard" issue.
+  dependencyDashboard: false,
+
+  // Dependency PRs are reviewed and merged by a human after CI is green
+  // (no automerge).
+  reviewers: ["bdice"],
+  labels: ["dependencies"],
+
+  // Kansas City time, checked once a week.
+  timezone: "America/Chicago",
+  schedule: ["before 6am on monday"],
+
+  // Keep the build tool versions in versions.env current. That file is the
+  // single source of truth consumed by both GitHub workflows and
+  // scripts/netlify-build.sh. (GitHub Action pins in the workflow files and
+  // npm dependencies in package.json are handled by Renovate's built-in
+  // managers - no regex needed.)
+  regexManagers: [
+    {
+      description: "Hugo version in versions.env",
+      fileMatch: ["^versions\\.env$"],
+      matchStrings: ["HUGO_VERSION=(?<currentValue>[0-9.]+)"],
+      depNameTemplate: "github.com/gohugoio/hugo",
+      datasourceTemplate: "go",
+      // Go module tags carry a leading v (v0.148.0); strip it so fetched
+      // versions compare against the unpinned value in versions.env.
+      extractVersionTemplate: "^v(?<version>.*)$",
+    },
+    {
+      description: "Dart Sass version in versions.env",
+      fileMatch: ["^versions\\.env$"],
+      matchStrings: ["DART_SASS_VERSION=(?<currentValue>[0-9.]+)"],
+      depNameTemplate: "sass",
+      datasourceTemplate: "npm",
+    },
+  ],
+}
