@@ -120,16 +120,20 @@ The site uses the [Blowfish](https://blowfish.page/) theme, pinned as a git
 submodule under `themes/blowfish/`. Site-specific customizations live in the
 project's `layouts/` directory, which takes precedence over theme templates.
 
-Two theme templates are currently vendored into `layouts/` with small local
-diffs (each file carries a re-sync note in its header):
+One theme template is currently vendored into `layouts/` with a small local
+diff (the file carries a re-sync note in its header):
 
-- `layouts/partials/head.html` — the home `<title>` uses the page's own
-  front-matter title so it can carry descriptive SEO text.
 - `layouts/_default/rss.xml` — the site-wide feed keeps the clean site title
   even when the home page has a longer descriptive title.
 
-When bumping the theme submodule, re-check these two files against the new
-theme version and re-apply the local diffs.
+When bumping the theme submodule, re-check this file against the new theme
+version and re-apply the local diff.
+
+Note: the home `<title>` element stays the site title for now. Blowfish
+hardcodes it (upstream `main` does too), and the front-matter title feeds
+`og:title` / `twitter:title` instead. A longer home `<title>` is deferred to
+upstream support for a page-level SEO title (open issue #3172 direction;
+upstream already honors `seoTitle` on subpages).
 
 ### Styling
 
