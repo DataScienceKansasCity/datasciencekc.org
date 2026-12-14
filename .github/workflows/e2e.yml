@@ -13,13 +13,15 @@ jobs:
   playwright:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      HUGO_VERSION: 0.148.0
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
+      - name: Load pinned tool versions
+        run: |
+          # Single source of truth: versions.env (Renovate keeps it current).
+          grep -Ev '^[[:space:]]*(#|$)' versions.env >> "$GITHUB_ENV"
 
       - name: Cache pre-commit environments
         uses: actions/cache@v6

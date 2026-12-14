@@ -13,8 +13,11 @@
 
 set -euo pipefail
 
-HUGO_VERSION="0.148.0" # keep in sync with .github/workflows/hugo.yaml
-SASS_VERSION="1.89.2"  # keep in sync with .github/workflows/hugo.yaml
+# Pinned tool versions come from the repo's single source of truth, which
+# the GitHub workflows consume too (see renovate.json5).
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=versions.env
+. "${repo_root}/versions.env"
 
 # --- Install pinned Hugo extended + Dart Sass into a temp dir ---------
 work_dir="$(mktemp -d)"
@@ -25,7 +28,7 @@ curl -fsSL \
   | tar -xz -C "$work_dir"
 
 curl -fsSL \
-  "https://github.com/sass/dart-sass/releases/download/${SASS_VERSION}/dart-sass-${SASS_VERSION}-linux-x64.tar.gz" \
+  "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" \
   | tar -xz -C "$work_dir"
 
 export PATH="${work_dir}:${work_dir}/dart-sass:${PATH}"
