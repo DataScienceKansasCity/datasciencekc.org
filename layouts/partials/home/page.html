@@ -84,7 +84,7 @@
   {{ end }}
 {{ end }}
 {{ if or (gt (len $upcomingEvents) 0) $showAnnouncement }}
-  <section class="mt-6 mb-12 grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <section class="mt-6 mb-12 grid grid-cols-1{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} sm:grid-cols-2{{ end }} gap-3">
     {{ if gt (len $upcomingEvents) 0 }}
       {{ $nextEvent := index $upcomingEvents 0 }}
       <div class="flex flex-col">
