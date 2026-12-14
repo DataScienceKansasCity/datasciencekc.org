@@ -47,5 +47,10 @@ for (const redirectCase of redirects) {
         "i"
       )
     );
+    // Redirect stubs should not be indexed; the robots meta keeps that
+    // explicit alongside the canonical-to-destination signal.
+    expect(html).toMatch(
+      /<meta[^>]*name\s*=\s*["']?robots["']?[^>]*content\s*=\s*["']?noindex/i
+    );
   });
 }
