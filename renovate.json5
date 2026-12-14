@@ -4,6 +4,13 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["config:recommended"],
 
+  // Supply-chain cooldown: don't propose a release until it has been
+  // available for 14 days, so withdrawn or broken/malicious releases are
+  // unlikely to ever reach us. Enforceable for every datasource we use -
+  // npm, go, and github-releases all publish release timestamps (verified
+  // against Renovate source + registry/proxy metadata, Dec 2026).
+  minimumReleaseAge: "14 days",
+
   // Keep the repo quiet: open PRs only when something actually needs an
   // update; no always-updated "Dependency Dashboard" issue.
   dependencyDashboard: false,
