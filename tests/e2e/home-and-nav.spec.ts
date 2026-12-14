@@ -51,6 +51,16 @@ test("home page smoke test", async ({ page }) => {
     "Burns & McDonnell — Partner"
   ]);
   await expect(page.getByText("Past sponsors include:")).toBeVisible();
+
+  // The calendar subscribe link lives in the always-visible "Get Involved"
+  // section (the Next Event box above it is feed-dependent, so this is the
+  // deterministic place to assert it).
+  const calendarSubscribe = page.getByRole("link", { name: /Subscribe to our event calendar/i });
+  await expect(calendarSubscribe).toBeVisible();
+  await expect(calendarSubscribe).toHaveAttribute(
+    "href",
+    "https://www.meetup.com/data-science-kc/events/ical/"
+  );
 });
 
 test("expired announcement is hidden from the home page", async ({ page }) => {

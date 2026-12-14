@@ -1,0 +1,3 @@
+{{ $url := site.Params.meetupIcalURL }}
+{{ $text := .Get 0 | default "Subscribe to our event calendar" }}
+<a href="{{ $url }}">{{ $text }}</a>

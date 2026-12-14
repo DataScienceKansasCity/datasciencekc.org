@@ -1,4 +1,4 @@
-{{ $meetupIcalURL := "https://www.meetup.com/data-science-kc/events/ical/" }}
+{{ $meetupIcalURL := site.Params.meetupIcalURL }}
 {{ $icalContent := "" }}
 {{ with try (resources.GetRemote $meetupIcalURL) }}
   {{ with .Err }}
