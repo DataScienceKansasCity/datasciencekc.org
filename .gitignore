@@ -5,3 +5,5 @@ public/
 node_modules/
 playwright-report/
 test-results/
+# Generated at build time by scripts/build_event_archive.py
+static/ical/

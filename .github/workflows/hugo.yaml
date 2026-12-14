@@ -73,6 +73,13 @@ jobs:
             hugo-
       - name: Configure Git
         run: git config core.quotepath false
+      - name: Build event archive feed
+        run: |
+          # Merges the Meetup iCal feed (upcoming) with the events-page payload
+          # (recent past events) into static/ical/dskc-events.ics. The script
+          # soft-fails per source; a total failure must not block the deploy.
+          python3 scripts/build_event_archive.py --output static/ical/dskc-events.ics || \
+            echo "::warning::Event archive build failed; deploying site without /ical/dskc-events.ics"
       - name: Build with Hugo
         run: |
           hugo \
