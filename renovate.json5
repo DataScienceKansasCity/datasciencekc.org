@@ -6,9 +6,7 @@
 
   // Supply-chain cooldown: don't propose a release until it has been
   // available for 14 days, so withdrawn or broken/malicious releases are
-  // unlikely to ever reach us. Enforceable for every datasource we use -
-  // npm, go, and github-releases all publish release timestamps (verified
-  // against Renovate source + registry/proxy metadata, Dec 2026).
+  // unlikely to ever reach us.
   minimumReleaseAge: "14 days",
 
   // Keep the repo quiet: open PRs only when something actually needs an
@@ -44,8 +42,6 @@
       description: "Dart Sass version in versions.env",
       fileMatch: ["^versions\\.env$"],
       matchStrings: ["DART_SASS_VERSION=(?<currentValue>[0-9.]+)"],
-      // Official Dart Sass publishes to npm as "sass" ("dart-sass" on npm
-      // is an unrelated, stale package - verified 2026-12).
       depNameTemplate: "sass",
       datasourceTemplate: "npm",
     },
