@@ -1,0 +1,24 @@
+# Netlify configuration — PR deploy previews only.
+#
+# Production hosting stays on GitHub Pages (.github/workflows/hugo.yaml).
+# This file is read only by Netlify and has no effect on GitHub Actions,
+# the live site, or CI. It exists so every pull request gets an automatic
+# deploy-preview URL (commented on the PR by Netlify).
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  publish = "public"
+  # The full recipe lives in scripts/netlify-build.sh: pinned Hugo extended
+  # + Dart Sass (Netlify's build image ships neither), per-deploy baseURL,
+  # and a noindex robots.txt for previews. Versions are kept in sync with
+  # .github/workflows/hugo.yaml (noted in the script).
+  command = "bash scripts/netlify-build.sh"
+
+# Keep Google Analytics out of non-production builds: Blowfish injects the
+# analytics partial only when hugo.IsProduction, and HUGO_ENVIRONMENT=preview
+# makes that false. Production deploys are untouched (GA stays on).
+[context.deploy-preview.environment]
+  HUGO_ENVIRONMENT = "preview"
+
+[context.branch-deploy.environment]
+  HUGO_ENVIRONMENT = "preview"
