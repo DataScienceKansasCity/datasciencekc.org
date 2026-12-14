@@ -8,12 +8,11 @@
 
 [build]
   publish = "public"
-  # Mirrors the GitHub Actions recipe: pinned Hugo extended + Dart Sass
-  # (Netlify's build image ships neither), baseURL taken from each deploy's
-  # own URL, and deploy previews get a noindex robots.txt so they are never
-  # indexed. The exact command was verified locally in both deploy-preview
-  # and production contexts (GA absent in previews, present in production).
-  command = 'set -e; HUGO_VER=0.148.0; SASS_VER=1.89.2; WORK=$(mktemp -d); curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VER}/hugo_extended_${HUGO_VER}_linux-amd64.tar.gz" | tar -xz -C "$WORK"; curl -fsSL "https://github.com/sass/dart-sass/releases/download/${SASS_VER}/dart-sass-${SASS_VER}-linux-x64.tar.gz" | tar -xz -C "$WORK"; export PATH="$WORK:$WORK/dart-sass:$PATH"; hugo --minify --gc --baseURL "${DEPLOY_PRIME_URL:-https://datasciencekc.org}"; if [ "$CONTEXT" = "deploy-preview" ]; then printf "User-agent: *\nDisallow: /\n" > public/robots.txt; fi'
+  # The full recipe lives in scripts/netlify-build.sh: pinned Hugo extended
+  # + Dart Sass (Netlify's build image ships neither), per-deploy baseURL,
+  # and a noindex robots.txt for previews. Versions are kept in sync with
+  # .github/workflows/hugo.yaml (noted in the script).
+  command = "bash scripts/netlify-build.sh"
 
 # Keep Google Analytics out of non-production builds: Blowfish injects the
 # analytics partial only when hugo.IsProduction, and HUGO_ENVIRONMENT=preview
