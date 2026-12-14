@@ -24,7 +24,14 @@ disableTextInHeader = false
 
 # defaultBackgroundImage = "IMAGE.jpg" # used as default for background images
 # defaultFeaturedImage = "IMAGE.jpg" # used as default for featured images in all articles
-defaultSocialImage = "/img/dskc_logo.png" # used as default for social media sharing (Open Graph and Twitter)
+# Social share image (Open Graph / Twitter). Resolved via resources.Get, so the
+# file must exist under assets/; the identical copy under static/ is what gets
+# published at the URL. Keep both in sync.
+# Site-wide social share card (Open Graph + Twitter). Hugo's internal SEO
+# templates resolve this through their get-page-images fallback, which feeds
+# og:image / twitter:image and switches twitter:card to summary_large_image.
+# Individual pages can override it with their own `images` front matter.
+images = ["/img/dskc-social.png"]
 
 # highlightCurrentMenuArea = true
 # smartTOC = true

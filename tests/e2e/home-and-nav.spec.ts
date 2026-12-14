@@ -4,6 +4,26 @@ test("home page smoke test", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle(/Data Science Kansas City/i);
+  // Social share metadata must reference the social card, and the card must
+  // actually be served at its published URL. The tags come from the site-wide
+  // `images` param, which Hugo's internal SEO templates also use to pick the
+  // summary_large_image Twitter card; exactly one og:image guards against
+  // duplicate tags if a second mechanism is ever added.
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /\/img\/dskc-social\.png$/
+  );
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+    "content",
+    /\/img\/dskc-social\.png$/
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image"
+  );
+  const socialCard = await page.request.get("/img/dskc-social.png");
+  expect(socialCard.status()).toBe(200);
   await expect(
     page.getByText("Connecting, Learning, and Growing Together in the Heart of America")
   ).toBeVisible();
@@ -15,6 +35,13 @@ test("home page smoke test", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Home" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Announcements" })).toBeVisible();
   await expect(page.locator('iframe[src*="youtube.com"]')).toBeAttached();
+  // Home photos live in assets/ and go through Blowfish figure processing:
+  // lazy loading, responsive srcset, and intrinsic width/height (CLS).
+  const firstPhoto = page.locator("figure img").first();
+  await expect(firstPhoto).toHaveAttribute("loading", "lazy");
+  await expect(firstPhoto).toHaveAttribute("srcset", /800w/);
+  await expect(firstPhoto).toHaveAttribute("width", /^\d+$/);
+  await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
   const currentSponsors = page
     .getByText("2026-2027 Sponsors:")
