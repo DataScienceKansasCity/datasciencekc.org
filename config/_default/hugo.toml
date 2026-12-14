@@ -17,6 +17,11 @@ buildFuture = false
 
 enableEmoji = true
 
+# Meetup group iCal feed — single source of truth for calendar subscription
+# links (home partial Next Event box + Get Involved shortcode).
+[params]
+  meetupIcalURL = "https://www.meetup.com/data-science-kc/events/ical/"
+
 # Google Analytics (GA4) — measurement ID for the datasciencekc.org web stream
 [services]
   [services.googleAnalytics]

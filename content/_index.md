@@ -100,7 +100,7 @@ Data Science KC is proud to partner with [KC Digital Drive](https://www.kcdigita
 
 Visit our [Meetup page](/meetup) to join and stay updated on upcoming in-person events.
 
-Prefer a calendar? [Subscribe to our event calendar](https://www.meetup.com/data-science-kc/events/ical/) (iCal) and DSKC events will show up in Google Calendar, Apple Calendar, or Outlook.
+Prefer a calendar? {{< meetup-ical-link "Subscribe to our event calendar" >}} (iCal) and DSKC events will show up in Google Calendar, Apple Calendar, or Outlook.
 
 ### Connect Online
 
