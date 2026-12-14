@@ -116,11 +116,20 @@ Edit `content/_index.md` to modify the homepage content. The file uses standard 
 
 ### Themes
 
-The site uses Hugo's default theme. To customize:
+The site uses the [Blowfish](https://blowfish.page/) theme, pinned as a git
+submodule under `themes/blowfish/`. Site-specific customizations live in the
+project's `layouts/` directory, which takes precedence over theme templates.
 
-1. Create a new theme or modify an existing one
-2. Update the theme configuration in `config.toml`
-3. Customize layouts in `layouts/` directory
+Two theme templates are currently vendored into `layouts/` with small local
+diffs (each file carries a re-sync note in its header):
+
+- `layouts/partials/head.html` — the home `<title>` uses the page's own
+  front-matter title so it can carry descriptive SEO text.
+- `layouts/_default/rss.xml` — the site-wide feed keeps the clean site title
+  even when the home page has a longer descriptive title.
+
+When bumping the theme submodule, re-check these two files against the new
+theme version and re-apply the local diffs.
 
 ### Styling
 
