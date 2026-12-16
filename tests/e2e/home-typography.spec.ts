@@ -1,0 +1,65 @@
+import { expect, test } from "@playwright/test";
+
+// Bold conference typography concept: poster hero, topic marquee, and the
+// second-Thursday schedule band. All three are static (no feed dependency),
+// so these assertions are deterministic.
+
+test("poster hero shows the group identity and calls to action", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", {
+      level: 2,
+      name: "Data Science Kansas City",
+      exact: true
+    })
+  ).toBeVisible();
+  const hero = page.locator(".kc-hero");
+  await expect(hero.getByText("Est. 2013")).toBeVisible();
+  await expect(hero.getByText("~2,830 members")).toBeVisible();
+  await expect(hero.getByText("Free to attend")).toBeVisible();
+
+  const upcoming = hero.getByRole("link", { name: "See upcoming events" });
+  await expect(upcoming).toBeVisible();
+  await expect(upcoming).toHaveAttribute("href", "/meetup");
+  const slack = hero.getByRole("link", { name: "Join the Slack" });
+  await expect(slack).toBeVisible();
+  await expect(slack).toHaveAttribute("href", "/slack");
+});
+
+test("topic marquee lists topics and stays inside the page", async ({ page }) => {
+  await page.goto("/");
+
+  const marquee = page.getByTestId("topic-marquee");
+  await expect(marquee).toBeVisible();
+  await expect(marquee).toContainText("Python");
+  await expect(marquee).toContainText("Machine Learning");
+
+  // The scrolling track must not create horizontal overflow.
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth
+  }));
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth + 1);
+});
+
+test("marquee animation is disabled under prefers-reduced-motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const track = page.locator(".kc-marquee__track");
+  await expect(track).toBeVisible();
+  await expect(track).toHaveCSS("animation-name", "none");
+});
+
+test("schedule band states when and where the group meets", async ({ page }) => {
+  await page.goto("/");
+
+  const schedule = page.getByTestId("meeting-schedule");
+  await expect(schedule).toBeVisible();
+  await expect(schedule).toContainText("2nd");
+  await expect(schedule).toContainText("Thursday");
+  await expect(schedule).toContainText("6:00");
+  await expect(schedule).toContainText("Keystone Colab");
+  await expect(schedule).toContainText("Crossroads District");
+});
