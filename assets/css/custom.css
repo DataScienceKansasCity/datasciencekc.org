@@ -59,8 +59,12 @@
 }
 
 .dark {
-  /* After-hours jazz club: deep ink, warm cream type, gold accents. */
-  --color-neutral: 24, 28, 40;
+  /* After-hours jazz club: deep ink, warm cream type, gold accents.
+     NOTE: the base --color-neutral is Blowfish's light-mode page bg AND
+     its dark-mode text color (body uses bg-neutral / text-neutral-900 by
+     day and dark:bg-neutral-800 / dark:text-neutral by night), so the
+     dark value must stay light or all inherited text vanishes. */
+  --color-neutral: 236, 230, 216;
   --color-neutral-50: 248, 244, 234;
   --color-neutral-100: 232, 226, 212;
   --color-neutral-200: 210, 203, 188;
@@ -170,11 +174,13 @@ h4 {
 }
 
 .fj-band .fj-skyline {
-  fill: rgb(176, 156, 116);
+  /* Fountain-blue tint keeps the illustration inside the palette. */
+  fill: rgb(203, 222, 235);
 }
 
 .dark .fj-band .fj-skyline {
-  fill: rgb(94, 102, 130);
+  /* Lifted night slate so the silhouette holds against the ink page. */
+  fill: rgb(116, 126, 150);
 }
 
 .fj-band .fj-window {
@@ -237,8 +243,10 @@ h4 {
 }
 
 .fj-kicker {
-  font-family: var(--fj-font-head);
-  letter-spacing: 0.1em;
+  /* Heavy slab caps: the vintage-poster label voice. */
+  font-family: var(--fj-font-display);
+  font-weight: 400;
+  letter-spacing: 0.08em;
   margin-bottom: 0.625rem;
   color: rgb(var(--color-secondary-800));
 }
@@ -251,26 +259,19 @@ h4 {
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: rgb(var(--color-neutral-50));
-  /* Faint zine-paper dot texture. */
-  background-image: radial-gradient(
-    rgb(var(--color-neutral-300)) 0.5px,
-    transparent 0.6px
-  );
-  background-size: 9px 9px;
+  /* Card paper matches the page cream exactly: the punched notches
+     (filled with the page color) then read as clean border interruptions
+     instead of faint blobs on the card. Flat, no texture. */
+  background-color: rgb(var(--color-neutral));
   border: 2px solid rgb(170, 150, 112);
   border-radius: 0.75rem;
   box-shadow:
     0 1px 2px rgba(var(--color-neutral-900), 0.06),
-    0 8px 18px -10px rgba(var(--color-neutral-900), 0.22);
+    0 10px 20px -10px rgba(var(--color-neutral-900), 0.3);
 }
 
 .dark .fj-ticket {
   background-color: rgb(52, 57, 76);
-  background-image: radial-gradient(
-    rgb(62, 68, 88) 0.5px,
-    transparent 0.6px
-  );
   border-color: rgb(96, 103, 128);
   box-shadow:
     0 1px 2px rgba(var(--color-neutral-900), 0.5),
@@ -299,6 +300,8 @@ h4 {
 }
 
 .fj-date {
+  font-family: var(--fj-font-head);
+  font-weight: 500;
   color: rgb(var(--color-neutral-700));
 }
 
@@ -333,6 +336,12 @@ h4 {
   border-top-color: rgb(var(--color-secondary-600));
 }
 
+/* Punched notches show the page background: cream by day, ink by night. */
+.dark .fj-stub::before,
+.dark .fj-stub::after {
+  background: rgb(var(--color-neutral-800));
+}
+
 .fj-stub::before,
 .fj-stub::after {
   content: "";
@@ -348,10 +357,29 @@ h4 {
   top: -16px;
   left: -17px;
 }
-
 .fj-stub::after {
   top: -16px;
   right: -17px;
+}
+
+/* Narrow screens: larger notches so the tear-line ends read clearly
+   against the card edge (32px gaps get lost at ~340px card width). */
+@media (max-width: 639px) {
+  .fj-stub::before,
+  .fj-stub::after {
+    width: 40px;
+    height: 40px;
+  }
+
+  .fj-stub::before {
+    top: -20px;
+    left: -20px;
+  }
+
+  .fj-stub::after {
+    top: -20px;
+    right: -20px;
+  }
 }
 
 /* sm and up: vertical tear separating the stub column on the right. */
@@ -467,6 +495,43 @@ h4 {
 
 .dark .prose a {
   color: rgb(var(--color-primary-400));
+}
+
+/* ---------------------------------------------------------------- */
+/* Lower home content: poster dividers, framed media, slab captions  */
+/* ---------------------------------------------------------------- */
+
+/* Double poster rule, matching the masthead and footer framing. */
+.prose hr {
+  border-top: 4px double rgb(170, 150, 112);
+  margin: 2.5rem 0;
+}
+
+.dark .prose hr {
+  border-top-color: rgb(88, 95, 120);
+}
+
+/* Media (figures, embeds) gets the ticket-card treatment: rounded,
+   framed, softly shadowed. */
+.prose figure img,
+.prose iframe {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 0.75rem;
+  border: 2px solid rgb(170, 150, 112);
+  box-shadow: 0 8px 18px -10px rgba(var(--color-neutral-900), 0.25);
+}
+
+.dark .prose figure img,
+.dark .prose iframe {
+  border-color: rgb(96, 103, 128);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Captions in the heading slab (also exercises Zilla Slab 400). */
+.prose figcaption {
+  font-family: var(--fj-font-head);
 }
 
 /* Remove typography plugin line-length cap so prose can fill available width. */
