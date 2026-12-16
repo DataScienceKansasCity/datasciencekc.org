@@ -83,25 +83,94 @@
     {{ $showAnnouncement = now.Before $hideAfter }}
   {{ end }}
 {{ end }}
+
+{{/* Poster hero, topic marquee, and second-Thursday schedule band. */}}
+<section class="kc-hero">
+  <div class="kc-hero__text">
+    <p class="kc-hero__kicker">
+      <span class="kc-hero__kicker-item">Est. 2013 <span class="kc-hero__sep" aria-hidden="true">&#9670;</span></span>
+      <span class="kc-hero__kicker-item">~2,830 members <span class="kc-hero__sep" aria-hidden="true">&#9670;</span></span>
+      <span class="kc-hero__kicker-item">Free to attend</span>
+    </p>
+    <h2 class="kc-hero__title">
+      <span class="kc-hero__title-line">Data Science</span>
+      <span class="kc-hero__title-line kc-hero__title-line--accent">Kansas City</span>
+    </h2>
+    <p class="kc-hero__lede">
+      A monthly meetup for data professionals in the Kansas City metro.
+      Students to seasoned practitioners, all skill levels welcome.
+    </p>
+    <p class="kc-hero__actions">
+      <a class="kc-btn kc-btn--amber" href="/meetup">See upcoming events</a>
+      <a class="kc-btn kc-btn--outline" href="/slack">Join the Slack</a>
+    </p>
+  </div>
+  {{/* Stylized fountain mark — Kansas City, the City of Fountains. */}}
+  <div class="kc-hero__mark" aria-hidden="true">
+    <svg viewBox="0 0 120 128" role="presentation" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square">
+        <path d="M60 10v34" />
+        <path d="M26 30q0 32 34 32" />
+        <path d="M94 30q0 32-34 32" />
+        <path d="M60 62v22" />
+        <path d="M14 84h92" />
+      </g>
+      <path d="M28 96h64l-12 24H40Z" fill="currentColor" />
+    </svg>
+  </div>
+</section>
+
+{{ $topics := slice "Machine Learning" "Data Visualization" "Python" "R" "SQL" "LLMs" "NLP" "Computer Vision" "Data Engineering" "Statistical Analysis" }}
+<div class="kc-marquee" data-testid="topic-marquee">
+  <div class="kc-marquee__track">
+    <ul class="kc-marquee__list">
+      {{ range $topics }}
+        <li>{{ . }}<span class="kc-marquee__sep" aria-hidden="true">&#9670;</span></li>
+      {{ end }}
+    </ul>
+    <ul class="kc-marquee__list" aria-hidden="true">
+      {{ range $topics }}
+        <li>{{ . }}<span class="kc-marquee__sep" aria-hidden="true">&#9670;</span></li>
+      {{ end }}
+    </ul>
+  </div>
+</div>
+
+<section class="kc-schedule" data-testid="meeting-schedule" aria-label="When and where we meet">
+  <div class="kc-schedule__block kc-schedule__block--amber">
+    <span class="kc-schedule__big">2nd</span>
+    <span class="kc-schedule__label">Thursday &middot; every month</span>
+  </div>
+  <div class="kc-schedule__block kc-schedule__block--ink">
+    <span class="kc-schedule__big">6:00<span class="kc-schedule__unit">PM</span></span>
+    <span class="kc-schedule__label">Central Time</span>
+  </div>
+  <div class="kc-schedule__block kc-schedule__block--green">
+    <span class="kc-schedule__big kc-schedule__big--place">Keystone Colab</span>
+    <span class="kc-schedule__label">Crossroads District &middot; KC</span>
+  </div>
+</section>
+
 {{ if or (gt (len $upcomingEvents) 0) $showAnnouncement }}
-  <section class="mt-6 mb-12 grid grid-cols-1{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} sm:grid-cols-2{{ end }} gap-3">
+  <section class="kc-events{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} kc-events--two{{ end }}">
     {{ if gt (len $upcomingEvents) 0 }}
       {{ $nextEvent := index $upcomingEvents 0 }}
-      <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Next Event</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
+      <div class="kc-eventblock">
+        <div class="kc-eventblock__top">
+          <span class="kc-eventblock__number" aria-hidden="true"></span>
+          <h2 class="kc-eventblock__heading">Next Event</h2>
+        </div>
+        <div class="kc-eventblock__body">
+          <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer" class="kc-eventblock__title">
             {{ $nextEvent.title }}
           </a>
           {{ with $nextEvent.start }}
-            <p class="m-0 mt-2 text-sm text-neutral-600 dark:text-neutral-300">
+            <p class="kc-eventblock__meta">
               {{ . }}
             </p>
           {{ end }}
-          <div class="mt-4">
-            <a href="/meetup" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
-              See all events on Meetup
-            </a>
+          <div class="kc-eventblock__cta">
+            <a href="/meetup" class="kc-btn kc-btn--green">See all events on Meetup</a>
           </div>
         </div>
       </div>
@@ -109,16 +178,17 @@
 
     {{ if $showAnnouncement }}
       {{ $announcementPost := index $announcementPosts 0 }}
-      <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Announcements</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $announcementPost.RelPermalink }}" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
+      <div class="kc-eventblock">
+        <div class="kc-eventblock__top">
+          <span class="kc-eventblock__number" aria-hidden="true"></span>
+          <h2 class="kc-eventblock__heading">Announcements</h2>
+        </div>
+        <div class="kc-eventblock__body">
+          <a href="{{ $announcementPost.RelPermalink }}" class="kc-eventblock__title">
             {{ $announcementPost.Title | emojify }}
           </a>
-          <div class="mt-4">
-            <a href="{{ $announcementPost.RelPermalink }}" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
-              Read more
-            </a>
+          <div class="kc-eventblock__cta">
+            <a href="{{ $announcementPost.RelPermalink }}" class="kc-btn kc-btn--green">Read more</a>
           </div>
         </div>
       </div>
@@ -126,7 +196,7 @@
   </section>
 {{ end }}
 
-<article class="max-w-full prose dark:prose-invert">
+<article class="kc-home-prose max-w-full prose dark:prose-invert">
   {{ if not .Params.hideTitle }}
     {{ with .Title }}
       <header>

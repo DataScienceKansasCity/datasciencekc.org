@@ -31,3 +31,368 @@
 .prose {
   max-width: none;
 }
+
+/* ==========================================================================
+   Bold Conference Typography — home page concept
+   Poster-style color blocks in the site green plus a BBQ-amber accent.
+   All fixed color pairs below are checked for WCAG AA contrast:
+   - ink text on amber:        ~8.7:1
+   - white on green (700):     ~6.1:1
+   - white on ink:             ~15:1
+   - amber on ink:             ~8.9:1
+   ========================================================================== */
+:root {
+  --kc-ink: 12, 26, 18;
+  --kc-amber: 242, 169, 0;
+  --kc-amber-ink: 26, 20, 4;
+  --kc-amber-deep: 217, 151, 0;
+  --kc-green: 8, 112, 74;
+  --kc-green-deep: 6, 90, 60;
+  --kc-display: "Anton", "Arial Narrow", Impact, sans-serif;
+}
+
+/* Hero poster */
+.kc-hero {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  background: rgb(var(--kc-ink));
+  color: rgb(240, 244, 242);
+  padding: 2.5rem 1.5rem;
+}
+@media (min-width: 768px) {
+  .kc-hero {
+    grid-template-columns: 1fr auto;
+    padding: 3.5rem 3rem;
+  }
+}
+.kc-hero__kicker {
+  margin: 0;
+  color: rgb(var(--kc-amber));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+}
+.kc-hero__kicker-item {
+  white-space: nowrap;
+}
+.kc-hero__sep {
+  padding: 0 0.55em;
+}
+.kc-hero__title {
+  margin: 0.9rem 0 1.1rem;
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  font-size: clamp(2.9rem, 8.5vw, 5.75rem);
+}
+.kc-hero__title-line {
+  display: block;
+}
+.kc-hero__title-line--accent {
+  color: rgb(var(--kc-amber));
+}
+.kc-hero__lede {
+  margin: 0;
+  max-width: 46ch;
+  text-wrap: pretty;
+  color: rgb(228, 233, 230);
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+.kc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.6rem 0 0;
+}
+.kc-hero__mark {
+  justify-self: start;
+  color: rgb(var(--kc-amber));
+  border: 3px solid rgb(var(--kc-amber));
+  padding: 1.4rem;
+}
+.kc-hero__mark svg {
+  display: block;
+  width: 130px;
+  height: auto;
+}
+@media (min-width: 768px) {
+  .kc-hero__mark {
+    justify-self: center;
+    padding: 2rem;
+  }
+  .kc-hero__mark svg {
+    width: 225px;
+  }
+}
+
+/* Buttons */
+.kc-btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border: 3px solid transparent;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.kc-btn--amber {
+  background: rgb(var(--kc-amber));
+  border-color: rgb(var(--kc-amber));
+  color: rgb(var(--kc-amber-ink));
+}
+.kc-btn--amber:hover {
+  background: rgb(var(--kc-amber-deep));
+  border-color: rgb(var(--kc-amber-deep));
+}
+.kc-btn--outline {
+  background: transparent;
+  border-width: 2px;
+  border-color: rgb(228, 233, 230);
+  color: rgb(228, 233, 230);
+}
+.kc-btn--outline:hover {
+  background: rgb(240, 244, 242);
+  border-color: rgb(240, 244, 242);
+  color: rgb(var(--kc-ink));
+}
+.kc-btn--green {
+  background: rgb(var(--kc-green));
+  border-color: rgb(var(--kc-green));
+  color: rgb(255, 255, 255);
+}
+.kc-btn--green:hover {
+  background: rgb(var(--kc-green-deep));
+  border-color: rgb(var(--kc-green-deep));
+}
+
+/* Topic marquee — CSS-only scroll; static wrap under reduced motion */
+.kc-marquee {
+  margin-top: 1rem;
+  background: rgb(var(--kc-green));
+  color: rgb(255, 255, 255);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(0, 0, 0) 2.5%,
+    rgb(0, 0, 0) 97.5%,
+    transparent
+  );
+}
+.kc-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: kc-marquee-scroll 38s linear infinite;
+}
+.kc-marquee__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-marquee__list li {
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+.kc-marquee__sep {
+  color: rgb(var(--kc-amber));
+  padding-left: 1.8rem;
+  font-size: 0.85em;
+}
+@keyframes kc-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-marquee__track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .kc-marquee__list {
+    flex-wrap: wrap;
+  }
+  .kc-marquee__list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Second Thursday schedule band */
+.kc-schedule {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .kc-schedule {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.kc-schedule__block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.3rem 1.5rem;
+}
+.kc-schedule__label {
+  margin-top: auto;
+}
+.kc-schedule__block--amber {
+  background: rgb(var(--kc-amber));
+  color: rgb(var(--kc-amber-ink));
+}
+.kc-schedule__block--ink {
+  background: rgb(var(--kc-ink));
+  color: rgb(255, 255, 255);
+}
+.kc-schedule__block--green {
+  background: rgb(var(--kc-green-deep));
+  color: rgb(255, 255, 255);
+}
+.kc-schedule__big {
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  font-size: clamp(2.6rem, 6vw, 3.9rem);
+}
+.kc-schedule__big--place {
+  font-size: clamp(1.9rem, 4.2vw, 2.7rem);
+  line-height: 1.08;
+}
+.kc-schedule__unit {
+  font-size: 0.42em;
+  letter-spacing: 0.04em;
+}
+.kc-schedule__label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.8rem;
+}
+
+/* Event listings as big numbered blocks */
+.kc-events {
+  counter-reset: kc-eventblock;
+  margin-top: 2.75rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.kc-events--two {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .kc-events--two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.kc-eventblock {
+  counter-increment: kc-eventblock;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid rgb(var(--kc-ink));
+  background: rgb(var(--color-neutral-50));
+}
+.dark .kc-eventblock {
+  border-color: rgb(var(--color-neutral-500));
+  background: rgb(var(--color-neutral-800));
+}
+.kc-eventblock__top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 1rem 1.25rem 0;
+}
+.kc-eventblock__number::before {
+  content: counter(kc-eventblock, decimal-leading-zero);
+  font-family: var(--kc-display);
+  font-size: 3rem;
+  line-height: 1;
+  color: rgb(var(--kc-green));
+}
+.dark .kc-eventblock__number::before {
+  color: rgb(var(--kc-amber));
+}
+.kc-eventblock__heading {
+  margin: 0;
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.45rem;
+  color: rgb(var(--color-neutral-900));
+}
+.dark .kc-eventblock__heading {
+  color: rgb(var(--color-neutral));
+}
+.kc-eventblock__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.6rem 1.25rem 1.25rem;
+}
+.kc-eventblock__title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: rgb(var(--color-neutral-900));
+  text-decoration: none;
+}
+.dark .kc-eventblock__title {
+  color: rgb(var(--color-neutral));
+}
+.kc-eventblock__title:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(var(--kc-amber-deep));
+}
+.kc-eventblock__meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(var(--color-neutral-600));
+}
+.dark .kc-eventblock__meta {
+  color: rgb(var(--color-neutral-300));
+}
+.kc-eventblock__cta {
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+/* Focus visibility: amber on the ink hero, ink/amber elsewhere */
+.kc-hero a:focus-visible {
+  outline: 3px solid rgb(var(--kc-amber));
+  outline-offset: 2px;
+}
+.kc-eventblock a:focus-visible {
+  outline: 3px solid rgb(var(--kc-ink));
+  outline-offset: 2px;
+}
+.dark .kc-eventblock a:focus-visible {
+  outline-color: rgb(var(--kc-amber));
+}
+
+.kc-home-prose {
+  margin-top: 3rem;
+}
