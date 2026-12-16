@@ -84,7 +84,7 @@
   {{ end }}
 {{ end }}
 
-{{/* Poster hero, topic marquee, and second-Thursday schedule band. */}}
+{{/* Poster hero, topic marquee, and community values band. */}}
 <section class="kc-hero">
   <div class="kc-hero__text">
     <p class="kc-hero__kicker">
@@ -101,7 +101,7 @@
       Students to seasoned practitioners, all skill levels welcome.
     </p>
     <p class="kc-hero__actions">
-      <a class="kc-btn kc-btn--amber" href="/meetup">See upcoming events</a>
+      <a class="kc-btn kc-btn--bright" href="/meetup">See upcoming events</a>
       <a class="kc-btn kc-btn--outline" href="/slack">Join the Slack</a>
     </p>
   </div>
@@ -143,19 +143,26 @@
   </div>
 </div>
 
-<section class="kc-schedule" data-testid="meeting-schedule" aria-label="When and where we meet">
-  <div class="kc-schedule__block kc-schedule__block--amber">
-    <span class="kc-schedule__big">2nd</span>
-    <span class="kc-schedule__label">Thursday &middot; every month</span>
+{{/* Community values band. Deliberately does NOT assert a fixed cadence,
+     time, or venue: dates and locations are set per event, and the live
+     Next Event box (Meetup iCal) is the source of truth for specifics. */}}
+<section class="kc-values" data-testid="community-values" aria-label="What you get as a member">
+  <div class="kc-values__block kc-values__block--bright">
+    <span class="kc-values__big">Talks</span>
+    <span class="kc-values__label">Lightning talks &amp; showcases</span>
   </div>
-  <div class="kc-schedule__block kc-schedule__block--ink">
-    <span class="kc-schedule__big">6:00<span class="kc-schedule__unit">PM</span></span>
-    <span class="kc-schedule__label">Central Time</span>
+  <div class="kc-values__block kc-values__block--ink">
+    <span class="kc-values__big">Projects</span>
+    <span class="kc-values__label">Discussions &amp; demos</span>
   </div>
-  <div class="kc-schedule__block kc-schedule__block--green">
-    <span class="kc-schedule__big kc-schedule__big--place">Keystone Colab</span>
-    <span class="kc-schedule__label">Crossroads District &middot; KC</span>
+  <div class="kc-values__block kc-values__block--deep">
+    <span class="kc-values__big">Community</span>
+    <span class="kc-values__label">Networking at every event</span>
   </div>
+  <p class="kc-values__note">
+    Dates and locations vary by event.
+    <a href="/meetup">See what&rsquo;s next on Meetup</a>.
+  </p>
 </section>
 
 {{ if or (gt (len $upcomingEvents) 0) $showAnnouncement }}

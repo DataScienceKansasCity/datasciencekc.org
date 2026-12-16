@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // Bold conference typography concept: poster hero, topic marquee, and the
-// second-Thursday schedule band. All three are static (no feed dependency),
+// community values band. All three are static (no feed dependency),
 // so these assertions are deterministic.
 
 test("poster hero shows the group identity and calls to action", async ({ page }) => {
@@ -52,14 +52,17 @@ test("marquee animation is disabled under prefers-reduced-motion", async ({ page
   await expect(track).toHaveCSS("animation-name", "none");
 });
 
-test("schedule band states when and where the group meets", async ({ page }) => {
+test("values band states what members get without asserting a fixed schedule", async ({ page }) => {
   await page.goto("/");
 
-  const schedule = page.getByTestId("meeting-schedule");
-  await expect(schedule).toBeVisible();
-  await expect(schedule).toContainText("2nd");
-  await expect(schedule).toContainText("Thursday");
-  await expect(schedule).toContainText("6:00");
-  await expect(schedule).toContainText("Keystone Colab");
-  await expect(schedule).toContainText("Crossroads District");
+  const values = page.getByTestId("community-values");
+  await expect(values).toBeVisible();
+  await expect(values).toContainText("Talks");
+  await expect(values).toContainText("Projects");
+  await expect(values).toContainText("Community");
+  // Dates and locations are set per event; the band must not assert a
+  // fixed cadence, time, or venue as fact.
+  await expect(values).not.toContainText("Thursday");
+  await expect(values).not.toContainText("6:00");
+  await expect(values).not.toContainText("Keystone");
 });

@@ -34,20 +34,28 @@
 
 /* ==========================================================================
    Bold Conference Typography — home page concept
-   Poster-style color blocks in the site green plus a BBQ-amber accent.
-   All fixed color pairs below are checked for WCAG AA contrast:
-   - ink text on amber:        ~8.7:1
-   - white on green (700):     ~6.1:1
-   - white on ink:             ~15:1
-   - amber on ink:             ~8.9:1
+   Poster-style color blocks in the DSKC green identity: deep green ink,
+   bright primary green (the --color-primary-400 triplet), cream type, and
+   a deep-green support tone. Amber survives only as tiny diamond
+   separators in the topic marquee. All fixed pairs are checked for WCAG
+   AA contrast in both modes:
+   - ink text on green-400:    ~5.1:1
+   - cream text on ink:        ~16:1
+   - white on green-700:       ~6.1:1
+   - white on green-deep:      ~8.0:1
+   - green-400 on ink:         ~5.1:1
    ========================================================================== */
 :root {
   --kc-ink: 12, 26, 18;
-  --kc-amber: 242, 169, 0;
-  --kc-amber-ink: 26, 20, 4;
-  --kc-amber-deep: 217, 151, 0;
   --kc-green: 8, 112, 74;
   --kc-green-deep: 6, 90, 60;
+  /* Bright accent = site primary-400 triplet; hover lifts to 16,178,116 so
+     both states keep >= 4.5:1 against ink text. */
+  --kc-green-bright: 11, 156, 104;
+  --kc-green-bright-hover: 16, 178, 116;
+  --kc-cream: 240, 244, 242;
+  /* Tiny warm accent: marquee diamond separators only. */
+  --kc-ember: 242, 169, 0;
   --kc-display: "Anton", "Arial Narrow", Impact, sans-serif;
 }
 
@@ -69,7 +77,7 @@ html {
   margin-inline: calc(50% - 50vw);
   display: grid;
   background: rgb(var(--kc-ink));
-  color: rgb(240, 244, 242);
+  color: rgb(var(--kc-cream));
 }
 @media (min-width: 853px) {
   .kc-hero {
@@ -110,7 +118,7 @@ html {
   align-items: baseline;
   column-gap: 1.25rem;
   row-gap: 0.6rem;
-  color: rgb(var(--kc-amber));
+  color: rgb(var(--kc-cream));
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -121,6 +129,7 @@ html {
 }
 .kc-hero__sep {
   padding-left: 1.25rem;
+  color: rgb(var(--kc-green-bright));
 }
 @media (min-width: 853px) {
   .kc-hero__kicker {
@@ -140,13 +149,13 @@ html {
   display: block;
 }
 .kc-hero__title-line--accent {
-  color: rgb(var(--kc-amber));
+  color: rgb(var(--kc-green-bright));
 }
 .kc-hero__lede {
   margin: 0;
   max-width: 58ch;
   text-wrap: pretty;
-  color: rgb(240, 244, 242);
+  color: rgb(var(--kc-cream));
   font-size: 1.12rem;
   line-height: 1.55;
 }
@@ -156,15 +165,15 @@ html {
   gap: 0.75rem;
   margin: 2.1rem 0 0;
 }
-/* Fountain mark: a solid amber color-block. On mobile it closes the poster
-   as a full-width strip; from md up it is a full-height right-hand slab that
-   counterweights the text column. */
+/* Fountain mark: a solid bright-green color-block. On mobile it closes the
+   poster as a full-width strip; from md up it is a full-height right-hand
+   slab that counterweights the text column. */
 .kc-hero__mark {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(var(--kc-amber));
-  color: rgb(var(--kc-amber-ink));
+  background: rgb(var(--kc-green-bright));
+  color: rgb(var(--kc-ink));
   padding: 1.5rem;
 }
 .kc-hero__mark svg {
@@ -193,24 +202,24 @@ html {
   text-decoration: none;
   transition: background-color 120ms ease, color 120ms ease;
 }
-.kc-btn--amber {
-  background: rgb(var(--kc-amber));
-  border-color: rgb(var(--kc-amber));
-  color: rgb(var(--kc-amber-ink));
+.kc-btn--bright {
+  background: rgb(var(--kc-green-bright));
+  border-color: rgb(var(--kc-green-bright));
+  color: rgb(var(--kc-ink));
 }
-.kc-btn--amber:hover {
-  background: rgb(var(--kc-amber-deep));
-  border-color: rgb(var(--kc-amber-deep));
+.kc-btn--bright:hover {
+  background: rgb(var(--kc-green-bright-hover));
+  border-color: rgb(var(--kc-green-bright-hover));
 }
 .kc-btn--outline {
   background: transparent;
   border-width: 3px;
-  border-color: rgb(240, 244, 242);
-  color: rgb(240, 244, 242);
+  border-color: rgb(var(--kc-cream));
+  color: rgb(var(--kc-cream));
 }
 .kc-btn--outline:hover {
-  background: rgb(240, 244, 242);
-  border-color: rgb(240, 244, 242);
+  background: rgb(var(--kc-cream));
+  border-color: rgb(var(--kc-cream));
   color: rgb(var(--kc-ink));
 }
 .kc-btn--green {
@@ -315,7 +324,7 @@ html {
   white-space: nowrap;
 }
 .kc-marquee__sep {
-  color: rgb(var(--kc-amber));
+  color: rgb(var(--kc-ember));
   padding-left: 1.8rem;
   font-size: 0.85em;
 }
@@ -341,21 +350,21 @@ html {
   }
 }
 
-/* Second Thursday schedule band */
-.kc-schedule {
+/* Community values band (poster rhythm, DSKC green palette) */
+.kc-values {
   margin-top: 1rem;
   display: grid;
   gap: 0.75rem;
 }
 @media (min-width: 640px) {
-  .kc-schedule {
+  .kc-values {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 /* One template for all three cards: identical padding, and the big type and
    caption centered as a unit with a fixed gap, so no card's baseline drifts
    relative to another. */
-.kc-schedule__block {
+.kc-values__block {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -363,38 +372,40 @@ html {
   padding: 1.5rem;
   min-height: 8.5rem;
 }
-.kc-schedule__block--amber {
-  background: rgb(var(--kc-amber));
-  color: rgb(var(--kc-amber-ink));
+.kc-values__block--bright {
+  background: rgb(var(--kc-green-bright));
+  color: rgb(var(--kc-ink));
 }
-.kc-schedule__block--ink {
+.kc-values__block--ink {
   background: rgb(var(--kc-ink));
-  color: rgb(255, 255, 255);
+  color: rgb(var(--kc-cream));
 }
-.kc-schedule__block--green {
+.kc-values__block--deep {
   background: rgb(var(--kc-green-deep));
   color: rgb(255, 255, 255);
 }
-.kc-schedule__big {
+.kc-values__big {
   font-family: var(--kc-display);
   font-weight: 400;
   text-transform: uppercase;
   line-height: 1;
   font-size: clamp(2.6rem, 6vw, 3.9rem);
 }
-.kc-schedule__big--place {
-  font-size: clamp(1.9rem, 4.2vw, 2.7rem);
-  line-height: 1.08;
-}
-.kc-schedule__unit {
-  font-size: 0.42em;
-  letter-spacing: 0.04em;
-}
-.kc-schedule__label {
+.kc-values__label {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   font-size: 0.8rem;
+}
+.kc-values__note {
+  margin: 0.9rem 0 0;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 0.9rem;
+  color: rgb(var(--color-neutral-700));
+}
+.dark .kc-values__note {
+  color: rgb(var(--color-neutral-300));
 }
 
 /* Event listings as big numbered blocks */
@@ -437,7 +448,7 @@ html {
   color: rgb(var(--kc-green));
 }
 .dark .kc-eventblock__number::before {
-  color: rgb(var(--kc-amber));
+  color: rgb(var(--kc-green-bright));
 }
 .kc-eventblock__heading {
   margin: 0;
@@ -471,7 +482,7 @@ html {
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 4px;
-  text-decoration-color: rgb(var(--kc-amber-deep));
+  text-decoration-color: rgb(var(--kc-green));
 }
 .kc-eventblock__meta {
   margin: 0.55rem 0 0;
@@ -486,9 +497,9 @@ html {
   padding-top: 1.1rem;
 }
 
-/* Focus visibility: amber on the ink hero, ink/amber elsewhere */
+/* Focus visibility: bright green on the ink hero, ink/green elsewhere */
 .kc-hero a:focus-visible {
-  outline: 3px solid rgb(var(--kc-amber));
+  outline: 3px solid rgb(var(--kc-green-bright));
   outline-offset: 2px;
 }
 .kc-eventblock a:focus-visible {
@@ -496,7 +507,7 @@ html {
   outline-offset: 2px;
 }
 .dark .kc-eventblock a:focus-visible {
-  outline-color: rgb(var(--kc-amber));
+  outline-color: rgb(var(--kc-green-bright));
 }
 
 .kc-home-prose {
