@@ -83,6 +83,8 @@
     {{ $showAnnouncement = now.Before $hideAfter }}
   {{ end }}
 {{ end }}
+{{ partial "home/skyline-hero.html" . }}
+
 {{ if or (gt (len $upcomingEvents) 0) $showAnnouncement }}
   <section class="mt-6 mb-12 grid grid-cols-1{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} sm:grid-cols-2{{ end }} gap-3">
     {{ if gt (len $upcomingEvents) 0 }}
@@ -125,6 +127,8 @@
     {{ end }}
   </section>
 {{ end }}
+
+{{ partial "home/quick-facts.html" . }}
 
 <article class="max-w-full prose dark:prose-invert">
   {{ if not .Params.hideTitle }}
