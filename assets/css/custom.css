@@ -43,9 +43,10 @@
   --hero-bg-1: 6 18 14;
   --hero-bg-2: 9 27 21;
   --hero-ink: 247 249 248;
-  --hero-ink-muted: 209 224 217;
+  --hero-ink-muted: 224 235 229;
   --hero-accent: 52 211 153;
   --hero-accent-strong: 110 231 183;
+  --hero-label: 167 243 208;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -59,9 +60,10 @@
 }
 
 .home-hero-art {
+  /* Oversized so the slow drift never exposes a bare panel edge. */
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  inset: -16px;
+  z-index: -2;
   opacity: 0.85;
 }
 
@@ -71,13 +73,20 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    100deg,
-    rgb(var(--hero-bg-1)) 0%,
-    rgb(var(--hero-bg-1) / 0.96) 48%,
-    rgb(var(--hero-bg-1) / 0.55) 74%,
-    rgb(var(--hero-bg-1) / 0.15) 100%
-  );
+  background:
+    linear-gradient(
+      0deg,
+      rgb(var(--hero-bg-1) / 0.85) 0%,
+      rgb(var(--hero-bg-1) / 0.45) 12%,
+      transparent 26%
+    ),
+    linear-gradient(
+      100deg,
+      rgb(var(--hero-bg-1)) 0%,
+      rgb(var(--hero-bg-1) / 0.97) 52%,
+      rgb(var(--hero-bg-1) / 0.6) 76%,
+      rgb(var(--hero-bg-1) / 0.1) 100%
+    );
 }
 
 .hero-net {
@@ -112,6 +121,7 @@
 
 .home-hero-title {
   margin: 0;
+  text-wrap: balance;
   font-size: clamp(1.6rem, 3.4vw, 2.5rem);
   font-weight: 800;
   line-height: 1.15;
@@ -120,7 +130,8 @@
 }
 
 .home-hero-sub {
-  margin: 0.9rem 0 0;
+  margin: 1rem 0 0;
+  text-wrap: pretty;
   max-width: 34rem;
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   line-height: 1.6;
@@ -131,7 +142,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
 }
 
 .home-hero-btn {
@@ -156,7 +167,8 @@
 }
 
 .home-hero-btn-ghost {
-  border: 1px solid rgb(var(--hero-ink) / 0.4);
+  border: 1px solid rgb(var(--hero-ink) / 0.7);
+  background: rgb(var(--hero-ink) / 0.07);
   color: rgb(var(--hero-ink));
 }
 
@@ -168,10 +180,10 @@
 .home-hero-stats {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 2rem;
-  margin: 1.75rem 0 0;
-  padding-top: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 2.25rem 0 0;
+  padding-top: 1.75rem;
   border-top: 1px solid rgb(var(--hero-ink) / 0.16);
 }
 
@@ -181,13 +193,27 @@
   }
 }
 
+@media (max-width: 639px) {
+  .home-hero-stat {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .home-hero-stat dd {
+    margin: 0;
+    text-align: end;
+  }
+}
+
 .home-hero-stat dt {
   margin: 0;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgb(var(--hero-accent-strong));
+  color: rgb(var(--hero-label));
 }
 
 .home-hero-stat dd {
@@ -195,7 +221,25 @@
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.45;
+  text-wrap: balance;
   color: rgb(var(--hero-ink));
+}
+
+/* Desktop: hairline dividers make the four equal columns read as one grid. */
+@media (min-width: 640px) {
+  .home-hero-stats {
+    gap: 0;
+  }
+
+  .home-hero-stat {
+    padding-inline-start: 1.5rem;
+    border-inline-start: 1px solid rgb(var(--hero-ink) / 0.14);
+  }
+
+  .home-hero-stat:first-child {
+    padding-inline-start: 0;
+    border-inline-start: none;
+  }
 }
 
 /*
