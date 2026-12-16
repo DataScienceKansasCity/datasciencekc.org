@@ -2,8 +2,8 @@
      visualization. Composition rules:
        - desktop (lg+): two-column grid — copy left, a decorative "chart
          card" (rising bars + trendline) anchoring the upper right;
-       - the skyline band SVG keeps the sky strictly above the rooftops
-         (trendline/scatter y <= 150, every roof y >= 176);
+       - the trendline motif lives in ONE place: the chart card. The
+         skyline sky keeps only particles (scatter dots, beacons);
        - building tiers: faint flat silhouettes (backdrop), outlined
          dot-window buildings (front row), solid bar-chart towers (data);
        - the svg is cropped at the sides (preserveAspectRatio slice), so no
@@ -43,7 +43,7 @@
           <rect x="224" y="76" width="30" height="104"></rect>
           <rect x="270" y="56" width="30" height="124"></rect>
         </g>
-        <path class="dskc-art-trend" d="M55,112 L101,96 L147,104 L193,76 L239,60 L285,40"
+        <path class="dskc-art-trend dskc-trend-path" d="M55,112 L101,96 L147,104 L193,76 L239,60 L285,40"
           fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"></path>
         <g class="dskc-art-node" stroke-width="2">
           <circle cx="55" cy="112" r="3.5"></circle>
@@ -85,9 +85,9 @@
         <rect x="392" y="214" width="116" height="140"></rect>
         <rect x="540" y="176" width="92" height="178"></rect>
         <rect x="664" y="232" width="104" height="122"></rect>
-        <rect x="1000" y="274" width="160" height="80"></rect>
+        <rect x="1000" y="246" width="160" height="108"></rect>
         <rect x="1196" y="196" width="92" height="158"></rect>
-        <rect x="1320" y="284" width="76" height="70"></rect>
+        <rect x="1320" y="240" width="76" height="114"></rect>
       </g>
 
       <g class="dskc-art-bar" stroke-width="2">
@@ -126,19 +126,6 @@
         <circle class="dskc-tw dskc-tw3" cx="902" cy="112" r="2.5" opacity="0.5"></circle>
         <circle class="dskc-tw" cx="1092" cy="46" r="3" opacity="0.6"></circle>
         <circle class="dskc-tw dskc-tw2" cx="1292" cy="86" r="2.5" opacity="0.5"></circle>
-      </g>
-
-      <path class="dskc-trend-path dskc-art-trend" d="M48,126 L240,108 L430,112 L620,86 L810,90 L1000,68 L1190,74 L1380,48"
-        fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"></path>
-      <g class="dskc-art-node" stroke-width="2">
-        <circle cx="48" cy="126" r="4"></circle>
-        <circle cx="240" cy="108" r="4"></circle>
-        <circle cx="430" cy="112" r="4"></circle>
-        <circle cx="620" cy="86" r="4"></circle>
-        <circle cx="810" cy="90" r="4"></circle>
-        <circle cx="1000" cy="68" r="4"></circle>
-        <circle cx="1190" cy="74" r="4"></circle>
-        <circle cx="1380" cy="48" r="4"></circle>
       </g>
 
       <line class="dskc-art-ground" x1="0" y1="354" x2="1440" y2="354" stroke-width="2"></line>
