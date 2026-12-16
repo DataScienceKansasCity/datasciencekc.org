@@ -73,7 +73,7 @@ html {
 }
 @media (min-width: 853px) {
   .kc-hero {
-    grid-template-columns: minmax(0, 1fr) clamp(15rem, 26%, 20rem);
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 28%, 22rem);
   }
 }
 .kc-hero__text {
@@ -86,7 +86,7 @@ html {
 }
 @media (min-width: 853px) {
   .kc-hero__text {
-    padding: 3.5rem 2.5rem 3.5rem 6rem;
+    padding: 4rem 2.5rem 4rem 6rem;
   }
 }
 @media (min-width: 1024px) {
@@ -95,6 +95,13 @@ html {
        auto margin of (50vw - 640px), which the text padding must absorb. */
     padding-left: max(8rem, calc(50vw - 512px));
   }
+}
+/* Dark mode: the page charcoal sits close to the hero ink in value, so
+   deepen the panel fill and drop a soft shadow underneath to keep the
+   hero reading as a distinct object against the page. */
+.dark .kc-hero {
+  background: rgb(5, 12, 9);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
 }
 .kc-hero__kicker {
   margin: 0;
@@ -115,14 +122,19 @@ html {
 .kc-hero__sep {
   padding-left: 1.25rem;
 }
+@media (min-width: 853px) {
+  .kc-hero__kicker {
+    font-size: 0.95rem;
+  }
+}
 .kc-hero__title {
-  margin: 0.9rem 0 1.1rem;
+  margin: 1.1rem 0 1.4rem;
   font-family: var(--kc-display);
   font-weight: 400;
   text-transform: uppercase;
   line-height: 0.95;
   letter-spacing: 0.01em;
-  font-size: clamp(2.9rem, 8.5vw, 5.75rem);
+  font-size: clamp(2.9rem, 9.5vw, 9rem);
 }
 .kc-hero__title-line {
   display: block;
@@ -132,17 +144,17 @@ html {
 }
 .kc-hero__lede {
   margin: 0;
-  max-width: 46ch;
+  max-width: 58ch;
   text-wrap: pretty;
   color: rgb(240, 244, 242);
-  font-size: 1.06rem;
+  font-size: 1.12rem;
   line-height: 1.55;
 }
 .kc-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin: 1.6rem 0 0;
+  margin: 2.1rem 0 0;
 }
 /* Fountain mark: a solid amber color-block. On mobile it closes the poster
    as a full-width strip; from md up it is a full-height right-hand slab that
@@ -165,7 +177,7 @@ html {
     padding: 2.5rem;
   }
   .kc-hero__mark svg {
-    width: clamp(130px, 84%, 235px);
+    width: clamp(140px, 86%, 250px);
   }
 }
 
@@ -210,6 +222,12 @@ html {
   background: rgb(var(--kc-green-deep));
   border-color: rgb(var(--kc-green-deep));
 }
+@media (max-width: 639px) {
+  .kc-hero__actions .kc-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
 
 /* Topic marquee — CSS-only scroll; static wrap under reduced motion */
 .kc-marquee {
@@ -219,23 +237,59 @@ html {
   color: rgb(255, 255, 255);
   overflow: hidden;
 }
-/* Wide edge fade so topics dissolving at the band edges read as an
-   intentional vignette rather than an overflow bug in a still frame. */
+/* Edge vignette: a steep multi-stop ramp drops text below ~15% alpha
+   within the first few percent of each edge, so topics dissolving there
+   read as an intentional fade rather than a clipped-word rendering bug
+   in a still frame. */
 .kc-marquee__fade {
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0,
-    rgb(0, 0, 0) 12%,
-    rgb(0, 0, 0) 88%,
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.6) 13%,
+    rgb(0, 0, 0) 18%,
+    rgb(0, 0, 0) 82%,
+    rgba(0, 0, 0, 0.6) 87%,
+    rgba(0, 0, 0, 0.25) 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0,
-    rgb(0, 0, 0) 12%,
-    rgb(0, 0, 0) 88%,
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.6) 13%,
+    rgb(0, 0, 0) 18%,
+    rgb(0, 0, 0) 82%,
+    rgba(0, 0, 0, 0.6) 87%,
+    rgba(0, 0, 0, 0.25) 92%,
     transparent 100%
   );
+}
+@media (min-width: 853px) {
+  .kc-marquee__fade {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      rgba(0, 0, 0, 0.25) 12%,
+      rgba(0, 0, 0, 0.6) 18%,
+      rgb(0, 0, 0) 26%,
+      rgb(0, 0, 0) 74%,
+      rgba(0, 0, 0, 0.6) 82%,
+      rgba(0, 0, 0, 0.25) 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      rgba(0, 0, 0, 0.25) 12%,
+      rgba(0, 0, 0, 0.6) 18%,
+      rgb(0, 0, 0) 26%,
+      rgb(0, 0, 0) 74%,
+      rgba(0, 0, 0, 0.6) 82%,
+      rgba(0, 0, 0, 0.25) 88%,
+      transparent 100%
+    );
+  }
 }
 .kc-marquee__track {
   display: flex;
