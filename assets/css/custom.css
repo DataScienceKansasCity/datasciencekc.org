@@ -64,7 +64,7 @@
   position: absolute;
   inset: -16px;
   z-index: -2;
-  opacity: 0.85;
+  opacity: 1;
 }
 
 /* Scrim keeps the text column crisp over the artwork. */
@@ -100,7 +100,7 @@
 }
 
 .hn-node {
-  fill: rgb(var(--hero-accent) / 0.8);
+  fill: rgb(var(--hero-accent) / 0.95);
 }
 
 .hn-node.nn-core {
@@ -109,9 +109,22 @@
 
 .hn-ring {
   fill: none;
-  stroke: rgb(var(--hero-accent) / 0.24);
+  stroke: rgb(var(--hero-accent) / 0.32);
   stroke-width: 1;
   stroke-dasharray: 2 6;
+}
+
+/* In true dark mode the page bg is lighter than the hero, so give the
+   panel a defined edge and a slightly lifted fill to read as an object. */
+.dark .home-hero {
+  --hero-bg-1: 11 28 22;
+  --hero-bg-2: 15 38 30;
+  /* Lift the accent so the constellation keeps contrast against the
+     lighter dark-mode panel fill. */
+  --hero-accent: 74 222 168;
+  --hero-accent-strong: 140 240 197;
+  border-color: rgb(var(--hero-accent) / 0.35);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
 }
 
 .home-hero-inner {
@@ -182,7 +195,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  margin: 2.25rem 0 0;
+  margin: 2.5rem 0 0;
   padding-top: 1.75rem;
   border-top: 1px solid rgb(var(--hero-ink) / 0.16);
 }
@@ -277,7 +290,7 @@
 
 @media (max-width: 639px) {
   .home-hero-art {
-    opacity: 0.5;
+    opacity: 0.65;
   }
 
   .home-hero::before {
