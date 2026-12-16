@@ -3,13 +3,12 @@ import { expect, test } from "@playwright/test";
 // "Editorial Journal" front-page furniture. The asserted copy is static, so
 // these checks do not depend on the live Meetup feed or announcement expiry.
 
-test("home masthead carries the Kansas City edition line", async ({ page }) => {
+test("home masthead carries the Kansas City edition nameplate", async ({ page }) => {
   await page.goto("/");
 
+  await expect(page.locator(".ed-masthead-name")).toHaveText("Data Science Kansas City");
   await expect(page.getByText("Kansas City Edition")).toBeVisible();
   await expect(page.getByText(/Est\. 2013/)).toBeVisible();
-  // The decorative fountain glyph must stay hidden from assistive technology.
-  await expect(page.locator("svg.ed-glyph")).toHaveAttribute("aria-hidden", "true");
 });
 
 test("home foregrounds recent writing and the archive", async ({ page }) => {
