@@ -43,7 +43,7 @@
   --hero-bg-1: 6 18 14;
   --hero-bg-2: 9 27 21;
   --hero-ink: 247 249 248;
-  --hero-ink-muted: 224 235 229;
+  --hero-ink-muted: 234 243 238;
   --hero-accent: 52 211 153;
   --hero-accent-strong: 110 231 183;
   --hero-label: 167 243 208;
@@ -104,6 +104,7 @@
 }
 
 .hn-node.nn-core {
+  filter: drop-shadow(0 0 5px rgb(var(--hero-accent-strong) / 0.75));
   fill: rgb(var(--hero-accent-strong));
 }
 
