@@ -68,6 +68,8 @@
   {{ end }}
 {{ end }}
 
+{{ partial "home/hero-network.html" . }}
+
 {{ $recentPosts := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
 {{ $recentPosts = $recentPosts.ByDate.Reverse }}
 {{ $announcementPosts := first 1 $recentPosts }}

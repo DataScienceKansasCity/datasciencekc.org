@@ -31,3 +31,249 @@
 .prose {
   max-width: none;
 }
+
+/*
+  Home hero: generative network art.
+  The hero is a fixed dark surface in both color schemes so the light-on-dark
+  contrast of its text and artwork is guaranteed regardless of theme.
+  Note: hero-local color variables use space-separated RGB triplets so that
+  the `rgb(R G B / alpha)` syntax is valid.
+*/
+.home-hero {
+  --hero-bg-1: 6 18 14;
+  --hero-bg-2: 9 27 21;
+  --hero-ink: 247 249 248;
+  --hero-ink-muted: 209 224 217;
+  --hero-accent: 52 211 153;
+  --hero-accent-strong: 110 231 183;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0.75rem;
+  margin: 1.5rem 0 2.5rem;
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
+  background:
+    radial-gradient(120% 140% at 85% 15%, rgb(var(--hero-bg-2)) 0%, transparent 55%),
+    linear-gradient(135deg, rgb(var(--hero-bg-1)) 0%, rgb(var(--hero-bg-2)) 100%);
+  border: 1px solid rgb(var(--hero-accent) / 0.2);
+}
+
+.home-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.85;
+}
+
+/* Scrim keeps the text column crisp over the artwork. */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    100deg,
+    rgb(var(--hero-bg-1)) 0%,
+    rgb(var(--hero-bg-1) / 0.96) 48%,
+    rgb(var(--hero-bg-1) / 0.55) 74%,
+    rgb(var(--hero-bg-1) / 0.15) 100%
+  );
+}
+
+.hero-net {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hn-edge {
+  stroke: rgb(var(--hero-accent));
+}
+
+.hn-node {
+  fill: rgb(var(--hero-accent) / 0.8);
+}
+
+.hn-node.nn-core {
+  fill: rgb(var(--hero-accent-strong));
+}
+
+.hn-ring {
+  fill: none;
+  stroke: rgb(var(--hero-accent) / 0.24);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+.home-hero-inner {
+  position: relative;
+  max-width: 42rem;
+}
+
+.home-hero-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: rgb(var(--hero-ink));
+}
+
+.home-hero-sub {
+  margin: 0.9rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.6;
+  color: rgb(var(--hero-ink-muted));
+}
+
+.home-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.home-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.home-hero-btn-primary {
+  background: rgb(var(--hero-accent));
+  color: rgb(var(--hero-bg-1));
+}
+
+.home-hero-btn-primary:hover {
+  background: rgb(var(--hero-accent-strong));
+}
+
+.home-hero-btn-ghost {
+  border: 1px solid rgb(var(--hero-ink) / 0.4);
+  color: rgb(var(--hero-ink));
+}
+
+.home-hero-btn-ghost:hover {
+  border-color: rgb(var(--hero-accent));
+  background: rgb(var(--hero-accent) / 0.12);
+}
+
+.home-hero-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 1.75rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(var(--hero-ink) / 0.16);
+}
+
+@media (min-width: 640px) {
+  .home-hero-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.home-hero-stat dt {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(var(--hero-accent-strong));
+}
+
+.home-hero-stat dd {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgb(var(--hero-ink));
+}
+
+/*
+  Gentle, slow drift and pulse for the artwork. CSS-only and disabled for
+  users who prefer reduced motion.
+*/
+@keyframes hero-net-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-10px, 7px, 0);
+  }
+}
+
+@keyframes hero-node-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-art .hero-net {
+    animation: hero-net-drift 36s ease-in-out infinite alternate;
+  }
+
+  .hn-node.hn-pulse {
+    animation: hero-node-pulse 6s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-hero-art {
+    opacity: 0.5;
+  }
+
+  .home-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgb(var(--hero-bg-1) / 0.88) 0%,
+      rgb(var(--hero-bg-1) / 0.96) 100%
+    );
+  }
+
+  .home-hero-cta .home-hero-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/*
+  Node-and-edge motif for section dividers: a dotted connector with a single
+  node at its center. Colors mirror the site palette triplets in :root above.
+*/
+.prose hr {
+  border: none;
+  height: 3px;
+  margin: 2.5rem 0;
+  background-image:
+    radial-gradient(circle 3px at center, rgba(10, 145, 97, 0.6) 98%, transparent),
+    repeating-linear-gradient(
+      to right,
+      rgba(10, 145, 97, 0.35) 0 5px,
+      transparent 5px 13px
+    );
+  background-repeat: no-repeat, repeat-x;
+  background-position: center, center;
+}
+
+.dark .prose hr {
+  background-image:
+    radial-gradient(circle 3px at center, rgba(11, 156, 104, 0.75) 98%, transparent),
+    repeating-linear-gradient(
+      to right,
+      rgba(11, 156, 104, 0.45) 0 5px,
+      transparent 5px 13px
+    );
+}
