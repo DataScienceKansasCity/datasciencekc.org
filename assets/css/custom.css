@@ -51,24 +51,58 @@
   --kc-display: "Anton", "Arial Narrow", Impact, sans-serif;
 }
 
-/* Hero poster */
+/* Full-bleed guard: the poster bands below are sized with 100vw-based
+   margins, and 100vw includes the scrollbar width. Clipping the x axis
+   (not hiding it) keeps the root from becoming a scroll container, so
+   sticky/anchor behavior and vertical scrolling are unaffected. */
+html {
+  overflow-x: clip;
+}
+
+/* Hero poster — deliberately full-width to the viewport edges. The
+   calc(50% - 50vw) margin centers a viewport-wide band on the page at every
+   breakpoint. The text column's left padding tracks the header's container
+   grid (body padding plus the max-w-7xl auto margin), keeping the type on
+   the same vertical grid as the logo/wordmark. */
 .kc-hero {
   margin-top: 1.5rem;
+  margin-inline: calc(50% - 50vw);
   display: grid;
-  gap: 1.5rem;
-  align-items: center;
   background: rgb(var(--kc-ink));
   color: rgb(240, 244, 242);
-  padding: 2.5rem 1.5rem;
 }
-@media (min-width: 768px) {
+@media (min-width: 853px) {
   .kc-hero {
-    grid-template-columns: 1fr auto;
-    padding: 3.5rem 3rem;
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 26%, 20rem);
+  }
+}
+.kc-hero__text {
+  padding: 2.5rem 2rem 2.25rem;
+}
+@media (min-width: 640px) {
+  .kc-hero__text {
+    padding-inline: 3.5rem;
+  }
+}
+@media (min-width: 853px) {
+  .kc-hero__text {
+    padding: 3.5rem 2.5rem 3.5rem 6rem;
+  }
+}
+@media (min-width: 1024px) {
+  .kc-hero__text {
+    /* 8rem = body padding; past 1280px the centered container adds an
+       auto margin of (50vw - 640px), which the text padding must absorb. */
+    padding-left: max(8rem, calc(50vw - 512px));
   }
 }
 .kc-hero__kicker {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.6rem;
   color: rgb(var(--kc-amber));
   font-weight: 700;
   text-transform: uppercase;
@@ -79,7 +113,7 @@
   white-space: nowrap;
 }
 .kc-hero__sep {
-  padding: 0 0.55em;
+  padding-left: 1.25rem;
 }
 .kc-hero__title {
   margin: 0.9rem 0 1.1rem;
@@ -100,7 +134,7 @@
   margin: 0;
   max-width: 46ch;
   text-wrap: pretty;
-  color: rgb(228, 233, 230);
+  color: rgb(240, 244, 242);
   font-size: 1.06rem;
   line-height: 1.55;
 }
@@ -110,24 +144,28 @@
   gap: 0.75rem;
   margin: 1.6rem 0 0;
 }
+/* Fountain mark: a solid amber color-block. On mobile it closes the poster
+   as a full-width strip; from md up it is a full-height right-hand slab that
+   counterweights the text column. */
 .kc-hero__mark {
-  justify-self: start;
-  color: rgb(var(--kc-amber));
-  border: 3px solid rgb(var(--kc-amber));
-  padding: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--kc-amber));
+  color: rgb(var(--kc-amber-ink));
+  padding: 1.5rem;
 }
 .kc-hero__mark svg {
   display: block;
-  width: 130px;
+  width: 96px;
   height: auto;
 }
-@media (min-width: 768px) {
+@media (min-width: 853px) {
   .kc-hero__mark {
-    justify-self: center;
-    padding: 2rem;
+    padding: 2.5rem;
   }
   .kc-hero__mark svg {
-    width: 225px;
+    width: clamp(130px, 84%, 235px);
   }
 }
 
@@ -154,9 +192,9 @@
 }
 .kc-btn--outline {
   background: transparent;
-  border-width: 2px;
-  border-color: rgb(228, 233, 230);
-  color: rgb(228, 233, 230);
+  border-width: 3px;
+  border-color: rgb(240, 244, 242);
+  color: rgb(240, 244, 242);
 }
 .kc-btn--outline:hover {
   background: rgb(240, 244, 242);
@@ -176,15 +214,27 @@
 /* Topic marquee — CSS-only scroll; static wrap under reduced motion */
 .kc-marquee {
   margin-top: 1rem;
+  margin-inline: calc(50% - 50vw);
   background: rgb(var(--kc-green));
   color: rgb(255, 255, 255);
   overflow: hidden;
+}
+/* Wide edge fade so topics dissolving at the band edges read as an
+   intentional vignette rather than an overflow bug in a still frame. */
+.kc-marquee__fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    rgb(0, 0, 0) 12%,
+    rgb(0, 0, 0) 88%,
+    transparent 100%
+  );
   mask-image: linear-gradient(
     90deg,
-    transparent,
-    rgb(0, 0, 0) 2.5%,
-    rgb(0, 0, 0) 97.5%,
-    transparent
+    transparent 0,
+    rgb(0, 0, 0) 12%,
+    rgb(0, 0, 0) 88%,
+    transparent 100%
   );
 }
 .kc-marquee__track {
@@ -248,14 +298,16 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+/* One template for all three cards: identical padding, and the big type and
+   caption centered as a unit with a fixed gap, so no card's baseline drifts
+   relative to another. */
 .kc-schedule__block {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.3rem 1.5rem;
-}
-.kc-schedule__label {
-  margin-top: auto;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.5rem;
+  min-height: 8.5rem;
 }
 .kc-schedule__block--amber {
   background: rgb(var(--kc-amber));

@@ -122,6 +122,7 @@
 
 {{ $topics := slice "Machine Learning" "Data Visualization" "Python" "R" "SQL" "LLMs" "NLP" "Computer Vision" "Data Engineering" "Statistical Analysis" }}
 <div class="kc-marquee" data-testid="topic-marquee">
+  <div class="kc-marquee__fade">
   <div class="kc-marquee__track">
     <ul class="kc-marquee__list">
       {{ range $topics }}
@@ -133,6 +134,7 @@
         <li>{{ . }}<span class="kc-marquee__sep" aria-hidden="true">&#9670;</span></li>
       {{ end }}
     </ul>
+  </div>
   </div>
 </div>
 
