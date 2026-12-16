@@ -1,4 +1,4 @@
-<div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+<div class="main-menu ed-header-rule flex items-center w-full gap-2 p-1 pl-0">
   {{ if .Site.Params.Logo }}
     {{ $logo := resources.Get .Site.Params.Logo }}
     {{ if $logo }}
@@ -23,7 +23,7 @@
   {{ end }}
   {{ if not .Site.Params.disableTextInHeader | default true }}
     <a href="{{ "" | relLangURL }}" class="text-base font-medium min-w-0 shrink">
-      <h1 class="m-0 text-xl sm:text-2xl font-bold leading-tight">Data Science <wbr>Kansas&nbsp;City</h1>
+      <h1 class="ed-wordmark m-0 text-xl sm:text-2xl font-bold leading-tight">Data Science <wbr>Kansas&nbsp;City</h1>
     </a>
   {{ end }}
   <div class="flex items-center ms-auto">

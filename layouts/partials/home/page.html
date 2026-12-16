@@ -83,50 +83,150 @@
     {{ $showAnnouncement = now.Before $hideAfter }}
   {{ end }}
 {{ end }}
-{{ if or (gt (len $upcomingEvents) 0) $showAnnouncement }}
-  <section class="mt-6 mb-12 grid grid-cols-1{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} sm:grid-cols-2{{ end }} gap-3">
-    {{ if gt (len $upcomingEvents) 0 }}
-      {{ $nextEvent := index $upcomingEvents 0 }}
-      <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Next Event</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
-            {{ $nextEvent.title }}
-          </a>
-          {{ with $nextEvent.start }}
-            <p class="m-0 mt-2 text-sm text-neutral-600 dark:text-neutral-300">
-              {{ . }}
-            </p>
-          {{ end }}
-          <div class="mt-4">
-            <a href="/meetup" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
-              See all events on Meetup
-            </a>
-          </div>
-        </div>
-      </div>
-    {{ end }}
 
-    {{ if $showAnnouncement }}
-      {{ $announcementPost := index $announcementPosts 0 }}
-      <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Announcements</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $announcementPost.RelPermalink }}" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
-            {{ $announcementPost.Title | emojify }}
-          </a>
-          <div class="mt-4">
-            <a href="{{ $announcementPost.RelPermalink }}" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
-              Read more
-            </a>
-          </div>
-        </div>
-      </div>
+{{/* Front-page writing selection. The announcement post is already shown in
+     the strip above, and posts past their hide-from-front-page date must stay
+     off the whole front page, so both are excluded from the writing bands. */}}
+{{ $announcementRel := "" }}
+{{ if $showAnnouncement }}
+  {{ $announcementRel = (index $announcementPosts 0).RelPermalink }}
+{{ end }}
+{{ $writing := slice }}
+{{ range $recentPosts }}
+  {{ $skip := false }}
+  {{ if and (ne $announcementRel "") (eq .RelPermalink $announcementRel) }}
+    {{ $skip = true }}
+  {{ end }}
+  {{ with index .Params "hide-from-front-page-after-date" }}
+    {{ $hideAfter := (time.AsTime . "America/Chicago").AddDate 0 0 1 }}
+    {{ if not (now.Before $hideAfter) }}
+      {{ $skip = true }}
     {{ end }}
-  </section>
+  {{ end }}
+  {{ if not $skip }}
+    {{ $writing = $writing | append . }}
+  {{ end }}
 {{ end }}
 
-<article class="max-w-full prose dark:prose-invert">
+<section class="ed-masthead">
+  <p class="ed-masthead-line">
+    <svg class="ed-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="4.4" r="1" fill="currentColor" stroke="none"></circle>
+      <path d="M12 7v8"></path>
+      <path d="M12 9.6C9.4 9.9 7.6 12 7 15"></path>
+      <path d="M12 9.6c2.6.3 4.4 2.4 5 5.4"></path>
+      <path d="M5 15h14"></path>
+      <path d="M6.8 15l1.4 3.8h7.6L17.2 15"></path>
+    </svg>
+    <span class="ed-masthead-kicker">Kansas City Edition</span>
+  </p>
+  <p class="ed-masthead-meta">Est. 2013 &middot; ~2,830 members &middot; Meets&nbsp;monthly at&nbsp;Keystone&nbsp;CoLAB, Crossroads</p>
+</section>
+
+{{ if or (gt (len $upcomingEvents) 0) $showAnnouncement }}
+<section class="ed-strip{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} ed-strip--two{{ else }} ed-strip--single{{ end }}">
+  {{ if gt (len $upcomingEvents) 0 }}
+    {{ $nextEvent := index $upcomingEvents 0 }}
+    <div class="ed-strip-item">
+      <h2 class="ed-strip-label">Next Event</h2>
+      <p class="ed-strip-title">
+        <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer">{{ $nextEvent.title }}</a>
+      </p>
+      {{ with $nextEvent.start }}
+      <p class="ed-strip-meta">{{ . }}</p>
+      {{ end }}
+      <p class="ed-strip-action">
+        <a class="ed-textlink" href="/meetup">See all events on Meetup</a>
+      </p>
+    </div>
+  {{ end }}
+
+  {{ if $showAnnouncement }}
+    {{ $announcementPost := index $announcementPosts 0 }}
+    <div class="ed-strip-item">
+      <h2 class="ed-strip-label">Announcements</h2>
+      <p class="ed-strip-title">
+        <a href="{{ $announcementPost.RelPermalink }}">{{ $announcementPost.Title | emojify }}</a>
+      </p>
+      <p class="ed-strip-action">
+        <a class="ed-textlink" href="{{ $announcementPost.RelPermalink }}">Read more</a>
+      </p>
+    </div>
+  {{ end }}
+</section>
+{{ end }}
+
+{{ if gt (len $writing) 0 }}
+<section class="ed-writing">
+  <div class="ed-section-head">
+    <h2 class="ed-section-title">Latest News</h2>
+    <a class="ed-section-link" href="/posts/">View all posts</a>
+  </div>
+
+  {{ range first 1 $writing }}
+  {{ $kicker := "Announcement" }}
+  {{ with .Params.categories }}
+    {{ $kicker = replace (index . (sub (len .) 1)) "-" " " }}
+  {{ end }}
+  <article class="ed-lead">
+    <p class="ed-kicker">{{ $kicker }}</p>
+    <h3 class="ed-lead-title"><a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a></h3>
+    {{ with .Description }}
+    <p class="ed-standfirst">{{ . }}</p>
+    {{ end }}
+    <p class="ed-byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+  </article>
+  {{ end }}
+
+  {{ $supporting := first 2 (after 1 $writing) }}
+  {{ with $supporting }}
+  <div class="ed-cards">
+    {{ range . }}
+    {{ $kicker := "Announcement" }}
+    {{ with .Params.categories }}
+      {{ $kicker = replace (index . (sub (len .) 1)) "-" " " }}
+    {{ end }}
+    <article class="ed-card">
+      <p class="ed-kicker">{{ $kicker }}</p>
+      <h3 class="ed-card-title"><a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a></h3>
+      {{ with .Description }}
+      <p class="ed-standfirst">{{ . }}</p>
+      {{ end }}
+      <p class="ed-byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+    </article>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}
+
+<section class="ed-program">
+  <p class="ed-kicker">Seasonal Program</p>
+  <h2 class="ed-program-title">Paper Club</h2>
+  <p class="ed-program-text">Paper Club is one of the seasonal gatherings Data Science Kansas City hosts.</p>
+  <p class="ed-program-action">
+    <a class="ed-textlink" href="/meetup">See upcoming events on Meetup</a>
+  </p>
+</section>
+
+{{ $archive := after 3 $writing }}
+{{ with $archive }}
+<section class="ed-archive">
+  <div class="ed-section-head">
+    <h2 class="ed-section-title">From the Archive</h2>
+  </div>
+  <ul class="ed-archive-list">
+    {{ range . }}
+    <li class="ed-archive-row">
+      <span class="ed-archive-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span>
+      <a class="ed-archive-title" href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}
+
+<article class="ed-home-content max-w-full prose dark:prose-invert">
   {{ if not .Params.hideTitle }}
     {{ with .Title }}
       <header>
