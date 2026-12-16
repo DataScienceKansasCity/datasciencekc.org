@@ -83,25 +83,106 @@
     {{ $showAnnouncement = now.Before $hideAfter }}
   {{ end }}
 {{ end }}
+
+{{/* Fountains & Jazz: decorative banner art — skyline, fountain, music
+     notes. Hidden from assistive technology; purely atmospheric. */}}
+<div class="fj-band" aria-hidden="true">
+  <svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" role="presentation" focusable="false">
+    <path class="fj-ground" d="M20 152 Q300 147 600 152 T1180 150" fill="none" stroke-width="3" stroke-linecap="round"/>
+    <g class="fj-skyline">
+      <rect x="138" y="98" width="60" height="54" rx="3"/>
+      <rect x="204" y="60" width="44" height="92" rx="3"/>
+      <rect x="222" y="42" width="4" height="20"/>
+      <rect x="254" y="108" width="68" height="44" rx="3"/>
+      <rect x="878" y="72" width="58" height="80" rx="3"/>
+      <rect x="942" y="100" width="44" height="52" rx="3"/>
+      <rect x="992" y="54" width="70" height="98" rx="3"/>
+      <path d="M1017 54 L1027 30 L1037 54 Z"/>
+    </g>
+    <g class="fj-window">
+      <rect x="152" y="110" width="9" height="11" rx="1"/>
+      <rect x="172" y="110" width="9" height="11" rx="1"/>
+      <rect x="152" y="130" width="9" height="11" rx="1"/>
+      <rect x="216" y="74" width="9" height="11" rx="1"/>
+      <rect x="232" y="74" width="9" height="11" rx="1"/>
+      <rect x="216" y="94" width="9" height="11" rx="1"/>
+      <rect x="268" y="120" width="9" height="11" rx="1"/>
+      <rect x="292" y="120" width="9" height="11" rx="1"/>
+      <rect x="892" y="86" width="9" height="11" rx="1"/>
+      <rect x="912" y="86" width="9" height="11" rx="1"/>
+      <rect x="892" y="108" width="9" height="11" rx="1"/>
+      <rect x="1006" y="70" width="9" height="11" rx="1"/>
+      <rect x="1026" y="70" width="9" height="11" rx="1"/>
+      <rect x="1006" y="92" width="9" height="11" rx="1"/>
+      <rect x="1036" y="92" width="9" height="11" rx="1"/>
+    </g>
+    <g class="fj-fountain" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path class="fj-pool" d="M444 150 Q600 128 756 150 Q600 170 444 150 Z"/>
+      <path d="M584 148 L587 110 M616 148 L613 110"/>
+      <path d="M528 110 L672 110"/>
+      <path d="M532 110 Q600 132 668 110"/>
+      <path d="M592 110 L594 84 M608 110 L606 84"/>
+      <path d="M552 84 L648 84"/>
+      <path d="M556 84 Q600 100 644 84"/>
+      <path d="M600 84 L600 60"/>
+      <circle cx="600" cy="54" r="4.5"/>
+      <path d="M600 64 Q560 78 548 106"/>
+      <path d="M600 64 Q640 78 652 106"/>
+      <path d="M532 112 Q516 126 512 146"/>
+      <path d="M668 112 Q684 126 688 146"/>
+    </g>
+    <g class="fj-note">
+      <ellipse cx="420" cy="76" rx="9.5" ry="7.5" transform="rotate(-15 420 76)"/>
+      <path d="M429 74 L429 44 Q446 48 450 60" fill="none" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="fj-note">
+      <ellipse cx="752" cy="70" rx="9" ry="7" transform="rotate(-15 752 70)"/>
+      <ellipse cx="788" cy="62" rx="9" ry="7" transform="rotate(-15 788 62)"/>
+      <path d="M760 68 L760 40 M796 60 L796 32" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <path d="M760 40 L796 32" fill="none" stroke-width="5.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+</div>
+
 {{ if or (gt (len $upcomingEvents) 0) $showAnnouncement }}
-  <section class="mt-6 mb-12 grid grid-cols-1{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} sm:grid-cols-2{{ end }} gap-3">
+  <section class="fj-tickets mb-12 grid{{ if and (gt (len $upcomingEvents) 0) $showAnnouncement }} sm:grid-cols-2{{ end }}">
     {{ if gt (len $upcomingEvents) 0 }}
       {{ $nextEvent := index $upcomingEvents 0 }}
       <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Next Event</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
-            {{ $nextEvent.title }}
-          </a>
-          {{ with $nextEvent.start }}
-            <p class="m-0 mt-2 text-sm text-neutral-600 dark:text-neutral-300">
-              {{ . }}
-            </p>
-          {{ end }}
-          <div class="mt-4">
-            <a href="/meetup" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
-              See all events on Meetup
+        <h2 class="fj-kicker m-0 text-sm font-semibold uppercase">Next Event</h2>
+        <div class="fj-ticket h-full">
+          <div class="fj-ticket-main p-4">
+            <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer" class="fj-ticket-title block text-xl font-bold hover:underline">
+              {{ $nextEvent.title }}
             </a>
+            {{ with $nextEvent.start }}
+              <p class="m-0 mt-2 text-sm fj-date">
+                {{ . }}
+              </p>
+            {{ end }}
+            <div class="mt-4">
+              <a href="/meetup" class="fj-cta inline-flex items-center rounded-md px-4 py-2 text-sm font-semibold">
+                See all events on Meetup
+              </a>
+            </div>
+          </div>
+          <div class="fj-stub">
+            <svg class="fj-motif" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false">
+              <ellipse cx="9" cy="17.5" rx="4.4" ry="3.4" transform="rotate(-14 9 17.5)"/>
+              <path d="M13 16.5 V5.5 Q17.5 6.5 19 10" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            <svg class="fj-barcode" viewBox="0 0 48 18" width="48" height="18" aria-hidden="true" focusable="false">
+              <rect x="0" y="0" width="2.5" height="18"/>
+              <rect x="5" y="0" width="3.5" height="18"/>
+              <rect x="10.5" y="0" width="2" height="18"/>
+              <rect x="15" y="0" width="3" height="18"/>
+              <rect x="20.5" y="0" width="2" height="18"/>
+              <rect x="25" y="0" width="4" height="18"/>
+              <rect x="31.5" y="0" width="2.5" height="18"/>
+              <rect x="36.5" y="0" width="3" height="18"/>
+              <rect x="42" y="0" width="2" height="18"/>
+              <rect x="46" y="0" width="2" height="18"/>
+            </svg>
           </div>
         </div>
       </div>
@@ -110,15 +191,43 @@
     {{ if $showAnnouncement }}
       {{ $announcementPost := index $announcementPosts 0 }}
       <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Announcements</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $announcementPost.RelPermalink }}" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
-            {{ $announcementPost.Title | emojify }}
-          </a>
-          <div class="mt-4">
-            <a href="{{ $announcementPost.RelPermalink }}" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
-              Read more
+        <h2 class="fj-kicker m-0 text-sm font-semibold uppercase">Announcements</h2>
+        <div class="fj-ticket h-full">
+          <div class="fj-ticket-main p-4">
+            <a href="{{ $announcementPost.RelPermalink }}" class="fj-ticket-title block text-xl font-bold hover:underline">
+              {{ $announcementPost.Title | emojify }}
             </a>
+            <div class="mt-4">
+              <a href="{{ $announcementPost.RelPermalink }}" class="fj-cta inline-flex items-center rounded-md px-4 py-2 text-sm font-semibold">
+                Read more
+              </a>
+            </div>
+          </div>
+          <div class="fj-stub">
+            <svg class="fj-motif" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true" focusable="false" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20.5 Q12 17.5 20 20.5"/>
+              <path d="M12 19 V12.5"/>
+              <path d="M7.5 12.5 Q12 15 16.5 12.5"/>
+              <path d="M9.5 12.5 V9"/>
+              <path d="M14.5 12.5 V9"/>
+              <path d="M9 9 Q12 11 15 9"/>
+              <path d="M12 9 V5.5"/>
+              <path d="M12 6 Q9 7 8.2 10.5"/>
+              <path d="M12 6 Q15 7 15.8 10.5"/>
+              <circle cx="12" cy="3.8" r="1.4"/>
+            </svg>
+            <svg class="fj-barcode" viewBox="0 0 48 18" width="48" height="18" aria-hidden="true" focusable="false">
+              <rect x="0" y="0" width="2.5" height="18"/>
+              <rect x="5" y="0" width="3.5" height="18"/>
+              <rect x="10.5" y="0" width="2" height="18"/>
+              <rect x="15" y="0" width="3" height="18"/>
+              <rect x="20.5" y="0" width="2" height="18"/>
+              <rect x="25" y="0" width="4" height="18"/>
+              <rect x="31.5" y="0" width="2.5" height="18"/>
+              <rect x="36.5" y="0" width="3" height="18"/>
+              <rect x="42" y="0" width="2" height="18"/>
+              <rect x="46" y="0" width="2" height="18"/>
+            </svg>
           </div>
         </div>
       </div>

@@ -1,21 +1,463 @@
 /*
-  Data Science KC color overrides.
+  Fountains & Jazz — retro concept for Data Science KC.
+
+  Warm cream paper, fountain blue, and jazz gold by day; a deep-ink
+  "after-hours jazz club" by night. All color tokens are RGB triplets
+  consumed by the Blowfish/Tailwind theme, and every text/background
+  pairing used by the site is verified for WCAG AA contrast.
+
+  NOTE: the theme ships precompiled Tailwind CSS, so concept-specific
+  styling lives here in plain CSS rather than in new utility classes.
+
+  Decorative artwork (banner, ticket motifs) is styled here and marked
+  aria-hidden in the markup; motion is CSS-only and gated behind
+  prefers-reduced-motion.
 */
+
 :root {
-  --color-primary-400: 11, 156, 104;
-  --color-primary-500: 10, 145, 97;
-  --color-primary-600: 10, 135, 91;
-  --color-primary-700: 8, 112, 74;
+  /* Warm paper neutrals (cream page, ink-brown text) */
+  --color-neutral: 250, 246, 236;
+  --color-neutral-50: 255, 253, 247;
+  --color-neutral-100: 243, 237, 222;
+  --color-neutral-200: 231, 222, 203;
+  --color-neutral-300: 205, 192, 164;
+  --color-neutral-400: 122, 108, 80;
+  --color-neutral-500: 110, 98, 75;
+  --color-neutral-600: 88, 78, 59;
+  --color-neutral-700: 66, 58, 44;
+  --color-neutral-800: 45, 40, 31;
+  --color-neutral-900: 30, 26, 20;
+
+  /* Fountain blue */
+  --color-primary-50: 240, 247, 250;
+  --color-primary-100: 224, 238, 244;
+  --color-primary-200: 219, 234, 242;
+  --color-primary-300: 150, 205, 225;
+  --color-primary-400: 74, 163, 197;
+  --color-primary-500: 26, 112, 150;
+  --color-primary-600: 18, 104, 138;
+  --color-primary-700: 14, 86, 114;
+  --color-primary-800: 12, 68, 92;
+  --color-primary-900: 9, 50, 70;
+
+  /* Jazz gold */
+  --color-secondary-50: 252, 247, 233;
+  --color-secondary-100: 247, 236, 206;
+  --color-secondary-200: 240, 221, 169;
+  --color-secondary-300: 232, 199, 116;
+  --color-secondary-400: 222, 178, 84;
+  --color-secondary-500: 206, 156, 52;
+  --color-secondary-600: 166, 118, 24;
+  --color-secondary-700: 138, 106, 20;
+  --color-secondary-800: 110, 82, 14;
+  --color-secondary-900: 80, 58, 10;
+
+  /* Vintage-poster type: heavy slab for mastheads, friendly slab for
+     headings. Both fall back to characterful system faces. */
+  --fj-font-display: "Alfa Slab One", Rockwell, "Rockwell Nova", Georgia, serif;
+  --fj-font-head: "Zilla Slab", Rockwell, "Trebuchet MS", Georgia, serif;
 }
 
 .dark {
-  /* Improve contrast for small muted text in dark mode. */
-  --color-neutral-400: 143, 174, 170;
-  /* Keep white text on primary-800 buttons above 4.5:1 contrast. */
-  --color-primary-800: 7, 132, 117;
+  /* After-hours jazz club: deep ink, warm cream type, gold accents. */
+  --color-neutral: 24, 28, 40;
+  --color-neutral-50: 248, 244, 234;
+  --color-neutral-100: 232, 226, 212;
+  --color-neutral-200: 210, 203, 188;
+  --color-neutral-300: 186, 179, 164;
+  --color-neutral-400: 164, 156, 138;
+  --color-neutral-500: 146, 138, 120;
+  --color-neutral-600: 52, 56, 70;
+  --color-neutral-700: 38, 43, 56;
+  --color-neutral-800: 24, 28, 40;
+  --color-neutral-900: 15, 17, 26;
+
+  --color-primary-50: 15, 35, 48;
+  --color-primary-100: 20, 45, 62;
+  --color-primary-200: 26, 58, 80;
+  --color-primary-300: 170, 214, 235;
+  --color-primary-400: 140, 208, 232;
+  --color-primary-500: 60, 150, 190;
+  --color-primary-600: 26, 98, 130;
+  --color-primary-700: 20, 78, 104;
+  --color-primary-800: 12, 68, 92;
+  --color-primary-900: 9, 50, 70;
+
+  --color-secondary-50: 40, 32, 14;
+  --color-secondary-100: 52, 42, 18;
+  --color-secondary-200: 70, 56, 22;
+  --color-secondary-300: 238, 201, 105;
+  --color-secondary-400: 227, 179, 65;
+  --color-secondary-500: 208, 160, 48;
+  --color-secondary-600: 178, 132, 30;
+  --color-secondary-700: 148, 110, 18;
+  --color-secondary-800: 116, 84, 12;
+  --color-secondary-900: 84, 58, 8;
 }
 
-/* Ensure default prose links use a contrast-safe tone on light backgrounds. */
+/* ---------------------------------------------------------------- */
+/* Vintage-poster typography                                         */
+/* ---------------------------------------------------------------- */
+
+.main-menu h1,
+h1 {
+  font-family: var(--fj-font-display);
+}
+
+/* Alfa Slab One is a single heavy weight; drop synthesized bolding. */
+.main-menu h1,
+h1.font-extrabold,
+h1.font-bold {
+  font-weight: 400;
+}
+
+@media (min-width: 640px) {
+  .main-menu h1 {
+    font-size: 1.6rem;
+  }
+}
+
+h2,
+h3,
+h4 {
+  font-family: var(--fj-font-head);
+}
+
+::selection {
+  background: rgb(var(--color-secondary-300));
+  color: rgb(var(--color-neutral-900));
+}
+
+.dark ::selection {
+  background: rgb(var(--color-secondary-400));
+  color: rgb(var(--color-neutral-900));
+}
+
+/* ---------------------------------------------------------------- */
+/* Masthead and footer framing (printed-poster rules)                */
+/* ---------------------------------------------------------------- */
+
+.main-menu {
+  border-bottom: 5px double rgb(158, 138, 100);
+  padding-bottom: 0.625rem;
+  margin-bottom: 0.375rem;
+}
+
+.dark .main-menu {
+  border-bottom-color: rgb(116, 123, 148);
+}
+
+#site-footer {
+  border-top: 5px double rgb(158, 138, 100);
+}
+
+.dark #site-footer {
+  border-top-color: rgb(116, 123, 148);
+}
+
+/* ---------------------------------------------------------------- */
+/* Home banner artwork (decorative, aria-hidden in markup)           */
+/* ---------------------------------------------------------------- */
+
+.fj-band {
+  margin: 1rem 0 1.25rem;
+}
+
+.fj-band svg {
+  display: block;
+  width: 100%;
+  height: clamp(5.5rem, 13vw, 9.5rem);
+}
+
+.fj-band .fj-skyline {
+  fill: rgb(176, 156, 116);
+}
+
+.dark .fj-band .fj-skyline {
+  fill: rgb(94, 102, 130);
+}
+
+.fj-band .fj-window {
+  fill: rgb(var(--color-secondary-600));
+  opacity: 0.65;
+}
+
+.dark .fj-band .fj-window {
+  fill: rgb(var(--color-secondary-400));
+  opacity: 0.9;
+}
+
+.fj-band .fj-ground {
+  stroke: rgb(var(--color-neutral-400));
+}
+
+.dark .fj-band .fj-ground {
+  stroke: rgb(var(--color-neutral-500));
+}
+
+.fj-band .fj-fountain {
+  stroke: rgb(var(--color-primary-600));
+}
+
+.dark .fj-band .fj-fountain {
+  stroke: rgb(var(--color-primary-400));
+}
+
+.fj-band .fj-pool {
+  fill: rgb(var(--color-primary-200));
+}
+
+.dark .fj-band .fj-pool {
+  fill: rgb(var(--color-primary-600));
+}
+
+.fj-band .fj-note {
+  color: rgb(var(--color-secondary-600));
+}
+
+.dark .fj-band .fj-note {
+  color: rgb(var(--color-secondary-400));
+}
+
+.fj-band .fj-note * {
+  stroke: currentColor;
+}
+
+.fj-band .fj-note ellipse {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Ticket-stub event boxes                                           */
+/* ---------------------------------------------------------------- */
+
+.fj-tickets {
+  gap: 1.25rem 1.5rem;
+}
+
+.fj-kicker {
+  font-family: var(--fj-font-head);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.625rem;
+  color: rgb(var(--color-secondary-800));
+}
+
+.dark .fj-kicker {
+  color: rgb(var(--color-secondary-300));
+}
+
+.fj-ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(var(--color-neutral-50));
+  /* Faint zine-paper dot texture. */
+  background-image: radial-gradient(
+    rgb(var(--color-neutral-300)) 0.5px,
+    transparent 0.6px
+  );
+  background-size: 9px 9px;
+  border: 2px solid rgb(170, 150, 112);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 1px 2px rgba(var(--color-neutral-900), 0.06),
+    0 8px 18px -10px rgba(var(--color-neutral-900), 0.22);
+}
+
+.dark .fj-ticket {
+  background-color: rgb(52, 57, 76);
+  background-image: radial-gradient(
+    rgb(62, 68, 88) 0.5px,
+    transparent 0.6px
+  );
+  border-color: rgb(96, 103, 128);
+  box-shadow:
+    0 1px 2px rgba(var(--color-neutral-900), 0.5),
+    0 10px 22px -12px rgba(0, 0, 0, 0.65);
+}
+
+.fj-ticket-title {
+  font-family: var(--fj-font-head);
+  color: rgb(var(--color-neutral-900));
+}
+
+.dark .fj-ticket-title {
+  color: rgb(var(--color-neutral-100));
+}
+
+.fj-ticket-title:hover {
+  text-decoration-color: rgb(var(--color-secondary-500));
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 640px) {
+  .fj-ticket-title {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+}
+
+.fj-date {
+  color: rgb(var(--color-neutral-700));
+}
+
+.dark .fj-date {
+  color: rgb(var(--color-neutral-200));
+}
+
+.fj-ticket-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .fj-ticket-main {
+    padding: 1.25rem;
+  }
+}
+
+/* The tear-off stub: dashed perforation with punched notches that match
+   the page background, so the card reads as a real ticket. */
+.fj-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 3.5rem;
+  border-top: 2px dashed rgb(170, 150, 112);
+}
+
+.dark .fj-stub {
+  border-top-color: rgb(var(--color-secondary-600));
+}
+
+.fj-stub::before,
+.fj-stub::after {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: rgb(var(--color-neutral));
+}
+
+/* Narrow screens: horizontal tear near the bottom of the ticket. */
+.fj-stub::before {
+  top: -16px;
+  left: -17px;
+}
+
+.fj-stub::after {
+  top: -16px;
+  right: -17px;
+}
+
+/* sm and up: vertical tear separating the stub column on the right. */
+@media (min-width: 640px) {
+  .fj-ticket {
+    flex-direction: row;
+  }
+
+  .fj-stub {
+    height: auto;
+    flex-direction: column;
+    width: 8.5rem;
+    padding: 1rem 0.5rem;
+    border-top: 0;
+    border-left: 2px dashed rgb(170, 150, 112);
+  }
+
+  .dark .fj-stub {
+    border-left-color: rgb(var(--color-secondary-600));
+  }
+
+  .fj-stub::before {
+    top: -16px;
+    left: -17px;
+    right: auto;
+  }
+
+  .fj-stub::after {
+    top: auto;
+    bottom: -16px;
+    left: -17px;
+    right: auto;
+  }
+}
+
+.fj-motif {
+  color: rgb(var(--color-secondary-600));
+  flex: none;
+}
+
+.dark .fj-motif {
+  color: rgb(var(--color-secondary-400));
+}
+
+.fj-motif * {
+  stroke: currentColor;
+}
+
+.fj-motif ellipse {
+  fill: currentColor;
+  stroke: none;
+}
+
+.fj-barcode {
+  color: rgb(var(--color-secondary-600));
+  flex: none;
+}
+
+.dark .fj-barcode {
+  color: rgb(var(--color-secondary-400));
+}
+
+.fj-barcode rect {
+  fill: currentColor;
+}
+
+/* Gold ticket-stub CTA (ink text keeps AA contrast in both modes). */
+.fj-cta {
+  background-color: rgb(var(--color-secondary-400));
+  color: rgb(var(--color-neutral-900));
+  transition: background-color 150ms ease;
+}
+
+.fj-cta:hover {
+  background-color: rgb(var(--color-secondary-500));
+}
+
+/* Gentle hover wobble — only for users who haven't asked for reduced
+   motion, and explicitly neutralized below as a second guard. */
+@media (prefers-reduced-motion: no-preference) {
+  .fj-ticket {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .fj-ticket:hover {
+    transform: rotate(-0.5deg) translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fj-ticket,
+  .fj-cta {
+    transition: none;
+  }
+
+  .fj-ticket:hover {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Prose links (keep the site's underline + offset treatment)        */
+/* ---------------------------------------------------------------- */
+
 .prose a {
   color: rgb(var(--color-primary-600));
   text-decoration-line: underline;
@@ -24,7 +466,7 @@
 }
 
 .dark .prose a {
-  color: #10d48e;
+  color: rgb(var(--color-primary-400));
 }
 
 /* Remove typography plugin line-length cap so prose can fill available width. */
