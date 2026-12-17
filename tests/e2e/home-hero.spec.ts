@@ -41,6 +41,12 @@ test("home quick facts and partners strip render below the hero", async ({ page 
     .getByRole("link", { name: "KC Digital Drive" });
   await expect(partners).toBeVisible();
   await expect(partners).toHaveAttribute("href", "https://www.kcdigitaldrive.org/");
+
+  const colab = page
+    .locator(".dskc-partners")
+    .getByRole("link", { name: "Keystone CoLAB" });
+  await expect(colab).toBeVisible();
+  await expect(colab).toHaveAttribute("href", "https://www.keystonedistrict.org/colab");
 });
 
 for (const viewport of [
@@ -62,10 +68,41 @@ test("hero animations are disabled under prefers-reduced-motion", async ({ page 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const animationName = await page
-    .locator(".dskc-trend-path")
-    .evaluate((el) => getComputedStyle(el).animationName);
-  expect(animationName).toBe("none");
+  // Representative elements from each motion system in the hero and the
+  // dashboard band; every one must compute to animation-name: none.
+  const selectors = [
+    ".dskc-rise",
+    ".dskc-breathe",
+    ".dskc-trend-clip",
+    ".dskc-trend-group",
+    ".dskc-node",
+    ".dskc-win-blink",
+    ".dskc-beacon",
+    ".dskc-mote",
+    ".dskc-constellation",
+    ".dskc-stat-pulse",
+    ".dskc-stat-spark rect"
+  ];
+  for (const selector of selectors) {
+    const animationName = await page
+      .locator(selector)
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName);
+    expect(animationName, selector).toBe("none");
+  }
+});
+
+test("hovering a district lights its windows", async ({ page }) => {
+  await page.goto("/");
+
+  const district = page.locator(".dskc-district").first();
+  const hotWindows = district.locator(".dskc-win-hot");
+  await expect(hotWindows).toHaveCSS("opacity", "0");
+
+  // Hover a painted building rect well inside the slice-crop safe zone
+  // (the first rect of district 1 sits near the cropped edge at some widths).
+  await district.locator("rect.dskc-art-bldg").nth(1).hover();
+  await expect(hotWindows).toHaveCSS("opacity", "1");
 });
 
 test("hero has no axe violations", async ({ page }) => {

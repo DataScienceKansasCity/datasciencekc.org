@@ -33,10 +33,20 @@
 }
 
 /* ---------------------------------------------------------------------------
-   "Skyline as Data" home hero: dark panel whose inline-SVG skyline doubles as
-   a data visualization (dot-window buildings, bar-chart towers, scatter +
-   trendline sky). The hero is dark in both color schemes, so its panel colors
-   are fixed; everything outside the hero uses theme variables.
+   "Signal Skyline" home hero (variation 3): the skyline band IS the data
+   story. Copy sits above a full-bleed SVG skyline of three districts; an
+   ascending signal trendline draws itself across the sky while the city
+   rises, windows blink on timers, bars breathe, and hovering a district
+   lights its windows.
+
+   Motion rules (see also TESTING.md):
+   - Only transform/opacity animate (GPU-cheap, no layout thrash).
+   - Every animation lives inside @media (prefers-reduced-motion: no-preference);
+     the static base state is the fully composed end-frame (buildings at full
+     height, trendline drawn, nodes visible, motes at rest opacity).
+   - The skyline art is decorative (aria-hidden) and cropped at the sides via
+     preserveAspectRatio="slice"; the hero panel is dark in both color
+     schemes, so panel colors are fixed here.
    --------------------------------------------------------------------------- */
 
 .dskc-hero {
@@ -47,6 +57,8 @@
   margin-bottom: 2rem;
   border-radius: 0.75rem;
   background:
+    radial-gradient(130% 78% at 50% 106%, rgba(16, 212, 142, 0.12), transparent 72%),
+    radial-gradient(95% 60% at 50% 114%, rgba(16, 212, 142, 0.26), transparent 66%),
     radial-gradient(120% 95% at 88% -12%, rgba(16, 212, 142, 0.26), transparent 58%),
     linear-gradient(158deg, #071f17 0%, #0a3325 58%, #0d4531 100%);
   box-shadow:
@@ -58,6 +70,8 @@
    and give it a brighter edge + drop shadow to keep it a distinct object. */
 .dark .dskc-hero {
   background:
+    radial-gradient(130% 78% at 50% 106%, rgba(16, 212, 142, 0.14), transparent 72%),
+    radial-gradient(95% 60% at 50% 114%, rgba(16, 212, 142, 0.24), transparent 66%),
     radial-gradient(120% 95% at 88% -12%, rgba(16, 212, 142, 0.3), transparent 58%),
     linear-gradient(158deg, #0a2a1f 0%, #0e3d2c 58%, #125039 100%);
   box-shadow:
@@ -66,53 +80,21 @@
 }
 
 .dskc-hero-inner {
-  padding: 1.75rem 1.25rem 0.75rem;
+  padding: 1.75rem 1.25rem 0.5rem;
 }
 @media (min-width: 640px) {
   .dskc-hero-inner {
-    padding: 2.5rem 2.25rem 1rem;
+    padding: 2.5rem 2.25rem 0.75rem;
   }
 }
 @media (min-width: 1024px) {
-  /* Two-column split at lg+: copy left, chart-card counterweight right.
-     Bottom-aligned so the card anchors toward the skyline band instead of
-     floating in the row's middle. */
   .dskc-hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2.5rem;
-    align-items: end;
-    padding: 2.75rem 2.5rem 1rem;
+    padding: 2.25rem 2.5rem 0.375rem;
   }
 }
 
 .dskc-hero-copy {
-  max-width: 38rem;
-}
-
-/* Decorative chart card anchoring the upper right (see skyline-hero.html).
-   Hidden below lg, where the single-column hero is already tall enough. */
-.dskc-hero-chart {
-  display: none;
-}
-@media (min-width: 1024px) {
-  .dskc-hero-chart {
-    display: block;
-    width: clamp(240px, 24.5vw, 350px);
-    padding: 0.875rem;
-    border-radius: 0.75rem;
-    background: rgba(4, 25, 18, 0.4);
-    box-shadow: inset 0 0 0 1px rgba(134, 239, 190, 0.4);
-  }
-  .dark .dskc-hero-chart {
-    background: rgba(2, 14, 10, 0.55);
-    box-shadow: inset 0 0 0 1px rgba(159, 247, 210, 0.5);
-  }
-  .dskc-hero-chart svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
+  max-width: 44rem;
 }
 
 .dskc-hero-kicker {
@@ -130,7 +112,7 @@
 
 .dskc-hero-title {
   margin: 0.5rem 0 0;
-  font-size: clamp(1.5rem, 1.05rem + 2.4vw, 2.6rem);
+  font-size: clamp(1.5rem, 1.05rem + 2.5vw, 2.85rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -138,16 +120,16 @@
 }
 
 .dskc-hero-sub {
-  margin: 0.75rem 0 0;
+  margin: 0.875rem 0 0;
   max-width: 34rem;
   font-size: 1rem;
   line-height: 1.55;
-  color: #f6fffb;
+  color: #fdfffe;
   text-wrap: pretty;
 }
 
 .dark .dskc-hero-sub {
-  color: #f8fffc;
+  color: #ffffff;
 }
 
 .dskc-hero-actions {
@@ -215,7 +197,6 @@
 /* Skyline art palette: fixed per color scheme so the illustration keeps
    deliberate contrast against the panel in both modes. */
 .dskc-hero {
-  --dskc-art-skydot: rgba(163, 232, 203, 0.22);
   --dskc-art-gridline: rgba(255, 255, 255, 0.13);
   --dskc-art-silhouette: rgba(255, 255, 255, 0.14);
   --dskc-art-bldg-bg: #0e3a2c;
@@ -224,15 +205,16 @@
   --dskc-art-bar-stroke: rgba(110, 240, 178, 0.95);
   --dskc-art-bar-fill: rgba(53, 217, 154, 0.26);
   --dskc-art-beacon: #6ee7b7;
-  --dskc-art-tw: #35d99a;
   --dskc-art-scatter: #6ee7b7;
   --dskc-art-trend: #9df5cd;
   --dskc-art-node-bg: #0e3a2c;
   --dskc-art-node-stroke: #9df5cd;
   --dskc-art-ground: rgba(190, 245, 222, 0.75);
+  --dskc-art-const-dot: rgba(214, 250, 232, 0.9);
+  --dskc-art-win-hot: #e9fdf3;
+  --dskc-art-bar-fill-hover: rgba(53, 217, 154, 0.52);
 }
 .dark .dskc-hero {
-  --dskc-art-skydot: rgba(190, 245, 222, 0.3);
   --dskc-art-gridline: rgba(255, 255, 255, 0.2);
   --dskc-art-silhouette: rgba(255, 255, 255, 0.19);
   --dskc-art-bldg-bg: #17553f;
@@ -241,12 +223,14 @@
   --dskc-art-bar-stroke: rgba(150, 248, 202, 1);
   --dskc-art-bar-fill: rgba(96, 236, 182, 0.36);
   --dskc-art-beacon: #8df3c4;
-  --dskc-art-tw: #5ce4ae;
   --dskc-art-scatter: #8df3c4;
   --dskc-art-trend: #b9f9dc;
   --dskc-art-node-bg: #144c3a;
   --dskc-art-node-stroke: #b9f9dc;
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
+  --dskc-art-const-dot: rgba(234, 255, 245, 0.95);
+  --dskc-art-win-hot: #f4fffa;
+  --dskc-art-bar-fill-hover: rgba(96, 236, 182, 0.58);
 }
 
 .dark .dskc-hero-skyline .dskc-art-bldg,
@@ -254,9 +238,6 @@
   stroke-width: 2.75;
 }
 
-.dskc-art-skydot {
-  fill: var(--dskc-art-skydot);
-}
 .dskc-art-gridline {
   stroke: var(--dskc-art-gridline);
 }
@@ -275,12 +256,13 @@
 .dskc-art-bar {
   stroke: var(--dskc-art-bar-stroke);
   fill: var(--dskc-art-bar-fill);
+  transition: fill 250ms ease;
+}
+.dskc-district:hover .dskc-art-bar {
+  fill: var(--dskc-art-bar-fill-hover);
 }
 .dskc-beacon {
   fill: var(--dskc-art-beacon);
-}
-.dskc-art-tw {
-  fill: var(--dskc-art-tw);
 }
 .dskc-art-scatter {
   fill: var(--dskc-art-scatter);
@@ -296,10 +278,17 @@
   stroke: var(--dskc-art-ground);
 }
 
+/* The skyline band: full-bleed inside the panel, anchored to its bottom edge.
+   Height keeps the slice crop gentle (see doc comment above). */
 .dskc-hero-skyline {
   display: block;
   width: 100%;
-  height: clamp(140px, 20vw, 250px);
+  height: clamp(185px, 23vw, 300px);
+}
+@media (min-width: 1024px) {
+  .dskc-hero-skyline {
+    height: clamp(270px, 22vw, 312px);
+  }
 }
 .dskc-hero-skyline svg {
   display: block;
@@ -307,18 +296,131 @@
   height: 100%;
 }
 
-/* Gentle looping motion: twinkling windows, pulsing spire beacons, and data
-   flowing along the trendline. Only enabled when motion is allowed. */
-@keyframes dskc-twinkle {
-  0%,
-  100% {
-    opacity: 0.25;
+/* Window-light states. Hot windows are invisible until the district is
+   hovered (pure CSS, no JS); blinking windows sit at a calm rest opacity
+   that the steps() animation overrides when motion is allowed. */
+.dskc-win-hot {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.dskc-win-hot circle {
+  fill: var(--dskc-art-win-hot);
+}
+.dskc-district:hover .dskc-win-hot {
+  opacity: 1;
+}
+.dskc-win-blink {
+  fill: var(--dskc-art-win);
+  opacity: 0.55;
+}
+
+/* Data motes rest at a faint, visible opacity so the static frame still
+   reads as a night sky with data in the air. */
+.dskc-mote {
+  opacity: 0.3;
+}
+
+/* Sky constellation: quiet counterweight to the copy block. Rest opacity
+   keeps it present but subordinate in the static frame. */
+.dskc-constellation {
+  opacity: 0.5;
+}
+.dskc-const-dot {
+  fill: var(--dskc-art-const-dot);
+}
+
+/* Transform origins for the SVG motion groups. fill-box makes percentage
+   origins resolve against each group's own bounding box (buildings scale up
+   from the ground line, nodes pop from their centers). */
+.dskc-rise,
+.dskc-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.dskc-node {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.dskc-trend-clip {
+  transform-box: fill-box;
+}
+.dskc-stat-spark rect {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* Keyframes. Every animation below is transform- or opacity-only. */
+@keyframes dskc-rise {
+  from {
+    transform: scaleY(0.02);
   }
-  50% {
-    opacity: 0.95;
+  to {
+    transform: scaleY(1);
   }
 }
-@keyframes dskc-beacon {
+@keyframes dskc-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.045);
+  }
+}
+@keyframes dskc-node-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* The clip window that "draws" the trendline: slides in from the left over
+   the first 26% of a 16s cycle, holds, then snaps back while the group is
+   faded out (the snap is never visible). */
+@keyframes dskc-trend-draw {
+  0% {
+    transform: translateX(-101%);
+  }
+  26% {
+    transform: translateX(0);
+  }
+  84% {
+    transform: translateX(0);
+  }
+  84.5% {
+    transform: translateX(-101%);
+  }
+  100% {
+    transform: translateX(-101%);
+  }
+}
+/* Group opacity for the same 16s cycle: hold while drawn, fade out gently,
+   stay dark through the clip reset, snap back to 1 while still clipped away. */
+@keyframes dskc-trend-cycle {
+  0%,
+  68% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+/* Timer-like window blink: steps() holds each state, then jumps. */
+@keyframes dskc-win-blink {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+@keyframes dskc-beacon-pulse {
   0%,
   100% {
     opacity: 0.35;
@@ -327,35 +429,139 @@
     opacity: 1;
   }
 }
-@keyframes dskc-flow {
-  to {
-    stroke-dashoffset: -110;
+/* Motes drift slowly upward and fade in/out; negative delays desync them. */
+@keyframes dskc-mote-drift {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.46;
+  }
+  78% {
+    opacity: 0.38;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
   }
 }
+/* Constellation shimmer: very slow, small opacity swing. */
+@keyframes dskc-const-shimmer {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.66;
+  }
+}
+@keyframes dskc-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.45;
+  }
+}
+@keyframes dskc-spark-rise {
+  from {
+    transform: scaleY(0.05);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .dskc-tw {
-    animation: dskc-twinkle 6s ease-in-out infinite;
+  /* City rise: staggered districts grow from the ground line on load. */
+  .dskc-rise {
+    animation: dskc-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--dskc-rise-delay, 0s) both;
   }
-  .dskc-tw2 {
-    animation-delay: 2s;
+  /* Bar cluster breathes once risen: a slow, subtle height oscillation. */
+  .dskc-breathe {
+    animation: dskc-breathe 9s ease-in-out var(--dskc-breathe-delay, 2s) infinite;
   }
-  .dskc-tw3 {
-    animation-delay: 4s;
+  /* Signal trendline: draw, hold, fade, redraw — one 16s cycle, offset so
+     the first pass begins after the city has risen. */
+  .dskc-trend-clip {
+    animation: dskc-trend-draw 16s linear 1.2s infinite both;
   }
+  .dskc-trend-group {
+    animation: dskc-trend-cycle 16s 1.2s infinite both;
+  }
+  /* Nodes pop as the drawing front passes them (one-shot). */
+  .dskc-node {
+    animation: dskc-node-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--dskc-node-delay, 0s) both;
+  }
+  /* Windows blink on independent timers. */
+  .dskc-win-blink {
+    animation: dskc-win-blink var(--dskc-wb-dur, 8s) steps(1, end) var(--dskc-wb-delay, 0s) infinite;
+  }
+  /* Spire beacons pulse. */
   .dskc-beacon {
-    animation: dskc-beacon 4.5s ease-in-out infinite;
+    animation: dskc-beacon-pulse 4.5s ease-in-out infinite;
   }
   .dskc-beacon-late {
     animation-delay: 2.25s;
   }
-  .dskc-trend-path {
-    animation: dskc-flow 22s linear infinite;
+  /* Data motes drift. */
+  .dskc-mote {
+    animation: dskc-mote-drift var(--dskc-mote-dur, 22s) linear var(--dskc-mote-delay, 0s) infinite;
+  }
+  /* Sky constellation shimmers slowly. */
+  .dskc-constellation {
+    animation: dskc-const-shimmer 12s ease-in-out infinite;
+  }
+  /* Dashboard pulse dots. */
+  .dskc-stat-pulse {
+    animation: dskc-pulse-dot 2.8s ease-in-out infinite;
+  }
+  .dskc-stat:nth-child(2) .dskc-stat-pulse {
+    animation-delay: 0.9s;
+  }
+  .dskc-stat:nth-child(3) .dskc-stat-pulse {
+    animation-delay: 1.8s;
+  }
+  /* Sparkline bars rise on load, staggered per tile. */
+  .dskc-stat-spark rect {
+    animation: dskc-spark-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .dskc-stat-spark rect:nth-child(1) {
+    animation-delay: 0.15s;
+  }
+  .dskc-stat-spark rect:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  .dskc-stat-spark rect:nth-child(3) {
+    animation-delay: 0.35s;
+  }
+  .dskc-stat-spark rect:nth-child(4) {
+    animation-delay: 0.45s;
+  }
+  .dskc-stat-spark rect:nth-child(5) {
+    animation-delay: 0.55s;
   }
 }
 
-/* Stats band + partners strip below the hero. */
+/* City dashboard stats band + partners strip below the hero. */
 .dskc-quickfacts {
   margin: 0 0 2.5rem;
+}
+
+.dskc-quickfacts-heading {
+  margin: 0 0 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--color-primary-700));
+}
+.dark .dskc-quickfacts-heading {
+  color: #34d99a;
 }
 
 .dskc-stats {
@@ -376,8 +582,8 @@
 .dskc-stat {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
-  padding: 0.875rem 1.125rem;
+  gap: 0.25rem;
+  padding: 0.875rem 1.125rem 1rem;
   border: 1px solid rgb(var(--color-neutral-200));
   border-radius: 0.5rem;
   background: rgb(var(--color-neutral-50));
@@ -385,6 +591,23 @@
 .dark .dskc-stat {
   background: rgb(var(--color-neutral-800));
   border-color: rgb(var(--color-neutral-700));
+}
+
+.dskc-stat-top {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dskc-stat-pulse {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(var(--color-primary-500));
+}
+.dark .dskc-stat-pulse {
+  background: #34d99a;
 }
 
 .dskc-stat-value {
@@ -405,6 +628,18 @@
   color: rgb(var(--color-neutral-400));
 }
 
+.dskc-stat-spark {
+  display: block;
+  width: 6rem;
+  height: auto;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  fill: rgb(var(--color-primary-500));
+}
+.dark .dskc-stat-spark {
+  fill: #34d99a;
+}
+
 .dskc-partners {
   margin: 1rem 0 0;
   text-align: center;
@@ -416,6 +651,9 @@
 }
 .dskc-partners-label {
   margin-inline-end: 0.375rem;
+}
+.dskc-partners-and {
+  margin-inline: 0.375rem;
 }
 .dskc-partners a {
   font-weight: 600;

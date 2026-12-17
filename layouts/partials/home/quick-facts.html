@@ -1,22 +1,57 @@
-{{/* Stats band + partners strip below the home hero. All figures are
-     long-standing group facts; no dates or event-specific claims. */}}
-<section class="dskc-quickfacts" aria-label="Group at a glance">
+{{/* "City dashboard" stats band + partners strip below the Signal Skyline
+     hero. Each fact reads as a live metric tile: pulse dot, value, label,
+     and a decorative sparkline. All figures are long-standing group facts;
+     no dates or event-specific claims. */}}
+<section class="dskc-quickfacts" aria-labelledby="dskc-quickfacts-heading">
+  <h2 id="dskc-quickfacts-heading" class="dskc-quickfacts-heading">Kansas City, by the numbers</h2>
   <ul class="dskc-stats">
     <li class="dskc-stat">
-      <span class="dskc-stat-value">2013</span>
+      <span class="dskc-stat-top">
+        <span class="dskc-stat-pulse" aria-hidden="true"></span>
+        <span class="dskc-stat-value">2013</span>
+      </span>
       <span class="dskc-stat-label">Founded</span>
+      <svg class="dskc-stat-spark" viewBox="0 0 96 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="18" width="12" height="6" opacity="0.25"></rect>
+        <rect x="18" y="15" width="12" height="9" opacity="0.35"></rect>
+        <rect x="36" y="12" width="12" height="12" opacity="0.45"></rect>
+        <rect x="54" y="8" width="12" height="16" opacity="0.6"></rect>
+        <rect x="72" y="4" width="12" height="20" opacity="0.9"></rect>
+      </svg>
     </li>
     <li class="dskc-stat">
-      <span class="dskc-stat-value">2,800+</span>
+      <span class="dskc-stat-top">
+        <span class="dskc-stat-pulse" aria-hidden="true"></span>
+        <span class="dskc-stat-value">2,800+</span>
+      </span>
       <span class="dskc-stat-label">Members on Meetup</span>
+      <svg class="dskc-stat-spark" viewBox="0 0 96 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="16" width="12" height="8" opacity="0.25"></rect>
+        <rect x="18" y="14" width="12" height="10" opacity="0.35"></rect>
+        <rect x="36" y="13" width="12" height="11" opacity="0.5"></rect>
+        <rect x="54" y="9" width="12" height="15" opacity="0.7"></rect>
+        <rect x="72" y="3" width="12" height="21" opacity="0.9"></rect>
+      </svg>
     </li>
     <li class="dskc-stat">
-      <span class="dskc-stat-value">2nd Thursday</span>
+      <span class="dskc-stat-top">
+        <span class="dskc-stat-pulse" aria-hidden="true"></span>
+        <span class="dskc-stat-value">2nd Thursday</span>
+      </span>
       <span class="dskc-stat-label">Monthly, 6pm in the Crossroads</span>
+      <svg class="dskc-stat-spark" viewBox="0 0 96 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="10" width="12" height="14" opacity="0.3"></rect>
+        <rect x="18" y="10" width="12" height="14" opacity="0.3"></rect>
+        <rect x="36" y="10" width="12" height="14" opacity="0.3"></rect>
+        <rect x="54" y="6" width="12" height="18" opacity="0.6"></rect>
+        <rect x="72" y="2" width="12" height="22" opacity="0.9"></rect>
+      </svg>
     </li>
   </ul>
   <p class="dskc-partners">
     <span class="dskc-partners-label">In partnership with</span>
     <a href="https://www.kcdigitaldrive.org/" target="_blank" rel="noopener noreferrer">KC Digital Drive</a>
+    <span class="dskc-partners-and">and</span>
+    <a href="https://www.keystonedistrict.org/colab" target="_blank" rel="noopener noreferrer">Keystone CoLAB</a>
   </p>
 </section>
