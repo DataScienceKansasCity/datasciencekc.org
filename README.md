@@ -2,7 +2,7 @@
 
 **Connecting, Learning, and Growing Together in the Heart of America**
 
-[Data Science Kansas City](https://datasciencekc.org) is a meetup group that connects data professionals in the Kansas City metropolitan area.
+[Data Science Kansas City](https://datasciencekc.org) is a meetup group that connects the data community in the Kansas City metropolitan area.
 
 ## 🤝 Get Involved
 
@@ -22,4 +22,4 @@
 
 ---
 
-*Data Science Kansas City - Where Data Professionals Connect, Learn, and Grow Together*
+*Data Science Kansas City - Where the Data Community Connects, Learns, and Grows Together*

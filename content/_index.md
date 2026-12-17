@@ -1,6 +1,6 @@
 ---
 title: "Data Science Kansas City | Meetup for the Data Community"
-description: "Meetup group in Kansas City fostering collaboration and growth for data professionals."
+description: "Meetup group in Kansas City fostering collaboration and growth for the data community."
 hideTitle: true
 ---
 
@@ -8,9 +8,9 @@ hideTitle: true
 
 **Connecting, Learning, and Growing Together in the Heart of America**
 
-Data Science Kansas City is a meetup group connecting data professionals in the Kansas City metropolitan area. Whether you're a seasoned data scientist, a machine learning engineer, a data analyst, a student, or just starting your journey in data science, you'll find a welcoming community here.
+Data Science Kansas City is a meetup group connecting the data community in the Kansas City metropolitan area. Whether you're a seasoned data scientist, a machine learning engineer, a data analyst, a student, or just starting your journey in data science, you'll find a welcoming community here.
 
-**Our mission:** Foster the local data community by bringing together supply of & demand for data professionals in our region using in-person events that drive sharing of knowledge and increase connection.
+**Our mission:** Foster the local data community by bringing together supply of & demand for data community members in our region using in-person events that drive sharing of knowledge and increase connection.
 
 {{< youtube JdYqYg-sWLo >}}
 
@@ -26,7 +26,7 @@ Data Science Kansas City is a meetup group connecting data professionals in the 
 
 Check out our [Meetup page](/meetup) to RSVP for upcoming events.
 
-Most events are held on the second Thursday of each month at 6:00pm at [Keystone Colab](https://www.keystonedistrict.org/) in the Crossroads.
+Dates, times, and locations vary by event — check each listing for current details.
 
 **Featured events:**
 
@@ -36,7 +36,7 @@ Most events are held on the second Thursday of each month at 6:00pm at [Keystone
 
 Both showcases are in lightning talk format, with 10-15 minute presentations.
 
-If you are interested in speaking at a monthly meetup or one of our regional showcases, please [contact us](mailto:dskc.group@gmail.com)!
+If you are interested in speaking at one of our meetups or regional showcases, please [contact us](mailto:dskc.group@gmail.com)!
 
 ---
 
@@ -49,7 +49,7 @@ This group is geared towards data scientists doing statistical analysis, predict
 Not a data scientist, but interested in this type of data science?
 Attend the meetup and learn more about what data scientists do.
 
-{{< figure src="/img/meetup-photos/Showcase-1.jpg" alt="Data Science Meetup Event" caption="Discuss and network with other data professionals before and after the monthly presentation" class="float-right w-1/4 ml-4" >}}
+{{< figure src="/img/meetup-photos/Showcase-1.jpg" alt="Data Science Meetup Event" caption="Discuss and network with others in the data community before and after each presentation" class="float-right w-1/4 ml-4" >}}
 
 ---
 
@@ -88,7 +88,7 @@ We're always looking for new ideas and topics to cover, and we're not tied to an
 The group was founded in 2013, and has been in the hands of many wonderful organizers over its lifetime.
 Currently, the group is organized by Aaron Moss, Nathan Smith, and Bradley Dice.
 Data Science KC is proud to partner with [KC Digital Drive](https://www.kcdigitaldrive.org/) in our aims of contributing to workforce development and advancing technology in the Kansas City area.
-[Keystone Colab](https://www.keystonedistrict.org/) graciously hosts our events.
+[Keystone Colab](https://www.keystonedistrict.org/) has graciously hosted our events.
 
 {{< figure src="/img/meetup-photos/Social-1.jpg" alt="DSKC Social Event" caption="Building connections and sharing knowledge together" class="w-2/3 mx-auto" >}}
 
@@ -105,9 +105,9 @@ Visit our [Meetup page](/meetup) to join and stay updated on upcoming in-person 
 ### Connect Online
 
 - **Slack Community:** [Join our active Slack workspace](/slack) for ongoing discussions
-- **LinkedIn Group:** [Join our LinkedIn group](/linkedin) to connect with other data professionals
+- **LinkedIn Group:** [Join our LinkedIn group](/linkedin) to connect with others in the data community
 
-{{< figure src="/img/meetup-photos/Social-2.jpg" alt="DSKC Social Event" caption="Networking and socializing with other data professionals" class="w-2/3 mx-auto" >}}
+{{< figure src="/img/meetup-photos/Social-2.jpg" alt="DSKC Social Event" caption="Networking and socializing with fellow members of the data community" class="w-2/3 mx-auto" >}}
 
 ---
 
@@ -115,9 +115,9 @@ Visit our [Meetup page](/meetup) to join and stay updated on upcoming in-person 
 
 We're grateful for the support of local organizations that help make our community possible.
 
-A crucial part of what we do is connecting supply of & demand for data professionals in our region, by building a network of education and employment opportunities.
+A crucial part of what we do is connecting supply of & demand for data community members in our region, by building a network of education and employment opportunities.
 On the supply side, we work with local universities to connect students with internships and job opportunities.
-On the demand side, we work with local companies to connect them with data professionals who may be a good fit for their team.
+On the demand side, we work with local companies to connect them with data community members who may be a good fit for their team.
 We are also eager to collaborate with other local organizations seeking to grow the data community in our region.
 
 Interested in sponsoring an event or partnering with us? [Contact us](#contact) to learn more.
@@ -157,4 +157,4 @@ Past sponsors include:
 
 ---
 
-*Data Science Kansas City - Where Data Professionals Connect, Learn, and Grow Together*
+*Data Science Kansas City - Where the Data Community Connects, Learns, and Grows Together*

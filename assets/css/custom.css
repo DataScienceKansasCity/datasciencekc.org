@@ -206,9 +206,9 @@
   --dskc-art-bar-fill: rgba(53, 217, 154, 0.26);
   --dskc-art-beacon: #6ee7b7;
   --dskc-art-scatter: #6ee7b7;
-  --dskc-art-trend: #9df5cd;
+  --dskc-art-trend: #c5f9e0;
   --dskc-art-node-bg: #0e3a2c;
-  --dskc-art-node-stroke: #9df5cd;
+  --dskc-art-node-stroke: #c5f9e0;
   --dskc-art-ground: rgba(190, 245, 222, 0.75);
   --dskc-art-const-dot: rgba(214, 250, 232, 0.9);
   --dskc-art-win-hot: #e9fdf3;
@@ -224,9 +224,9 @@
   --dskc-art-bar-fill: rgba(96, 236, 182, 0.36);
   --dskc-art-beacon: #8df3c4;
   --dskc-art-scatter: #8df3c4;
-  --dskc-art-trend: #b9f9dc;
+  --dskc-art-trend: #ddfeec;
   --dskc-art-node-bg: #144c3a;
-  --dskc-art-node-stroke: #b9f9dc;
+  --dskc-art-node-stroke: #ddfeec;
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
   --dskc-art-const-dot: rgba(234, 255, 245, 0.95);
   --dskc-art-win-hot: #f4fffa;
@@ -253,6 +253,13 @@
 .dskc-art-bldg {
   stroke: var(--dskc-art-bldg-stroke);
 }
+/* Narrow viewports render the city smaller: swap the dense window-dot
+   texture for a coarser pattern so it reads as windows, not noise. */
+@media (max-width: 1023px) {
+  .dskc-art-bldg {
+    fill: url(#dskcPatDotCoarse);
+  }
+}
 .dskc-art-bar {
   stroke: var(--dskc-art-bar-stroke);
   fill: var(--dskc-art-bar-fill);
@@ -269,6 +276,11 @@
 }
 .dskc-art-trend {
   stroke: var(--dskc-art-trend);
+}
+/* Wide, low-opacity under-stroke under the trend: keeps the signal
+   luminous where it crosses facades without muddying the dual reading. */
+.dskc-art-trend-glow {
+  opacity: 0.22;
 }
 .dskc-art-node {
   fill: var(--dskc-art-node-bg);
@@ -317,13 +329,13 @@
 /* Data motes rest at a faint, visible opacity so the static frame still
    reads as a night sky with data in the air. */
 .dskc-mote {
-  opacity: 0.3;
+  opacity: 0.42;
 }
 
 /* Sky constellation: quiet counterweight to the copy block. Rest opacity
    keeps it present but subordinate in the static frame. */
 .dskc-constellation {
-  opacity: 0.5;
+  opacity: 0.62;
 }
 .dskc-const-dot {
   fill: var(--dskc-art-const-dot);
@@ -436,10 +448,10 @@
     opacity: 0;
   }
   18% {
-    opacity: 0.46;
+    opacity: 0.56;
   }
   78% {
-    opacity: 0.38;
+    opacity: 0.48;
   }
   100% {
     transform: translateY(-28px);
@@ -450,10 +462,10 @@
 @keyframes dskc-const-shimmer {
   0%,
   100% {
-    opacity: 0.4;
+    opacity: 0.52;
   }
   50% {
-    opacity: 0.66;
+    opacity: 0.8;
   }
 }
 @keyframes dskc-pulse-dot {

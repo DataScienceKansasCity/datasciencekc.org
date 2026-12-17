@@ -8,7 +8,7 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", { level: 1, name: /meetup for data professionals/i })
+    page.getByRole("heading", { level: 1, name: /meetup for the data community/i })
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "See upcoming events" })).toHaveAttribute(
     "href",
@@ -32,7 +32,7 @@ test("home quick facts and partners strip render below the hero", async ({ page 
   await expect(stats).toHaveCount(3);
   await expect(stats.nth(0)).toContainText("2013");
   await expect(stats.nth(1)).toContainText(/2,800\+/);
-  await expect(stats.nth(2)).toContainText(/2nd Thursday/i);
+  await expect(stats.nth(2)).toContainText(/Seasonal signature events/i);
 
   // Scope to the partners strip: KC Digital Drive also appears in the
   // sponsors list further down the page.

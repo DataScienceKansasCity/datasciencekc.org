@@ -9,7 +9,7 @@
        - trendline nodes pop as the drawing front passes them (one-shot);
        - a few windows blink on timers (steps()), spire beacons pulse,
          and data motes drift upward in the sky;
-       - a faint rising constellation of sky dots shimmers very slowly
+       - a rising constellation of sky dots shimmers very slowly
          (opacity only);
        - hovering a district lights its windows and warms the bar cluster
          (pure CSS :hover).
@@ -17,17 +17,20 @@
      composed end-state: buildings at full height, trendline drawn,
      nodes visible, motes at rest opacity.
      The svg is cropped at the sides (preserveAspectRatio slice): at desktop
-     band sizes roughly the outer 112 units on each side are clipped, so the
-     trendline endpoints and nodes live inside x in [170, 1280]; narrower
+     band sizes roughly the outer 57 units on each side are clipped, so the
+     trendline endpoints and nodes live inside x in [170, 1232]; narrower
      viewports crop further and intentionally show the center of the city.
+     The trend stroke rides a wide, low-opacity glow under-stroke so it stays
+     luminous where it crosses facades; below 1024px the window-dot texture
+     swaps to a coarser pattern (custom.css) so small renders stay clean.
      All artwork is decorative (aria-hidden); all copy is real HTML. */}}
 <section class="dskc-hero" aria-labelledby="dskc-hero-heading">
   <div class="dskc-hero-inner">
     <div class="dskc-hero-copy">
-      <p class="dskc-hero-kicker">Kansas City &middot; Crossroads</p>
-      <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for data professionals</h1>
+      <p class="dskc-hero-kicker">Heart of America</p>
+      <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for the data community</h1>
       <p class="dskc-hero-sub">
-        Monthly meetups for data scientists, analysts, engineers, and students.
+        Meetups for data scientists, analysts, engineers, and students.
         Free to attend, and open to all skill levels.
       </p>
       <div class="dskc-hero-actions">
@@ -42,6 +45,10 @@
         <pattern id="dskcPatDot" width="22" height="22" patternUnits="userSpaceOnUse">
           <rect class="dskc-art-bldg-bg" width="22" height="22"></rect>
           <circle class="dskc-art-win" cx="11" cy="11" r="2.4"></circle>
+        </pattern>
+        <pattern id="dskcPatDotCoarse" width="36" height="36" patternUnits="userSpaceOnUse">
+          <rect class="dskc-art-bldg-bg" width="36" height="36"></rect>
+          <circle class="dskc-art-win" cx="18" cy="18" r="3"></circle>
         </pattern>
         <clipPath id="dskcTrendClip">
           <rect class="dskc-trend-clip" x="0" y="0" width="1440" height="404"></rect>
@@ -58,7 +65,7 @@
       <g class="dskc-art-silhouette">
         <rect x="36" y="300" width="28" height="100"></rect>
         <rect x="330" y="286" width="26" height="114"></rect>
-        <rect x="790" y="292" width="26" height="108"></rect>
+        <rect x="948" y="292" width="26" height="108"></rect>
         <rect x="1188" y="282" width="24" height="118"></rect>
         <rect x="1310" y="296" width="22" height="104"></rect>
       </g>
@@ -180,26 +187,30 @@
       {{/* Faint data constellation in the upper-right sky: dots rising
            left-to-right, an echo of the trendline. Decorative only. */}}
       <g class="dskc-constellation">
-        <circle class="dskc-const-dot" cx="990" cy="112" r="2" opacity="0.55"></circle>
-        <circle class="dskc-const-dot" cx="1078" cy="92" r="2.3" opacity="0.7"></circle>
-        <circle class="dskc-const-dot" cx="1166" cy="74" r="2.6" opacity="0.85"></circle>
-        <circle class="dskc-const-dot" cx="1254" cy="58" r="2.9"></circle>
+        <circle class="dskc-const-dot" cx="975" cy="112" r="2.4" opacity="0.55"></circle>
+        <circle class="dskc-const-dot" cx="1063" cy="92" r="2.7" opacity="0.7"></circle>
+        <circle class="dskc-const-dot" cx="1151" cy="74" r="3" opacity="0.85"></circle>
+        <circle class="dskc-const-dot" cx="1239" cy="58" r="3.3"></circle>
       </g>
 
       {{/* Signal trendline: draws left-to-right through a sliding clip
            window, holds, fades, and redraws on a slow cycle. Nodes pop
-           once, timed to the drawing front of the first pass. */}}
+           once, timed to the drawing front of the first pass. A wide
+           low-opacity glow under-stroke keeps it luminous over facades. */}}
       <g class="dskc-trend-group" clip-path="url(#dskcTrendClip)">
+        <path class="dskc-art-trend dskc-art-trend-glow"
+          d="M170,318 L390,236 L639,258 L880,186 L1010,144 L1232,100"
+          fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
         <path class="dskc-art-trend dskc-trend-path"
-          d="M170,308 L390,246 L630,266 L870,190 L1090,168 L1280,104"
+          d="M170,318 L390,236 L639,258 L880,186 L1010,144 L1232,100"
           fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
         <g class="dskc-art-node" stroke-width="2">
-          <circle class="dskc-node" style="--dskc-node-delay: 1.81s" cx="170" cy="308" r="4"></circle>
-          <circle class="dskc-node" style="--dskc-node-delay: 2.44s" cx="390" cy="246" r="4"></circle>
-          <circle class="dskc-node" style="--dskc-node-delay: 3.12s" cx="630" cy="266" r="4"></circle>
-          <circle class="dskc-node" style="--dskc-node-delay: 3.81s" cx="870" cy="190" r="4"></circle>
-          <circle class="dskc-node" style="--dskc-node-delay: 4.44s" cx="1090" cy="168" r="4"></circle>
-          <circle class="dskc-node" style="--dskc-node-delay: 4.99s" cx="1280" cy="104" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 1.81s" cx="170" cy="318" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 2.44s" cx="390" cy="236" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 3.15s" cx="639" cy="258" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 3.84s" cx="880" cy="186" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 4.22s" cx="1010" cy="144" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 4.85s" cx="1232" cy="100" r="4"></circle>
         </g>
       </g>
 
