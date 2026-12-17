@@ -31,3 +31,479 @@
 .prose {
   max-width: none;
 }
+
+/* ---------------------------------------------------------------------------
+   "Skyline as Data" home hero: dark panel whose inline-SVG skyline doubles as
+   a data visualization (dot-window buildings, bar-chart towers, scatter +
+   trendline sky). The hero is dark in both color schemes, so its panel colors
+   are fixed; everything outside the hero uses theme variables.
+   --------------------------------------------------------------------------- */
+
+.dskc-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(120% 95% at 88% -12%, rgba(16, 212, 142, 0.26), transparent 58%),
+    linear-gradient(158deg, #071f17 0%, #0a3325 58%, #0d4531 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(110, 231, 183, 0.35),
+    0 1px 2px rgba(4, 25, 18, 0.25);
+}
+
+/* Dark mode: the page background is also dark, so lift the panel fill a step
+   and give it a brighter edge + drop shadow to keep it a distinct object. */
+.dark .dskc-hero {
+  background:
+    radial-gradient(120% 95% at 88% -12%, rgba(16, 212, 142, 0.3), transparent 58%),
+    linear-gradient(158deg, #0a2a1f 0%, #0e3d2c 58%, #125039 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(134, 239, 190, 0.5),
+    0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.dskc-hero-inner {
+  padding: 1.75rem 1.25rem 0.75rem;
+}
+@media (min-width: 640px) {
+  .dskc-hero-inner {
+    padding: 2.5rem 2.25rem 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  /* Two-column split at lg+: copy left, chart-card counterweight right.
+     Bottom-aligned so the card anchors toward the skyline band instead of
+     floating in the row's middle. */
+  .dskc-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem;
+    align-items: end;
+    padding: 2.75rem 2.5rem 1rem;
+  }
+}
+
+.dskc-hero-copy {
+  max-width: 38rem;
+}
+
+/* Decorative chart card anchoring the upper right (see skyline-hero.html).
+   Hidden below lg, where the single-column hero is already tall enough. */
+.dskc-hero-chart {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .dskc-hero-chart {
+    display: block;
+    width: clamp(240px, 24.5vw, 350px);
+    padding: 0.875rem;
+    border-radius: 0.75rem;
+    background: rgba(4, 25, 18, 0.5);
+    box-shadow: inset 0 0 0 1px rgba(134, 239, 190, 0.55);
+  }
+  .dark .dskc-hero-chart {
+    background: rgba(2, 14, 10, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(159, 247, 210, 0.7);
+  }
+  .dskc-hero-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.dskc-hero-kicker {
+  margin: 0 0 0.375rem;
+  max-width: 32rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #dcfce9;
+}
+
+.dark .dskc-hero-kicker {
+  color: #f0fff7;
+}
+
+.dskc-hero-title {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.5rem, 1.05rem + 2.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #f2fff8;
+}
+
+.dskc-hero-sub {
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #ffffff;
+  text-wrap: pretty;
+}
+
+.dark .dskc-hero-sub {
+  color: #ffffff;
+}
+
+.dskc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.dskc-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: #34d99a;
+  color: #021f16;
+  transition: background-color 150ms ease;
+}
+.dskc-hero-cta:hover {
+  background: #5ce4ae;
+  text-decoration: none;
+}
+
+/* Secondary CTA: a quiet underlined text link on small screens so the solid
+   primary stays dominant; a firmly outlined button from sm up. */
+.dskc-hero-cta-ghost {
+  background: transparent;
+  box-shadow: none;
+  padding: 0.375rem 0.125rem;
+  font-size: 0.875rem;
+  color: #9ef0c9;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.08em;
+}
+.dskc-hero-cta-ghost:hover {
+  background: transparent;
+  color: #d3fbe6;
+}
+@media (min-width: 640px) {
+  .dskc-hero-cta-ghost {
+    background: rgba(110, 231, 183, 0.1);
+    box-shadow: inset 0 0 0 2px rgba(159, 247, 210, 0.85);
+    padding: 0.625rem 1.125rem;
+    font-size: 0.9375rem;
+    color: #eafff5;
+    text-decoration: none;
+  }
+  .dskc-hero-cta-ghost:hover {
+    background: rgba(110, 231, 183, 0.2);
+    color: #ffffff;
+  }
+}
+
+.dskc-hero-cta:focus-visible,
+.dskc-partners a:focus-visible {
+  outline: 2px solid #6ee7b7;
+  outline-offset: 2px;
+}
+
+/* Skyline art palette: fixed per color scheme so the illustration keeps
+   deliberate contrast against the panel in both modes. */
+.dskc-hero {
+  --dskc-art-skydot: rgba(163, 232, 203, 0.28);
+  --dskc-art-gridline: rgba(255, 255, 255, 0.17);
+  --dskc-art-silhouette: rgba(134, 239, 172, 0.28);
+  --dskc-art-bldg-bg: #0e3a2c;
+  --dskc-art-win: rgba(200, 248, 228, 0.8);
+  --dskc-art-bldg-stroke: rgba(178, 247, 214, 0.95);
+  --dskc-art-bar-stroke: rgba(120, 243, 185, 1);
+  --dskc-art-bar-fill: rgba(53, 217, 154, 0.42);
+  --dskc-art-beacon: #6ee7b7;
+  --dskc-art-tw: #35d99a;
+  --dskc-art-trend: #9df5cd;
+  --dskc-art-node-bg: #0e3a2c;
+  --dskc-art-node-stroke: #9df5cd;
+  --dskc-art-ground: rgba(200, 248, 228, 0.88);
+}
+.dark .dskc-hero {
+  --dskc-art-skydot: rgba(190, 245, 222, 0.38);
+  --dskc-art-gridline: rgba(255, 255, 255, 0.25);
+  --dskc-art-silhouette: rgba(134, 239, 172, 0.4);
+  --dskc-art-bldg-bg: #17553f;
+  --dskc-art-win: rgba(228, 254, 242, 0.92);
+  --dskc-art-bldg-stroke: rgba(205, 252, 232, 1);
+  --dskc-art-bar-stroke: rgba(182, 250, 218, 1);
+  --dskc-art-bar-fill: rgba(96, 236, 182, 0.62);
+  --dskc-art-beacon: #8df3c4;
+  --dskc-art-tw: #5ce4ae;
+  --dskc-art-trend: #b9f9dc;
+  --dskc-art-node-bg: #144c3a;
+  --dskc-art-node-stroke: #b9f9dc;
+  --dskc-art-ground: rgba(222, 253, 239, 0.88);
+}
+
+.dark .dskc-hero-skyline .dskc-art-bldg,
+.dark .dskc-hero-skyline .dskc-art-bar {
+  stroke-width: 2.75;
+}
+
+.dskc-art-skydot {
+  fill: var(--dskc-art-skydot);
+}
+.dskc-art-gridline {
+  stroke: var(--dskc-art-gridline);
+}
+.dskc-art-silhouette {
+  fill: var(--dskc-art-silhouette);
+  stroke: rgba(134, 239, 172, 0.6);
+  stroke-width: 1;
+}
+.dskc-art-bldg-bg {
+  fill: var(--dskc-art-bldg-bg);
+}
+.dskc-art-win {
+  fill: var(--dskc-art-win);
+}
+.dskc-art-bldg {
+  stroke: var(--dskc-art-bldg-stroke);
+}
+.dskc-art-bar {
+  stroke: var(--dskc-art-bar-stroke);
+  fill: var(--dskc-art-bar-fill);
+}
+.dskc-beacon {
+  fill: var(--dskc-art-beacon);
+}
+.dskc-art-tw {
+  fill: var(--dskc-art-tw);
+}
+.dskc-art-trend {
+  stroke: var(--dskc-art-trend);
+}
+.dskc-art-node {
+  fill: var(--dskc-art-node-bg);
+  stroke: var(--dskc-art-node-stroke);
+}
+.dskc-art-ground {
+  stroke: var(--dskc-art-ground);
+}
+
+.dskc-hero-skyline {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 20vw, 250px);
+}
+.dskc-hero-skyline svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Wide screens (xl+): the hero goes full-bleed. The dark panel and skyline
+   span the viewport edge to edge, while the copy + chart stay on a centered
+   measure that lines up with the page content beneath. The skyline band grows
+   so the skyline / bar-chart composition stays the clear visual anchor. */
+@media (min-width: 1280px) {
+  .dskc-hero {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+  }
+  .dskc-hero-inner {
+    /* 1024px content measure + 2.5rem side padding keeps hero copy aligned
+       with the article / quick-facts column under the full-bleed panel. */
+    max-width: 1104px;
+    margin-inline: auto;
+  }
+  .dskc-hero-skyline {
+    height: clamp(200px, 16vw, 320px);
+  }
+  .dskc-hero-skyline .dskc-art-bldg,
+  .dskc-hero-skyline .dskc-art-bar {
+    stroke-width: 2.5;
+  }
+  .dark .dskc-hero-skyline .dskc-art-bldg,
+  .dark .dskc-hero-skyline .dskc-art-bar {
+    stroke-width: 3;
+  }
+}
+
+/* Poster-width screens (>=1600px): one deliberate full-bleed composition.
+   The copy stays on the page grid (aligned with the header and the content
+   below), the chart card grows into a true counterweight with a soft drop
+   shadow, faint data gridlines tie the open field to the chart / skyline
+   language, and the skyline band rises to meet the content so card, CTAs,
+   and rooftops share one horizon. */
+@media (min-width: 1600px) {
+  .dskc-hero {
+    --dskc-fieldline: rgba(255, 255, 255, 0.075);
+  }
+  .dark .dskc-hero {
+    --dskc-fieldline: rgba(255, 255, 255, 0.11);
+  }
+  .dskc-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--dskc-fieldline) 0 1px,
+      transparent 1px 80px
+    );
+    -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 78%);
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 78%);
+  }
+  .dskc-hero-inner {
+    /* Keep the copy on the page grid (same left margin as the header and
+       the content below); pull the bottom padding in so the chart card and
+       CTAs sit close to the skyline horizon instead of floating above it. */
+    padding-bottom: 0.5rem;
+  }
+  .dskc-hero-chart {
+    width: clamp(300px, 24vw, 400px);
+    padding: 1rem;
+    box-shadow:
+      inset 0 0 0 1px rgba(134, 239, 190, 0.55),
+      0 12px 32px rgba(2, 14, 10, 0.35);
+  }
+  .dark .dskc-hero-chart {
+    box-shadow:
+      inset 0 0 0 1px rgba(159, 247, 210, 0.7),
+      0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  .dskc-hero-skyline {
+    height: 15vw;
+    margin-top: -1.25rem;
+  }
+}
+
+/* Gentle looping motion: twinkling windows, pulsing spire beacons, and data
+   flowing along the trendline. Only enabled when motion is allowed. */
+@keyframes dskc-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes dskc-beacon {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes dskc-flow {
+  to {
+    stroke-dashoffset: -110;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dskc-tw {
+    animation: dskc-twinkle 6s ease-in-out infinite;
+  }
+  .dskc-tw2 {
+    animation-delay: 2s;
+  }
+  .dskc-tw3 {
+    animation-delay: 4s;
+  }
+  .dskc-beacon {
+    animation: dskc-beacon 4.5s ease-in-out infinite;
+  }
+  .dskc-beacon-late {
+    animation-delay: 2.25s;
+  }
+  .dskc-trend-path {
+    animation: dskc-flow 22s linear infinite;
+  }
+}
+
+/* Stats band + partners strip below the hero. */
+.dskc-quickfacts {
+  margin: 0 0 2.5rem;
+}
+
+.dskc-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .dskc-stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+.dskc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid rgb(var(--color-neutral-200));
+  border-radius: 0.5rem;
+  background: rgb(var(--color-neutral-50));
+}
+.dark .dskc-stat {
+  background: rgb(var(--color-neutral-800));
+  border-color: rgb(var(--color-neutral-700));
+}
+
+.dskc-stat-value {
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: rgb(var(--color-primary-600));
+}
+.dark .dskc-stat-value {
+  color: #34d99a;
+}
+
+.dskc-stat-label {
+  font-size: 0.875rem;
+  color: rgb(var(--color-neutral-600));
+}
+.dark .dskc-stat-label {
+  color: rgb(var(--color-neutral-400));
+}
+
+.dskc-partners {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgb(var(--color-neutral-600));
+}
+.dark .dskc-partners {
+  color: rgb(var(--color-neutral-400));
+}
+.dskc-partners-label {
+  margin-inline-end: 0.375rem;
+}
+.dskc-partners a {
+  font-weight: 600;
+  color: rgb(var(--color-primary-600));
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+.dark .dskc-partners a {
+  color: #10d48e;
+}

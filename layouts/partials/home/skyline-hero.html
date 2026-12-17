@@ -1,0 +1,123 @@
+{{/* "Skyline as Data" home hero: dark gradient panel with inline SVG data
+     visualization. Composition rules:
+       - desktop (lg+): two-column grid — copy left, a decorative "chart
+         card" (rising bars + trendline) anchoring the upper right;
+       - the trendline motif lives in ONE place: the chart card. The
+         skyline sky keeps only beacons; the data particles live on
+         the buildings;
+       - building tiers: faint flat silhouettes (backdrop), outlined
+         dot-window buildings (front row), solid bar-chart towers (data);
+       - the svg is cropped at the sides (preserveAspectRatio slice), so no
+         key element sits within 40 units of either edge.
+     All artwork is decorative (aria-hidden); all copy is real HTML. */}}
+<section class="dskc-hero" aria-labelledby="dskc-hero-heading">
+  <div class="dskc-hero-inner">
+    <div class="dskc-hero-copy">
+      <p class="dskc-hero-kicker">Connecting, Learning, and Growing in the Heart of America</p>
+      <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for the data community</h1>
+      <p class="dskc-hero-sub">
+        Meetups for data scientists, analysts, engineers, and students.
+        Free to attend, and open to all skill levels.
+      </p>
+      <div class="dskc-hero-actions">
+        <a href="/meetup" class="dskc-hero-cta">See upcoming events</a>
+        <a href="/slack" class="dskc-hero-cta dskc-hero-cta-ghost">Join our Slack</a>
+      </div>
+    </div>
+    <div class="dskc-hero-chart" aria-hidden="true">
+      <svg viewBox="0 0 340 210" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dskcPatChart" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dskc-art-skydot" cx="11" cy="11" r="1.4"></circle>
+          </pattern>
+        </defs>
+        <rect x="14" y="14" width="312" height="168" fill="url(#dskcPatChart)"></rect>
+        <g class="dskc-art-gridline" stroke-width="1" stroke-dasharray="2 8">
+          <line x1="14" y1="72" x2="326" y2="72"></line>
+          <line x1="14" y1="126" x2="326" y2="126"></line>
+        </g>
+        <g class="dskc-art-bar" stroke-width="2">
+          <rect x="40" y="128" width="30" height="52"></rect>
+          <rect x="86" y="112" width="30" height="68"></rect>
+          <rect x="132" y="120" width="30" height="60"></rect>
+          <rect x="178" y="92" width="30" height="88"></rect>
+          <rect x="224" y="76" width="30" height="104"></rect>
+          <rect x="270" y="56" width="30" height="124"></rect>
+        </g>
+        <path class="dskc-art-trend dskc-trend-path" d="M55,112 L101,96 L147,104 L193,76 L239,60 L285,40"
+          fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"></path>
+        <g class="dskc-art-node" stroke-width="2">
+          <circle cx="55" cy="112" r="3.5"></circle>
+          <circle cx="101" cy="96" r="3.5"></circle>
+          <circle cx="147" cy="104" r="3.5"></circle>
+          <circle cx="193" cy="76" r="3.5"></circle>
+          <circle cx="239" cy="60" r="3.5"></circle>
+          <circle cx="285" cy="40" r="3.5"></circle>
+        </g>
+        <line class="dskc-art-ground" x1="24" y1="180" x2="316" y2="180" stroke-width="2"></line>
+      </svg>
+    </div>
+  </div>
+  <div class="dskc-hero-skyline" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dskcPatDot" width="22" height="22" patternUnits="userSpaceOnUse">
+          <rect class="dskc-art-bldg-bg" width="22" height="22"></rect>
+          <circle class="dskc-art-win" cx="11" cy="11" r="2.4"></circle>
+        </pattern>
+      </defs>
+
+      <g class="dskc-art-gridline" stroke-width="1" stroke-dasharray="2 10">
+        <line x1="0" y1="200" x2="1440" y2="200"></line>
+        <line x1="0" y1="246" x2="1440" y2="246"></line>
+        <line x1="0" y1="292" x2="1440" y2="292"></line>
+      </g>
+
+      <g class="dskc-art-silhouette">
+        <rect x="140" y="292" width="24" height="62"></rect>
+        <rect x="352" y="270" width="26" height="84"></rect>
+        <rect x="636" y="256" width="24" height="98"></rect>
+        <rect x="964" y="262" width="28" height="92"></rect>
+        <rect x="1168" y="250" width="24" height="104"></rect>
+      </g>
+
+      <g class="dskc-art-bldg" stroke-width="2" fill="url(#dskcPatDot)">
+        <rect x="40" y="268" width="88" height="86"></rect>
+        <rect x="392" y="214" width="116" height="140"></rect>
+        <rect x="540" y="176" width="92" height="178"></rect>
+        <rect x="664" y="232" width="104" height="122"></rect>
+        <rect x="1000" y="246" width="160" height="108"></rect>
+        <rect x="1196" y="196" width="92" height="158"></rect>
+        <rect x="1320" y="240" width="76" height="114"></rect>
+      </g>
+
+      <g class="dskc-art-bar" stroke-width="2">
+        <rect x="168" y="250" width="34" height="104"></rect>
+        <rect x="212" y="222" width="34" height="132"></rect>
+        <rect x="256" y="238" width="34" height="116"></rect>
+        <rect x="300" y="204" width="34" height="150"></rect>
+        <rect x="790" y="258" width="34" height="96"></rect>
+        <rect x="834" y="228" width="34" height="126"></rect>
+        <rect x="878" y="244" width="34" height="110"></rect>
+        <rect x="922" y="200" width="34" height="154"></rect>
+      </g>
+
+      <circle class="dskc-beacon" cx="586" cy="170" r="3.5"></circle>
+      <circle class="dskc-beacon dskc-beacon-late" cx="1242" cy="190" r="3"></circle>
+
+      <g class="dskc-art-tw" opacity="0.8">
+        <circle class="dskc-tw" cx="424" cy="248" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="468" cy="288" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="568" cy="214" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="602" cy="254" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="576" cy="300" r="3"></circle>
+        <circle class="dskc-tw" cx="1228" cy="234" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="1256" cy="278" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="1224" cy="318" r="3"></circle>
+        <circle class="dskc-tw" cx="1044" cy="306" r="3"></circle>
+      </g>
+
+      <line class="dskc-art-ground" x1="0" y1="354" x2="1440" y2="354" stroke-width="2"></line>
+    </svg>
+  </div>
+</section>
