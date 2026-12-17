@@ -22,7 +22,9 @@
     {{ end }}
   {{ end }}
   {{ if not .Site.Params.disableTextInHeader | default true }}
-    <a href="{{ "" | relLangURL }}" class="text-base font-medium min-w-0 shrink">
+    <a href="{{ "" | relLangURL }}" class="flex items-center gap-2 text-base font-medium min-w-0 shrink">
+      {{/* The brand tile (dskc_icon_square.png) is the sole mark; the
+           wordmark type itself carries the data-viz voice. */}}
       <h1 class="m-0 text-xl sm:text-2xl font-bold leading-tight">Data Science <wbr>Kansas&nbsp;City</h1>
     </a>
   {{ end }}

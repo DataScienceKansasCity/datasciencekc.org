@@ -6,7 +6,11 @@
 # https://blowfish.page/docs/configuration/#theme-parameters
 
 colorScheme = "forest"
-defaultAppearance = "light" # valid options: light or dark
+# Dark-first identity ("Skyline as Data" night-sky system). The appearance
+# toggle still works; visitors with a saved preference keep it, first-time
+# visitors land on the night palette. Light mode remains a tuned paper-day
+# variant of the same token system (see assets/css/custom.css).
+defaultAppearance = "dark" # valid options: light or dark
 autoSwitchAppearance = false
 
 enableSearch = false
@@ -86,7 +90,9 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   showPagination = true
   invertPagination = false
   showReadingTime = true
-  showTableOfContents = false
+  # Right-rail TOC: fills the article's desktop margin with a functional
+  # "On this page" column in the same data voice (styled in custom.css).
+  showTableOfContents = true
   # showRelatedContent = false
   # relatedContentLimit = 3
   showTaxonomies = false # use showTaxonomies OR showCategoryOnly, not both
