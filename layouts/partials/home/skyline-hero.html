@@ -2,18 +2,26 @@
      visualization. Composition rules:
        - desktop (lg+): two-column grid — copy left, a decorative "chart
          card" (rising bars + trendline) anchoring the upper right;
-       - the trendline motif lives in ONE place: the chart card. The
-         skyline sky keeps only beacons; the data particles live on
-         the buildings;
+       - the trendline motif lives in ONE place: the chart card. The skyline
+         sky keeps only stars and rooftop beacons;
        - building tiers: faint flat silhouettes (backdrop), outlined
-         dot-window buildings (front row), solid bar-chart towers (data);
+         dot-window buildings with art-deco stepped-setback crowns (front
+         row), solid bar-chart towers (data); one central ziggurat tower
+         carries the antenna mast;
+       - the twinkle dots are STARS: they hang in the free sky ABOVE every
+         rooftop and never overlap a building;
        - the svg is cropped at the sides (preserveAspectRatio slice), so no
-         key element sits within 40 units of either edge.
+         key element sits within 40 units of either edge, and the band is
+         sized so the star sky above the rooftops stays visible at every
+         breakpoint (worst case the top ~84 viewBox units are cropped at
+         >=1600px; nothing key lives above y=88);
+       - building outlines use vector-effect="non-scaling-stroke" so the
+         line weight stays constant in px from 390px to 1920px.
      All artwork is decorative (aria-hidden); all copy is real HTML. */}}
 <section class="dskc-hero" aria-labelledby="dskc-hero-heading">
   <div class="dskc-hero-inner">
     <div class="dskc-hero-copy">
-      <p class="dskc-hero-kicker">Heart of America</p>
+      <p class="dskc-hero-kicker">Connecting, Learning, and Growing in the Heart of America</p>
       <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for the data community</h1>
       <p class="dskc-hero-sub">
         Meetups for data scientists, analysts, engineers, and students.
@@ -59,7 +67,7 @@
     </div>
   </div>
   <div class="dskc-hero-skyline" aria-hidden="true">
-    <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <pattern id="dskcPatDot" width="22" height="22" patternUnits="userSpaceOnUse">
           <rect class="dskc-art-bldg-bg" width="22" height="22"></rect>
@@ -68,56 +76,63 @@
       </defs>
 
       <g class="dskc-art-gridline" stroke-width="1" stroke-dasharray="2 10">
-        <line x1="0" y1="200" x2="1440" y2="200"></line>
-        <line x1="0" y1="246" x2="1440" y2="246"></line>
-        <line x1="0" y1="292" x2="1440" y2="292"></line>
+        <line x1="0" y1="140" x2="1440" y2="140" vector-effect="non-scaling-stroke"></line>
+        <line x1="0" y1="190" x2="1440" y2="190" vector-effect="non-scaling-stroke"></line>
+        <line x1="0" y1="240" x2="1440" y2="240" vector-effect="non-scaling-stroke"></line>
       </g>
 
       <g class="dskc-art-silhouette">
-        <rect x="140" y="292" width="24" height="62"></rect>
-        <rect x="352" y="270" width="26" height="84"></rect>
-        <rect x="636" y="256" width="24" height="98"></rect>
-        <rect x="964" y="262" width="28" height="92"></rect>
-        <rect x="1168" y="250" width="24" height="104"></rect>
+        <rect x="120" y="248" width="56" height="46" vector-effect="non-scaling-stroke"></rect>
+        <rect x="310" y="238" width="36" height="56" vector-effect="non-scaling-stroke"></rect>
+        <rect x="524" y="240" width="48" height="54" vector-effect="non-scaling-stroke"></rect>
+        <rect x="970" y="244" width="40" height="50" vector-effect="non-scaling-stroke"></rect>
+        <rect x="1236" y="248" width="44" height="46" vector-effect="non-scaling-stroke"></rect>
       </g>
 
-      <g class="dskc-art-bldg" stroke-width="2" fill="url(#dskcPatDot)">
-        <rect x="40" y="268" width="88" height="86"></rect>
-        <rect x="392" y="214" width="116" height="140"></rect>
-        <rect x="540" y="176" width="92" height="178"></rect>
-        <rect x="664" y="232" width="104" height="122"></rect>
-        <rect x="1000" y="246" width="160" height="108"></rect>
-        <rect x="1196" y="196" width="92" height="158"></rect>
-        <rect x="1320" y="240" width="76" height="114"></rect>
+      <g class="dskc-art-bldg" fill="url(#dskcPatDot)">
+        <rect x="60" y="236" width="100" height="58" vector-effect="non-scaling-stroke"></rect>
+        <path d="M180 294 L180 222 L196 222 L196 208 L212 208 L212 196 L268 196 L268 208 L284 208 L284 222 L300 222 L300 294 Z"
+          vector-effect="non-scaling-stroke"></path>
+        <path d="M580 294 L580 186 L598 186 L598 158 L616 158 L616 134 L636 134 L636 116 L714 116 L714 134 L734 134 L734 158 L752 158 L752 186 L770 186 L770 294 Z"
+          vector-effect="non-scaling-stroke"></path>
+        <line class="dskc-art-antenna" x1="675" y1="116" x2="675" y2="94" vector-effect="non-scaling-stroke"></line>
+        <rect x="1020" y="220" width="120" height="74" vector-effect="non-scaling-stroke"></rect>
+        <rect x="1012" y="212" width="136" height="8" vector-effect="non-scaling-stroke"></rect>
+        <rect x="1046" y="196" width="68" height="16" vector-effect="non-scaling-stroke"></rect>
+        <rect x="1170" y="240" width="110" height="54" vector-effect="non-scaling-stroke"></rect>
+        <path d="M1300 294 L1300 226 L1314 226 L1314 212 L1328 212 L1328 200 L1372 200 L1372 212 L1386 212 L1386 226 L1400 226 L1400 294 Z"
+          vector-effect="non-scaling-stroke"></path>
       </g>
 
-      <g class="dskc-art-bar" stroke-width="2">
-        <rect x="168" y="250" width="34" height="104"></rect>
-        <rect x="212" y="222" width="34" height="132"></rect>
-        <rect x="256" y="238" width="34" height="116"></rect>
-        <rect x="300" y="204" width="34" height="150"></rect>
-        <rect x="790" y="258" width="34" height="96"></rect>
-        <rect x="834" y="228" width="34" height="126"></rect>
-        <rect x="878" y="244" width="34" height="110"></rect>
-        <rect x="922" y="200" width="34" height="154"></rect>
+      <g class="dskc-art-bar">
+        <rect x="350" y="252" width="32" height="42" vector-effect="non-scaling-stroke"></rect>
+        <rect x="394" y="234" width="32" height="60" vector-effect="non-scaling-stroke"></rect>
+        <rect x="438" y="242" width="32" height="52" vector-effect="non-scaling-stroke"></rect>
+        <rect x="482" y="214" width="32" height="80" vector-effect="non-scaling-stroke"></rect>
+        <rect x="800" y="248" width="32" height="46" vector-effect="non-scaling-stroke"></rect>
+        <rect x="844" y="228" width="32" height="66" vector-effect="non-scaling-stroke"></rect>
+        <rect x="888" y="238" width="32" height="56" vector-effect="non-scaling-stroke"></rect>
+        <rect x="932" y="210" width="32" height="84" vector-effect="non-scaling-stroke"></rect>
       </g>
 
-      <circle class="dskc-beacon" cx="586" cy="170" r="3.5"></circle>
-      <circle class="dskc-beacon dskc-beacon-late" cx="1242" cy="190" r="3"></circle>
+      <circle class="dskc-beacon" cx="675" cy="91" r="3.5"></circle>
+      <circle class="dskc-beacon dskc-beacon-late" cx="1350" cy="196" r="3"></circle>
 
       <g class="dskc-art-tw" opacity="0.8">
-        <circle class="dskc-tw" cx="424" cy="248" r="3"></circle>
-        <circle class="dskc-tw dskc-tw2" cx="468" cy="288" r="3"></circle>
-        <circle class="dskc-tw dskc-tw3" cx="568" cy="214" r="3"></circle>
-        <circle class="dskc-tw dskc-tw2" cx="602" cy="254" r="3"></circle>
-        <circle class="dskc-tw dskc-tw3" cx="576" cy="300" r="3"></circle>
-        <circle class="dskc-tw" cx="1228" cy="234" r="3"></circle>
-        <circle class="dskc-tw dskc-tw2" cx="1256" cy="278" r="3"></circle>
-        <circle class="dskc-tw dskc-tw3" cx="1224" cy="318" r="3"></circle>
-        <circle class="dskc-tw" cx="1044" cy="306" r="3"></circle>
+        <circle class="dskc-tw" cx="252" cy="142" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="322" cy="108" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="392" cy="148" r="3"></circle>
+        <circle class="dskc-tw" cx="468" cy="116" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="548" cy="164" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="820" cy="142" r="3"></circle>
+        <circle class="dskc-tw" cx="892" cy="106" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="952" cy="150" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="1080" cy="128" r="3"></circle>
+        <circle class="dskc-tw" cx="1160" cy="96" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="1204" cy="140" r="3"></circle>
       </g>
 
-      <line class="dskc-art-ground" x1="0" y1="354" x2="1440" y2="354" stroke-width="2"></line>
+      <line class="dskc-art-ground" x1="0" y1="294" x2="1440" y2="294" vector-effect="non-scaling-stroke"></line>
     </svg>
   </div>
 </section>

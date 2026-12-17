@@ -10,6 +10,10 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
   await expect(
     page.getByRole("heading", { level: 1, name: /meetup for the data community/i })
   ).toBeVisible();
+  // The hero eyebrow carries DSKC's full tagline.
+  await expect(page.locator(".dskc-hero-kicker")).toHaveText(
+    "Connecting, Learning, and Growing in the Heart of America"
+  );
   await expect(page.getByRole("link", { name: "See upcoming events" })).toHaveAttribute(
     "href",
     "/meetup"

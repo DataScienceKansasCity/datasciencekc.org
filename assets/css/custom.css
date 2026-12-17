@@ -115,12 +115,18 @@
   }
 }
 
+/* The tagline is the full DSKC mission line, so it runs longer than a
+   classic eyebrow: slightly smaller, tighter tracking, and a comfortable
+   line-height so it can wrap to two lines without crowding the headline. */
 .dskc-hero-kicker {
-  margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  margin: 0 0 0.375rem;
+  max-width: 32rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.6;
   text-transform: uppercase;
+  text-wrap: balance;
   color: #dcfce9;
 }
 
@@ -129,7 +135,7 @@
 }
 
 .dskc-hero-title {
-  margin: 0.5rem 0 0;
+  margin: 0;
   font-size: clamp(1.5rem, 1.05rem + 2.4vw, 2.6rem);
   font-weight: 800;
   line-height: 1.15;
@@ -224,7 +230,7 @@
   --dskc-art-bar-stroke: rgba(120, 243, 185, 1);
   --dskc-art-bar-fill: rgba(53, 217, 154, 0.42);
   --dskc-art-beacon: #6ee7b7;
-  --dskc-art-tw: #35d99a;
+  --dskc-art-tw: #d7fbe8;
   --dskc-art-trend: #9df5cd;
   --dskc-art-node-bg: #0e3a2c;
   --dskc-art-node-stroke: #9df5cd;
@@ -240,16 +246,26 @@
   --dskc-art-bar-stroke: rgba(182, 250, 218, 1);
   --dskc-art-bar-fill: rgba(96, 236, 182, 0.62);
   --dskc-art-beacon: #8df3c4;
-  --dskc-art-tw: #5ce4ae;
+  --dskc-art-tw: #eafff4;
   --dskc-art-trend: #b9f9dc;
   --dskc-art-node-bg: #144c3a;
   --dskc-art-node-stroke: #b9f9dc;
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
 }
 
+/* Skyline outlines carry vector-effect="non-scaling-stroke", so stroke-width
+   below is constant screen px at every viewport (390px through 1920px). */
+.dskc-hero-skyline .dskc-art-bldg,
+.dskc-hero-skyline .dskc-art-bar {
+  stroke-width: 1.25;
+}
 .dark .dskc-hero-skyline .dskc-art-bldg,
 .dark .dskc-hero-skyline .dskc-art-bar {
-  stroke-width: 2.75;
+  stroke-width: 1.5;
+}
+.dskc-hero-skyline .dskc-art-antenna {
+  stroke: var(--dskc-art-bldg-stroke);
+  stroke-width: 1.5;
 }
 
 .dskc-art-skydot {
@@ -292,6 +308,9 @@
 .dskc-art-ground {
   stroke: var(--dskc-art-ground);
 }
+.dskc-hero-skyline .dskc-art-ground {
+  stroke-width: 1.5;
+}
 
 .dskc-hero-skyline {
   display: block;
@@ -323,14 +342,6 @@
   }
   .dskc-hero-skyline {
     height: clamp(200px, 16vw, 320px);
-  }
-  .dskc-hero-skyline .dskc-art-bldg,
-  .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 2.5;
-  }
-  .dark .dskc-hero-skyline .dskc-art-bldg,
-  .dark .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 3;
   }
 }
 
@@ -390,10 +401,10 @@
 @keyframes dskc-twinkle {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.4;
   }
   50% {
-    opacity: 0.95;
+    opacity: 1;
   }
 }
 @keyframes dskc-beacon {
