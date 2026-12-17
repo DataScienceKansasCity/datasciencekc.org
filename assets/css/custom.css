@@ -31,3 +31,499 @@
 .prose {
   max-width: none;
 }
+
+/* ==========================================================================
+   Bold Conference Typography — home page concept
+   Poster-style color blocks in the DSKC green identity: deep green ink,
+   bright primary green (the --color-primary-400 triplet), cream type, and
+   a deep-green support tone. Amber survives only as tiny diamond
+   separators in the topic marquee. All fixed pairs are checked for WCAG
+   AA contrast in both modes:
+   - ink text on green-400:    ~5.1:1
+   - cream text on ink:        ~16:1
+   - white on green-700:       ~6.1:1
+   - white on green-deep:      ~8.0:1
+   - green-400 on ink:         ~5.1:1
+   ========================================================================== */
+:root {
+  --kc-ink: 12, 26, 18;
+  --kc-green: 8, 112, 74;
+  --kc-green-deep: 6, 90, 60;
+  /* Bright accent = site primary-400 triplet; hover lifts to 16,178,116 so
+     both states keep >= 4.5:1 against ink text. */
+  --kc-green-bright: 11, 156, 104;
+  --kc-green-bright-hover: 16, 178, 116;
+  --kc-cream: 240, 244, 242;
+  /* Tiny warm accent: marquee diamond separators only. */
+  --kc-ember: 242, 169, 0;
+  --kc-display: "Anton", "Arial Narrow", Impact, sans-serif;
+}
+
+/* Full-bleed guard: the poster bands below are sized with 100vw-based
+   margins, and 100vw includes the scrollbar width. Clipping the x axis
+   (not hiding it) keeps the root from becoming a scroll container, so
+   sticky/anchor behavior and vertical scrolling are unaffected. */
+html {
+  overflow-x: clip;
+}
+
+/* Hero poster — deliberately full-width to the viewport edges. The
+   calc(50% - 50vw) margin centers a viewport-wide band on the page at every
+   breakpoint. The text column's left padding tracks the header's container
+   grid (body padding plus the max-w-7xl auto margin), keeping the type on
+   the same vertical grid as the logo/wordmark. */
+.kc-hero {
+  margin-top: 1.5rem;
+  margin-inline: calc(50% - 50vw);
+  display: grid;
+  background: rgb(var(--kc-ink));
+  color: rgb(var(--kc-cream));
+}
+@media (min-width: 853px) {
+  .kc-hero {
+    grid-template-columns: minmax(0, 1fr) clamp(16rem, 28%, 22rem);
+  }
+}
+.kc-hero__text {
+  padding: 2.5rem 2rem 2.25rem;
+}
+@media (min-width: 640px) {
+  .kc-hero__text {
+    padding-inline: 3.5rem;
+  }
+}
+@media (min-width: 853px) {
+  .kc-hero__text {
+    padding: 4rem 2.5rem 4rem 6rem;
+  }
+}
+@media (min-width: 1024px) {
+  .kc-hero__text {
+    /* 8rem = body padding; past 1280px the centered container adds an
+       auto margin of (50vw - 640px), which the text padding must absorb. */
+    padding-left: max(8rem, calc(50vw - 512px));
+  }
+}
+/* Dark mode: the page charcoal sits close to the hero ink in value, so
+   deepen the panel fill and drop a soft shadow underneath to keep the
+   hero reading as a distinct object against the page. */
+.dark .kc-hero {
+  background: rgb(5, 12, 9);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+.kc-hero__kicker {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  row-gap: 0.6rem;
+  color: rgb(var(--kc-cream));
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+}
+.kc-hero__kicker-item {
+  white-space: nowrap;
+}
+@media (min-width: 853px) {
+  .kc-hero__kicker {
+    font-size: 0.95rem;
+  }
+}
+.kc-hero__title {
+  margin: 1.1rem 0 1.4rem;
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  font-size: clamp(2.9rem, 9.5vw, 9rem);
+}
+.kc-hero__title-line {
+  display: block;
+}
+.kc-hero__title-line--accent {
+  color: rgb(var(--kc-green-bright));
+}
+.kc-hero__lede {
+  margin: 0;
+  max-width: 58ch;
+  text-wrap: pretty;
+  color: rgb(var(--kc-cream));
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+.kc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2.1rem 0 0;
+}
+/* Slab mark: a solid bright-green color-block carrying the page's display
+   type — oversized KC initials over a row of diamonds. Purely typographic;
+   no illustration. On mobile it closes the poster as a full-width strip;
+   from md up it is a full-height right-hand slab that counterweights the
+   text column. */
+.kc-hero__mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  background: rgb(var(--kc-green-bright));
+  color: rgb(var(--kc-ink));
+  padding: 1.5rem;
+}
+.kc-hero__mark-word {
+  font-family: var(--kc-display);
+  font-weight: 400;
+  /* line-height 1 keeps the condensed caps optically centered in the
+     strip instead of hugging the top edge. */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  /* Anton is condensed; sized so the lockup fills the mobile strip
+     without crowding its edges. */
+  font-size: clamp(3.75rem, 12vw, 6rem);
+}
+@media (min-width: 853px) {
+  .kc-hero__mark {
+    padding: 2.5rem;
+    gap: 1.6rem;
+  }
+  .kc-hero__mark-word {
+    /* Slab is clamp(16rem, 28%, 22rem) wide; the word should read as a
+       slab-filling poster mark, not a floating label. */
+    font-size: clamp(6rem, 17vw, 14rem);
+  }
+}
+.kc-hero__mark-diamonds {
+  display: flex;
+  gap: 1rem;
+}
+.kc-hero__mark-diamonds i {
+  width: 0.65rem;
+  height: 0.65rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+@media (min-width: 853px) {
+  .kc-hero__mark-diamonds i {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* Buttons */
+.kc-btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border: 3px solid transparent;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.kc-btn--bright {
+  background: rgb(var(--kc-green-bright));
+  border-color: rgb(var(--kc-green-bright));
+  color: rgb(var(--kc-ink));
+}
+.kc-btn--bright:hover {
+  background: rgb(var(--kc-green-bright-hover));
+  border-color: rgb(var(--kc-green-bright-hover));
+}
+.kc-btn--outline {
+  background: transparent;
+  border-width: 3px;
+  border-color: rgb(var(--kc-cream));
+  color: rgb(var(--kc-cream));
+}
+.kc-btn--outline:hover {
+  background: rgb(var(--kc-cream));
+  border-color: rgb(var(--kc-cream));
+  color: rgb(var(--kc-ink));
+}
+.kc-btn--green {
+  background: rgb(var(--kc-green));
+  border-color: rgb(var(--kc-green));
+  color: rgb(255, 255, 255);
+}
+.kc-btn--green:hover {
+  background: rgb(var(--kc-green-deep));
+  border-color: rgb(var(--kc-green-deep));
+}
+@media (max-width: 639px) {
+  .kc-hero__actions .kc-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+
+/* Topic marquee — CSS-only scroll; static wrap under reduced motion */
+.kc-marquee {
+  margin-top: 1rem;
+  margin-inline: calc(50% - 50vw);
+  background: rgb(var(--kc-green));
+  color: rgb(255, 255, 255);
+  overflow: hidden;
+}
+/* Edge vignette: a steep multi-stop ramp drops text below ~15% alpha
+   within the first few percent of each edge, so topics dissolving there
+   read as an intentional fade rather than a clipped-word rendering bug
+   in a still frame. */
+.kc-marquee__fade {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.6) 13%,
+    rgb(0, 0, 0) 18%,
+    rgb(0, 0, 0) 82%,
+    rgba(0, 0, 0, 0.6) 87%,
+    rgba(0, 0, 0, 0.25) 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.25) 8%,
+    rgba(0, 0, 0, 0.6) 13%,
+    rgb(0, 0, 0) 18%,
+    rgb(0, 0, 0) 82%,
+    rgba(0, 0, 0, 0.6) 87%,
+    rgba(0, 0, 0, 0.25) 92%,
+    transparent 100%
+  );
+}
+@media (min-width: 853px) {
+  .kc-marquee__fade {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      rgba(0, 0, 0, 0.25) 12%,
+      rgba(0, 0, 0, 0.6) 18%,
+      rgb(0, 0, 0) 26%,
+      rgb(0, 0, 0) 74%,
+      rgba(0, 0, 0, 0.6) 82%,
+      rgba(0, 0, 0, 0.25) 88%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      rgba(0, 0, 0, 0.25) 12%,
+      rgba(0, 0, 0, 0.6) 18%,
+      rgb(0, 0, 0) 26%,
+      rgb(0, 0, 0) 74%,
+      rgba(0, 0, 0, 0.6) 82%,
+      rgba(0, 0, 0, 0.25) 88%,
+      transparent 100%
+    );
+  }
+}
+.kc-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: kc-marquee-scroll 38s linear infinite;
+}
+.kc-marquee__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kc-marquee__list li {
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+.kc-marquee__sep {
+  color: rgb(var(--kc-ember));
+  padding-left: 1.8rem;
+  font-size: 0.85em;
+}
+@keyframes kc-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-marquee__track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .kc-marquee__list {
+    flex-wrap: wrap;
+  }
+  .kc-marquee__list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Community values band (poster rhythm, DSKC green palette) */
+.kc-values {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .kc-values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+/* One template for all three cards: identical padding, and the big type and
+   caption centered as a unit with a fixed gap, so no card's baseline drifts
+   relative to another. */
+.kc-values__block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.5rem;
+  min-height: 8.5rem;
+}
+.kc-values__block--bright {
+  background: rgb(var(--kc-green-bright));
+  color: rgb(var(--kc-ink));
+}
+.kc-values__block--ink {
+  background: rgb(var(--kc-ink));
+  color: rgb(var(--kc-cream));
+}
+.kc-values__block--deep {
+  background: rgb(var(--kc-green-deep));
+  color: rgb(255, 255, 255);
+}
+.kc-values__big {
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  font-size: clamp(2.6rem, 6vw, 3.9rem);
+}
+.kc-values__label {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.8rem;
+}
+/* Event listings as big numbered blocks */
+.kc-events {
+  counter-reset: kc-eventblock;
+  margin-top: 2.75rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.kc-events--two {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .kc-events--two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.kc-eventblock {
+  counter-increment: kc-eventblock;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid rgb(var(--kc-ink));
+  background: rgb(var(--color-neutral-50));
+}
+.dark .kc-eventblock {
+  border-color: rgb(var(--color-neutral-500));
+  background: rgb(var(--color-neutral-800));
+}
+.kc-eventblock__top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 1rem 1.25rem 0;
+}
+.kc-eventblock__number::before {
+  content: counter(kc-eventblock, decimal-leading-zero);
+  font-family: var(--kc-display);
+  font-size: 3rem;
+  line-height: 1;
+  color: rgb(var(--kc-green));
+}
+.dark .kc-eventblock__number::before {
+  color: rgb(var(--kc-green-bright));
+}
+.kc-eventblock__heading {
+  margin: 0;
+  font-family: var(--kc-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.45rem;
+  color: rgb(var(--color-neutral-900));
+}
+.dark .kc-eventblock__heading {
+  color: rgb(var(--color-neutral));
+}
+.kc-eventblock__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.6rem 1.25rem 1.25rem;
+}
+.kc-eventblock__title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: rgb(var(--color-neutral-900));
+  text-decoration: none;
+}
+.dark .kc-eventblock__title {
+  color: rgb(var(--color-neutral));
+}
+.kc-eventblock__title:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(var(--kc-green));
+}
+.kc-eventblock__meta {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  color: rgb(var(--color-neutral-600));
+}
+.dark .kc-eventblock__meta {
+  color: rgb(var(--color-neutral-300));
+}
+.kc-eventblock__cta {
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+/* Focus visibility: bright green on the ink hero, ink/green elsewhere */
+.kc-hero a:focus-visible {
+  outline: 3px solid rgb(var(--kc-green-bright));
+  outline-offset: 2px;
+}
+.kc-eventblock a:focus-visible {
+  outline: 3px solid rgb(var(--kc-ink));
+  outline-offset: 2px;
+}
+.dark .kc-eventblock a:focus-visible {
+  outline-color: rgb(var(--kc-green-bright));
+}
+
+.kc-home-prose {
+  margin-top: 3rem;
+}
