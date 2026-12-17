@@ -11,7 +11,7 @@ tags: ["university showcase", "students", "kansas city"]
 
 ## 🎓 About the University Showcase
 
-The **Data Science KC University Showcase** is our annual event that brings together students, recent graduates, and early career professionals to share their data science projects, research, and academic work with the broader Kansas City data community.
+The **Data Science KC University Showcase** is our annual event that brings together students, recent graduates, and early-career talent to share their data science projects, research, and academic work with the broader Kansas City data community.
 
 <span style="font-size:1.5em;">[**✅ Register for the event on Meetup**](https://www.meetup.com/data-science-kc/events/311125056/)</span>
 
@@ -23,9 +23,9 @@ The **Data Science KC University Showcase** is our annual event that brings toge
 - **📊 What to Present?** Course projects, research, side projects, your favorite data science tools, interdisciplinary work using statistics, machine learning, data visualization, etc. From biostatistics and business intelligence to econometrics and social sciences, all data-adjacent topics and levels of experience are welcome!
 
 This event provides a unique opportunity for:
-- **Students** to present their work to industry professionals
+- **Students** to present their work to industry
 - **Recent graduates** to showcase their skills to potential employers
-- **Industry professionals** to discover emerging talent and innovative research
+- **Industry guests** to discover emerging talent and innovative research
 - **Faculty** to connect with industry partners and collaborators
 
 ---
