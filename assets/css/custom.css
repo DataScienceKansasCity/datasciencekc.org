@@ -33,10 +33,12 @@
 }
 
 /* ---------------------------------------------------------------------------
-   "Skyline as Data" home hero: dark panel whose inline-SVG skyline doubles as
-   a data visualization (dot-window buildings, bar-chart towers, scatter +
-   trendline sky). The hero is dark in both color schemes, so its panel colors
-   are fixed; everything outside the hero uses theme variables.
+   "Skyline as Data" home hero — variant C "Minimal Data Bars": dark panel
+   whose inline-SVG skyline is a calm, KC-shaped bar chart. Plain rectangular
+   bars carry the data reading; one antenna-crowned dominant tower is the only
+   flourish; stars twinkle in the free sky above the rooftops. The hero is
+   dark in both color schemes, so its panel colors are fixed; everything
+   outside the hero uses theme variables.
    --------------------------------------------------------------------------- */
 
 .dskc-hero {
@@ -115,13 +117,25 @@
   }
 }
 
+/* The kicker carries the full community tagline: slightly smaller with
+   tighter tracking than a short eyebrow, and a semantic <br> in the markup
+   keeps the two phrases apart at every width instead of stranding a
+   conjunction at a wrap point. */
 .dskc-hero-kicker {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
   text-transform: uppercase;
   color: #dcfce9;
+}
+
+@media (max-width: 639px) {
+  .dskc-hero-kicker {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+  }
 }
 
 .dark .dskc-hero-kicker {
@@ -218,11 +232,8 @@
   --dskc-art-skydot: rgba(163, 232, 203, 0.28);
   --dskc-art-gridline: rgba(255, 255, 255, 0.17);
   --dskc-art-silhouette: rgba(134, 239, 172, 0.28);
-  --dskc-art-bldg-bg: #0e3a2c;
-  --dskc-art-win: rgba(200, 248, 228, 0.8);
-  --dskc-art-bldg-stroke: rgba(178, 247, 214, 0.95);
   --dskc-art-bar-stroke: rgba(120, 243, 185, 1);
-  --dskc-art-bar-fill: rgba(53, 217, 154, 0.42);
+  --dskc-art-bar-fill: rgba(53, 217, 154, 0.55);
   --dskc-art-beacon: #6ee7b7;
   --dskc-art-tw: #35d99a;
   --dskc-art-trend: #9df5cd;
@@ -234,9 +245,6 @@
   --dskc-art-skydot: rgba(190, 245, 222, 0.38);
   --dskc-art-gridline: rgba(255, 255, 255, 0.25);
   --dskc-art-silhouette: rgba(134, 239, 172, 0.4);
-  --dskc-art-bldg-bg: #17553f;
-  --dskc-art-win: rgba(228, 254, 242, 0.92);
-  --dskc-art-bldg-stroke: rgba(205, 252, 232, 1);
   --dskc-art-bar-stroke: rgba(182, 250, 218, 1);
   --dskc-art-bar-fill: rgba(96, 236, 182, 0.62);
   --dskc-art-beacon: #8df3c4;
@@ -247,9 +255,19 @@
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
 }
 
-.dark .dskc-hero-skyline .dskc-art-bldg,
+/* Skyline hairlines are absolute-width: every skyline shape carries
+   vector-effect="non-scaling-stroke", so these values render the same fine
+   outline at 390px and 1920px alike — the band's slice cropping would
+   otherwise scale the stroke up on wide screens. */
+.dskc-hero-skyline .dskc-art-bar {
+  stroke-width: 1.25;
+}
 .dark .dskc-hero-skyline .dskc-art-bar {
-  stroke-width: 2.75;
+  stroke-width: 1.5;
+}
+.dskc-hero-skyline .dskc-art-antenna {
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 .dskc-art-skydot {
@@ -262,15 +280,6 @@
   fill: var(--dskc-art-silhouette);
   stroke: rgba(134, 239, 172, 0.6);
   stroke-width: 1;
-}
-.dskc-art-bldg-bg {
-  fill: var(--dskc-art-bldg-bg);
-}
-.dskc-art-win {
-  fill: var(--dskc-art-win);
-}
-.dskc-art-bldg {
-  stroke: var(--dskc-art-bldg-stroke);
 }
 .dskc-art-bar {
   stroke: var(--dskc-art-bar-stroke);
@@ -323,14 +332,6 @@
   }
   .dskc-hero-skyline {
     height: clamp(200px, 16vw, 320px);
-  }
-  .dskc-hero-skyline .dskc-art-bldg,
-  .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 2.5;
-  }
-  .dark .dskc-hero-skyline .dskc-art-bldg,
-  .dark .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 3;
   }
 }
 
@@ -385,8 +386,9 @@
   }
 }
 
-/* Gentle looping motion: twinkling windows, pulsing spire beacons, and data
-   flowing along the trendline. Only enabled when motion is allowed. */
+/* Gentle looping motion: stars twinkling in the sky, rooftop beacons
+   pulsing, and data flowing along the chart card's trendline (the hero's
+   motion focal point). Only enabled when motion is allowed. */
 @keyframes dskc-twinkle {
   0%,
   100% {

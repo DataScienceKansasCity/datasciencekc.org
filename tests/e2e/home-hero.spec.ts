@@ -19,6 +19,11 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
     "/slack"
   );
 
+  // The kicker carries the community's full tagline above the headline.
+  await expect(page.locator(".dskc-hero-kicker")).toHaveText(
+    "Connecting, Learning, and Growing in the Heart of America"
+  );
+
   // The skyline art is decorative and must stay hidden from assistive tech.
   const skyline = page.locator(".dskc-hero-skyline");
   await expect(skyline).toHaveAttribute("aria-hidden", "true");
