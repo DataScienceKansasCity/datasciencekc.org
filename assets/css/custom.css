@@ -115,11 +115,17 @@
   }
 }
 
+/* The kicker carries the full DSKC tagline, so it is longer than a short
+   eyebrow: slightly smaller type with tighter tracking and a comfortable
+   line height so it wraps cleanly on narrow screens without crowding the
+   headline. */
 .dskc-hero-kicker {
-  margin: 0;
-  font-size: 0.8125rem;
+  margin: 0 0 0.125rem;
+  max-width: 40rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.085em;
+  line-height: 1.6;
   text-transform: uppercase;
   color: #dcfce9;
 }
@@ -229,6 +235,8 @@
   --dskc-art-node-bg: #0e3a2c;
   --dskc-art-node-stroke: #9df5cd;
   --dskc-art-ground: rgba(200, 248, 228, 0.88);
+  --dskc-art-lm-fill: rgba(94, 234, 177, 0.34);
+  --dskc-art-lm-stroke: rgba(190, 250, 220, 1);
 }
 .dark .dskc-hero {
   --dskc-art-skydot: rgba(190, 245, 222, 0.38);
@@ -245,11 +253,16 @@
   --dskc-art-node-bg: #144c3a;
   --dskc-art-node-stroke: #b9f9dc;
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
+  --dskc-art-lm-fill: rgba(134, 244, 196, 0.52);
+  --dskc-art-lm-stroke: rgba(214, 253, 233, 1);
 }
 
+/* Outlines are thin and absolute: the skyline svg uses
+   vector-effect="non-scaling-stroke" (set per-element in the partial), so
+   stroke-width is screen px and no longer needs dark/wide compensation. */
 .dark .dskc-hero-skyline .dskc-art-bldg,
 .dark .dskc-hero-skyline .dskc-art-bar {
-  stroke-width: 2.75;
+  stroke-width: 1.5;
 }
 
 .dskc-art-skydot {
@@ -293,10 +306,29 @@
   stroke: var(--dskc-art-ground);
 }
 
+/* Bold Landmarks: landmark flourishes get a subtly brighter fill and a
+   thin accent stroke in the DSKC green family so they read as the KC
+   landmarks within the field of plain bars. Line-only landmarks (the
+   bridge arch) keep the panel fill and just take the accent stroke. */
+.dskc-art-landmark {
+  stroke: var(--dskc-art-lm-stroke);
+}
+.dskc-art-lm {
+  fill: var(--dskc-art-lm-fill);
+  stroke: var(--dskc-art-lm-stroke);
+}
+.dskc-art-lm-line {
+  fill: none;
+  stroke: var(--dskc-art-lm-stroke);
+}
+
 .dskc-hero-skyline {
   display: block;
   width: 100%;
-  height: clamp(140px, 20vw, 250px);
+  /* 140px min keeps the mobile slice-crop window wide enough (~x 402-1038
+     of the 1440-unit viewBox) that the bridge and obelisk landmarks are
+     not sliced at the band edges. */
+  height: clamp(140px, 22vw, 280px);
 }
 .dskc-hero-skyline svg {
   display: block;
@@ -321,16 +353,10 @@
     max-width: 1104px;
     margin-inline: auto;
   }
+  /* Band height tracks the 1440x260 viewBox aspect (~18vw) so the sky
+     region above the rooftops stays visible on wide screens. */
   .dskc-hero-skyline {
-    height: clamp(200px, 16vw, 320px);
-  }
-  .dskc-hero-skyline .dskc-art-bldg,
-  .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 2.5;
-  }
-  .dark .dskc-hero-skyline .dskc-art-bldg,
-  .dark .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 3;
+    height: clamp(210px, 18vw, 330px);
   }
 }
 
@@ -380,7 +406,7 @@
       0 12px 32px rgba(0, 0, 0, 0.45);
   }
   .dskc-hero-skyline {
-    height: 15vw;
+    height: clamp(280px, 17.5vw, 360px);
     margin-top: -1.25rem;
   }
 }
