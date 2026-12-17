@@ -101,12 +101,12 @@
     width: clamp(240px, 24.5vw, 350px);
     padding: 0.875rem;
     border-radius: 0.75rem;
-    background: rgba(4, 25, 18, 0.4);
-    box-shadow: inset 0 0 0 1px rgba(134, 239, 190, 0.4);
+    background: rgba(4, 25, 18, 0.5);
+    box-shadow: inset 0 0 0 1px rgba(134, 239, 190, 0.55);
   }
   .dark .dskc-hero-chart {
-    background: rgba(2, 14, 10, 0.55);
-    box-shadow: inset 0 0 0 1px rgba(159, 247, 210, 0.5);
+    background: rgba(2, 14, 10, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(159, 247, 210, 0.7);
   }
   .dskc-hero-chart svg {
     display: block;
@@ -215,31 +215,31 @@
 /* Skyline art palette: fixed per color scheme so the illustration keeps
    deliberate contrast against the panel in both modes. */
 .dskc-hero {
-  --dskc-art-skydot: rgba(163, 232, 203, 0.22);
-  --dskc-art-gridline: rgba(255, 255, 255, 0.13);
-  --dskc-art-silhouette: rgba(255, 255, 255, 0.14);
+  --dskc-art-skydot: rgba(163, 232, 203, 0.28);
+  --dskc-art-gridline: rgba(255, 255, 255, 0.17);
+  --dskc-art-silhouette: rgba(255, 255, 255, 0.22);
   --dskc-art-bldg-bg: #0e3a2c;
-  --dskc-art-win: rgba(190, 245, 222, 0.55);
+  --dskc-art-win: rgba(200, 248, 228, 0.8);
   --dskc-art-bldg-stroke: rgba(178, 247, 214, 0.95);
-  --dskc-art-bar-stroke: rgba(110, 240, 178, 0.95);
-  --dskc-art-bar-fill: rgba(53, 217, 154, 0.26);
+  --dskc-art-bar-stroke: rgba(120, 243, 185, 1);
+  --dskc-art-bar-fill: rgba(53, 217, 154, 0.42);
   --dskc-art-beacon: #6ee7b7;
   --dskc-art-tw: #35d99a;
   --dskc-art-scatter: #6ee7b7;
   --dskc-art-trend: #9df5cd;
   --dskc-art-node-bg: #0e3a2c;
   --dskc-art-node-stroke: #9df5cd;
-  --dskc-art-ground: rgba(190, 245, 222, 0.75);
+  --dskc-art-ground: rgba(200, 248, 228, 0.88);
 }
 .dark .dskc-hero {
-  --dskc-art-skydot: rgba(190, 245, 222, 0.3);
-  --dskc-art-gridline: rgba(255, 255, 255, 0.2);
-  --dskc-art-silhouette: rgba(255, 255, 255, 0.19);
+  --dskc-art-skydot: rgba(190, 245, 222, 0.38);
+  --dskc-art-gridline: rgba(255, 255, 255, 0.25);
+  --dskc-art-silhouette: rgba(255, 255, 255, 0.27);
   --dskc-art-bldg-bg: #17553f;
-  --dskc-art-win: rgba(222, 253, 239, 0.75);
+  --dskc-art-win: rgba(228, 254, 242, 0.92);
   --dskc-art-bldg-stroke: rgba(205, 252, 232, 1);
   --dskc-art-bar-stroke: rgba(150, 248, 202, 1);
-  --dskc-art-bar-fill: rgba(96, 236, 182, 0.36);
+  --dskc-art-bar-fill: rgba(96, 236, 182, 0.5);
   --dskc-art-beacon: #8df3c4;
   --dskc-art-tw: #5ce4ae;
   --dskc-art-scatter: #8df3c4;
@@ -305,6 +305,35 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Wide screens (xl+): the hero goes full-bleed. The dark panel and skyline
+   span the viewport edge to edge, while the copy + chart stay on a centered
+   measure that lines up with the page content beneath. The skyline band grows
+   so the skyline / bar-chart composition stays the clear visual anchor. */
+@media (min-width: 1280px) {
+  .dskc-hero {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+  }
+  .dskc-hero-inner {
+    /* 1024px content measure + 2.5rem side padding keeps hero copy aligned
+       with the article / quick-facts column under the full-bleed panel. */
+    max-width: 1104px;
+    margin-inline: auto;
+  }
+  .dskc-hero-skyline {
+    height: clamp(200px, 16vw, 320px);
+  }
+  .dskc-hero-skyline .dskc-art-bldg,
+  .dskc-hero-skyline .dskc-art-bar {
+    stroke-width: 2.5;
+  }
+  .dark .dskc-hero-skyline .dskc-art-bldg,
+  .dark .dskc-hero-skyline .dskc-art-bar {
+    stroke-width: 3;
+  }
 }
 
 /* Gentle looping motion: twinkling windows, pulsing spire beacons, and data

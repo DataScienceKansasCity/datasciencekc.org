@@ -8,7 +8,7 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
   await page.goto("/");
 
   await expect(
-    page.getByRole("heading", { level: 1, name: /meetup for data professionals/i })
+    page.getByRole("heading", { level: 1, name: /meetup for the data community/i })
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "See upcoming events" })).toHaveAttribute(
     "href",
@@ -32,7 +32,11 @@ test("home quick facts and partners strip render below the hero", async ({ page 
   await expect(stats).toHaveCount(3);
   await expect(stats.nth(0)).toContainText("2013");
   await expect(stats.nth(1)).toContainText(/2,800\+/);
-  await expect(stats.nth(2)).toContainText(/2nd Thursday/i);
+  // Card 3 names the official channels. Dates, times, and venues are set per
+  // event, so the band must not assert a standing schedule.
+  await expect(stats.nth(2)).toContainText(/Official channels/i);
+  await expect(stats.nth(2)).toContainText(/LinkedIn/i);
+  await expect(page.locator(".dskc-quickfacts")).not.toContainText(/2nd Thursday/i);
 
   // Scope to the partners strip: KC Digital Drive also appears in the
   // sponsors list further down the page.
@@ -57,6 +61,19 @@ for (const viewport of [
     expect(hasHorizontalOverflow).toBeFalsy();
   });
 }
+
+test("home hero expands to full width on wide screens", async ({ page }) => {
+  // At >=1280px the hero breaks out of the inset content column and spans the
+  // viewport (full-bleed) instead of floating with wide gutters.
+  for (const width of [1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const box = await page.locator(".dskc-hero").boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.width).toBeGreaterThan(1200); // the inset column is 1024px wide
+    expect(box!.x).toBeLessThan(50); // reaches the left viewport edge
+  }
+});
 
 test("hero animations are disabled under prefers-reduced-motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
