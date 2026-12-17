@@ -15,9 +15,11 @@ test("poster hero shows the group identity and calls to action", async ({ page }
     })
   ).toBeVisible();
   const hero = page.locator(".kc-hero");
-  await expect(hero.getByText("Est. 2013")).toBeVisible();
-  await expect(hero.getByText("~2,830 members")).toBeVisible();
+  // The kicker must carry only safe claims; founding year and member
+  // counts were dropped by client direction and must not reappear.
   await expect(hero.getByText("Free to attend")).toBeVisible();
+  await expect(hero).not.toContainText("Est. 2013");
+  await expect(hero).not.toContainText("members");
 
   const upcoming = hero.getByRole("link", { name: "See upcoming events" });
   await expect(upcoming).toBeVisible();
@@ -65,4 +67,7 @@ test("values band states what members get without asserting a fixed schedule", a
   await expect(values).not.toContainText("Thursday");
   await expect(values).not.toContainText("6:00");
   await expect(values).not.toContainText("Keystone");
+  // The schedule caveat note was removed by client direction; the band
+  // is three blocks only and must not carry leftover note text.
+  await expect(values).not.toContainText("Dates and locations vary");
 });

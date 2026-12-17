@@ -127,10 +127,6 @@ html {
 .kc-hero__kicker-item {
   white-space: nowrap;
 }
-.kc-hero__sep {
-  padding-left: 1.25rem;
-  color: rgb(var(--kc-green-bright));
-}
 @media (min-width: 853px) {
   .kc-hero__kicker {
     font-size: 0.95rem;
@@ -165,28 +161,57 @@ html {
   gap: 0.75rem;
   margin: 2.1rem 0 0;
 }
-/* Fountain mark: a solid bright-green color-block. On mobile it closes the
-   poster as a full-width strip; from md up it is a full-height right-hand
-   slab that counterweights the text column. */
+/* Slab mark: a solid bright-green color-block carrying the page's display
+   type — oversized KC initials over a row of diamonds. Purely typographic;
+   no illustration. On mobile it closes the poster as a full-width strip;
+   from md up it is a full-height right-hand slab that counterweights the
+   text column. */
 .kc-hero__mark {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.1rem;
   background: rgb(var(--kc-green-bright));
   color: rgb(var(--kc-ink));
   padding: 1.5rem;
 }
-.kc-hero__mark svg {
-  display: block;
-  width: 96px;
-  height: auto;
+.kc-hero__mark-word {
+  font-family: var(--kc-display);
+  font-weight: 400;
+  /* line-height 1 keeps the condensed caps optically centered in the
+     strip instead of hugging the top edge. */
+  line-height: 1;
+  letter-spacing: 0.02em;
+  /* Anton is condensed; sized so the lockup fills the mobile strip
+     without crowding its edges. */
+  font-size: clamp(3.75rem, 12vw, 6rem);
 }
 @media (min-width: 853px) {
   .kc-hero__mark {
     padding: 2.5rem;
+    gap: 1.6rem;
   }
-  .kc-hero__mark svg {
-    width: clamp(140px, 86%, 250px);
+  .kc-hero__mark-word {
+    /* Slab is clamp(16rem, 28%, 22rem) wide; the word should read as a
+       slab-filling poster mark, not a floating label. */
+    font-size: clamp(6rem, 17vw, 14rem);
+  }
+}
+.kc-hero__mark-diamonds {
+  display: flex;
+  gap: 1rem;
+}
+.kc-hero__mark-diamonds i {
+  width: 0.65rem;
+  height: 0.65rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+@media (min-width: 853px) {
+  .kc-hero__mark-diamonds i {
+    width: 1rem;
+    height: 1rem;
   }
 }
 
@@ -397,17 +422,6 @@ html {
   letter-spacing: 0.09em;
   font-size: 0.8rem;
 }
-.kc-values__note {
-  margin: 0.9rem 0 0;
-  text-align: center;
-  text-wrap: balance;
-  font-size: 0.9rem;
-  color: rgb(var(--color-neutral-700));
-}
-.dark .kc-values__note {
-  color: rgb(var(--color-neutral-300));
-}
-
 /* Event listings as big numbered blocks */
 .kc-events {
   counter-reset: kc-eventblock;
