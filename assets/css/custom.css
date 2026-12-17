@@ -356,6 +356,24 @@
 .dskc-trend-clip {
   transform-box: fill-box;
 }
+/* Draw-front head: hidden by default - the reduced-motion static frame is the
+   composed end-state and needs no head. The ride animation (inside the motion
+   guard) brings it to life during the draw window. */
+.dskc-trend-head {
+  opacity: 0;
+  transform: translate(170px, 318px);
+}
+.dskc-head-halo-outer {
+  fill: var(--dskc-art-trend);
+  opacity: 0.22;
+}
+.dskc-head-halo-inner {
+  fill: var(--dskc-art-trend);
+  opacity: 0.38;
+}
+.dskc-head-core {
+  fill: var(--dskc-art-win-hot);
+}
 .dskc-stat-spark rect {
   transform-box: fill-box;
   transform-origin: 50% 100%;
@@ -419,6 +437,50 @@
   }
   78%,
   100% {
+    opacity: 0;
+  }
+}
+/* Draw-front head ride: vertex stops land exactly when the clip front
+   crosses each vertex - the front sweeps x=-14.4 -> 1440 linearly across
+   0-26% of the cycle, so p_i = 26*(x_i+14.4)/1454.4. Between stops the
+   head's translate interpolates linearly, matching the front's linear x
+   sweep exactly. Opacity: fade in at the start, retire shortly after the
+   line completes (22.28%), invisible through the clip reset. */
+@keyframes dskc-head-ride {
+  0% {
+    transform: translate(170px, 318px);
+    opacity: 0;
+  }
+  3.2965% {
+    transform: translate(170px, 318px);
+    opacity: 0;
+  }
+  4.6% {
+    opacity: 1;
+  }
+  7.2294% {
+    transform: translate(390px, 236px);
+  }
+  11.6807% {
+    transform: translate(639px, 258px);
+  }
+  15.9890% {
+    transform: translate(880px, 186px);
+  }
+  18.3130% {
+    transform: translate(1010px, 144px);
+  }
+  22.2816% {
+    transform: translate(1232px, 100px);
+  }
+  23.5% {
+    opacity: 1;
+  }
+  26.5% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate(1232px, 100px);
     opacity: 0;
   }
 }
@@ -508,6 +570,10 @@
   /* Nodes pop as the drawing front passes them (one-shot). */
   .dskc-node {
     animation: dskc-node-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--dskc-node-delay, 0s) both;
+  }
+  /* Draw-front head rides the same 16s cycle, stops synced to the clip front. */
+  .dskc-trend-head {
+    animation: dskc-head-ride 16s linear 1.2s infinite both;
   }
   /* Windows blink on independent timers. */
   .dskc-win-blink {

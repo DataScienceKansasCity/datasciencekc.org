@@ -75,6 +75,7 @@ test("hero animations are disabled under prefers-reduced-motion", async ({ page 
     ".dskc-breathe",
     ".dskc-trend-clip",
     ".dskc-trend-group",
+    ".dskc-trend-head",
     ".dskc-node",
     ".dskc-win-blink",
     ".dskc-beacon",

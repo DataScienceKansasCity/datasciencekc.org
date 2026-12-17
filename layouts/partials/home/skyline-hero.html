@@ -214,6 +214,17 @@
         </g>
       </g>
 
+      {{/* Draw-front head: a small glowing marker that rides the trendline's
+           leading edge so the tip always carries an anchor. Its translate stops
+           land exactly when the clip front crosses each vertex, so the head
+           tracks the tip at every instant. Fades in at the start, retires after
+           the line completes, hidden in the reduced-motion static frame. */}}
+      <g class="dskc-trend-head">
+        <circle class="dskc-head-halo-outer" cx="0" cy="0" r="10"></circle>
+        <circle class="dskc-head-halo-inner" cx="0" cy="0" r="6"></circle>
+        <circle class="dskc-head-core" cx="0" cy="0" r="3.2"></circle>
+      </g>
+
       <line class="dskc-art-ground" x1="0" y1="401" x2="1440" y2="401" stroke-width="2"></line>
     </svg>
   </div>
