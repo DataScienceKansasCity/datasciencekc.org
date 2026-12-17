@@ -1,0 +1,231 @@
+{{/* "Signal Skyline" home hero (variation 3). The skyline band IS the data
+     story: three districts (heritage stepped tower, rising bar cluster,
+     spire + civic blocks) beneath an ascending signal trendline.
+     Motion (all CSS, all inside prefers-reduced-motion: no-preference):
+       - districts rise from the ground on load, staggered (scaleY);
+       - bar-cluster towers "breathe" (subtle looping scaleY) once risen;
+       - the trendline draws itself left-to-right through a sliding clip
+         window, fades, and redraws on a slow 16s cycle (transform/opacity);
+       - trendline nodes pop as the drawing front passes them (one-shot);
+       - a few windows blink on timers (steps()), spire beacons pulse,
+         and data motes drift upward in the sky;
+       - a rising constellation of sky dots shimmers very slowly
+         (opacity only);
+       - hovering a district lights its windows and warms the bar cluster
+         (pure CSS :hover).
+     The static frame (reduced motion / animations off) is the fully
+     composed end-state: buildings at full height, trendline drawn,
+     nodes visible, motes at rest opacity.
+     The svg is cropped at the sides (preserveAspectRatio slice): at desktop
+     band sizes roughly the outer 57 units on each side are clipped, so the
+     trendline endpoints and nodes live inside x in [170, 1232]; narrower
+     viewports crop further and intentionally show the center of the city.
+     The trend stroke rides a wide, low-opacity glow under-stroke so it stays
+     luminous where it crosses facades; below 1024px the window-dot texture
+     swaps to a coarser pattern (custom.css) so small renders stay clean.
+     All artwork is decorative (aria-hidden); all copy is real HTML. */}}
+<section class="dskc-hero" aria-labelledby="dskc-hero-heading">
+  <div class="dskc-hero-inner">
+    <div class="dskc-hero-copy">
+      <p class="dskc-hero-kicker">Connecting, Learning, and Growing in the Heart of America</p>
+      <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for the data community</h1>
+      <p class="dskc-hero-sub">
+        Meetups for data scientists, analysts, engineers, and students.
+        Free to attend, and open to all skill levels.
+      </p>
+      <div class="dskc-hero-actions">
+        <a href="/meetup" class="dskc-hero-cta">See upcoming events</a>
+        <a href="/slack" class="dskc-hero-cta dskc-hero-cta-ghost">Join our Slack</a>
+      </div>
+    </div>
+  </div>
+  <div class="dskc-hero-skyline" aria-hidden="true">
+    <svg viewBox="0 0 1440 404" preserveAspectRatio="xMidYMax slice" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dskcPatDot" width="22" height="22" patternUnits="userSpaceOnUse">
+          <rect class="dskc-art-bldg-bg" width="22" height="22"></rect>
+          <circle class="dskc-art-win" cx="11" cy="11" r="2.4"></circle>
+        </pattern>
+        <pattern id="dskcPatDotCoarse" width="36" height="36" patternUnits="userSpaceOnUse">
+          <rect class="dskc-art-bldg-bg" width="36" height="36"></rect>
+          <circle class="dskc-art-win" cx="18" cy="18" r="3"></circle>
+        </pattern>
+        <clipPath id="dskcTrendClip">
+          <rect class="dskc-trend-clip" x="0" y="0" width="1440" height="404"></rect>
+        </clipPath>
+      </defs>
+
+      <g class="dskc-art-gridline" stroke-width="1" stroke-dasharray="2 10">
+        <line x1="0" y1="100" x2="1440" y2="100"></line>
+        <line x1="0" y1="170" x2="1440" y2="170"></line>
+        <line x1="0" y1="240" x2="1440" y2="240"></line>
+        <line x1="0" y1="310" x2="1440" y2="310"></line>
+      </g>
+
+      <g class="dskc-art-silhouette">
+        <rect x="36" y="300" width="28" height="100"></rect>
+        <rect x="330" y="286" width="26" height="114"></rect>
+        <rect x="948" y="292" width="26" height="108"></rect>
+        <rect x="1188" y="282" width="24" height="118"></rect>
+        <rect x="1310" y="296" width="22" height="104"></rect>
+      </g>
+
+      {{/* District 1: heritage stepped tower (left). */}}
+      <g class="dskc-district">
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.05s">
+          <rect class="dskc-art-bldg" x="70" y="272" width="88" height="128" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <rect class="dskc-art-bldg" x="180" y="232" width="72" height="168" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <rect class="dskc-art-bldg" x="192" y="196" width="48" height="36" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <rect class="dskc-art-bldg" x="204" y="170" width="24" height="26" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <circle class="dskc-beacon" cx="216" cy="163" r="3.5"></circle>
+          <circle class="dskc-win-blink" style="--dskc-wb-dur: 7s; --dskc-wb-delay: -2s" cx="112" cy="304" r="2.8"></circle>
+          <circle class="dskc-win-blink" style="--dskc-wb-dur: 9s; --dskc-wb-delay: -5s" cx="216" cy="264" r="2.8"></circle>
+        </g>
+        <g class="dskc-win-hot">
+          <circle cx="100" cy="300" r="3.4"></circle>
+          <circle cx="130" cy="332" r="3.4"></circle>
+          <circle cx="98" cy="356" r="3.4"></circle>
+          <circle cx="208" cy="260" r="3.4"></circle>
+          <circle cx="234" cy="292" r="3.4"></circle>
+          <circle cx="214" cy="326" r="3.4"></circle>
+        </g>
+      </g>
+
+      {{/* District 2: rising bar cluster + dot-window block (center). */}}
+      <g class="dskc-district">
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.2s">
+          <g class="dskc-breathe" style="--dskc-breathe-delay: 2.1s">
+            <rect class="dskc-art-bar" x="400" y="292" width="44" height="108" stroke-width="2"></rect>
+          </g>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.28s">
+          <g class="dskc-breathe" style="--dskc-breathe-delay: 2.4s">
+            <rect class="dskc-art-bar" x="462" y="266" width="44" height="134" stroke-width="2"></rect>
+          </g>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.36s">
+          <g class="dskc-breathe" style="--dskc-breathe-delay: 2.7s">
+            <rect class="dskc-art-bar" x="524" y="244" width="44" height="156" stroke-width="2"></rect>
+          </g>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.44s">
+          <g class="dskc-breathe" style="--dskc-breathe-delay: 3s">
+            <rect class="dskc-art-bar" x="586" y="218" width="44" height="182" stroke-width="2"></rect>
+          </g>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.52s">
+          <g class="dskc-breathe" style="--dskc-breathe-delay: 3.3s">
+            <rect class="dskc-art-bar" x="648" y="192" width="44" height="208" stroke-width="2"></rect>
+          </g>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.34s">
+          <rect class="dskc-art-bldg" x="712" y="248" width="92" height="152" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <circle class="dskc-win-blink" style="--dskc-wb-dur: 8s; --dskc-wb-delay: -3.5s" cx="744" cy="284" r="2.8"></circle>
+          <circle class="dskc-win-blink" style="--dskc-wb-dur: 10s; --dskc-wb-delay: -7s" cx="772" cy="348" r="2.8"></circle>
+        </g>
+        <g class="dskc-win-hot">
+          <circle cx="422" cy="284" r="4"></circle>
+          <circle cx="484" cy="258" r="4"></circle>
+          <circle cx="546" cy="236" r="4"></circle>
+          <circle cx="608" cy="210" r="4"></circle>
+          <circle cx="670" cy="184" r="4"></circle>
+          <circle cx="736" cy="282" r="3.4"></circle>
+          <circle cx="766" cy="314" r="3.4"></circle>
+          <circle cx="740" cy="346" r="3.4"></circle>
+        </g>
+      </g>
+
+      {{/* District 3: spire + civic blocks (right). */}}
+      <g class="dskc-district">
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.4s">
+          <rect class="dskc-art-bldg" x="830" y="256" width="116" height="144" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.5s">
+          <rect class="dskc-art-bldg" x="976" y="196" width="76" height="204" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <rect class="dskc-art-bldg" x="992" y="164" width="44" height="32" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <circle class="dskc-beacon dskc-beacon-late" cx="1014" cy="157" r="3"></circle>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.58s">
+          <rect class="dskc-art-bldg" x="1084" y="244" width="100" height="156" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.66s">
+          <rect class="dskc-art-bldg" x="1216" y="276" width="92" height="124" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+          <circle class="dskc-win-blink" style="--dskc-wb-dur: 7.5s; --dskc-wb-delay: -1s" cx="1252" cy="308" r="2.8"></circle>
+        </g>
+        <g class="dskc-rise" style="--dskc-rise-delay: 0.72s">
+          <rect class="dskc-art-bldg" x="1332" y="302" width="60" height="98" stroke-width="2" fill="url(#dskcPatDot)"></rect>
+        </g>
+        <g class="dskc-win-hot">
+          <circle cx="856" cy="288" r="3.4"></circle>
+          <circle cx="890" cy="320" r="3.4"></circle>
+          <circle cx="918" cy="286" r="3.4"></circle>
+          <circle cx="1000" cy="232" r="3.4"></circle>
+          <circle cx="1030" cy="266" r="3.4"></circle>
+          <circle cx="1012" cy="302" r="3.4"></circle>
+          <circle cx="1108" cy="276" r="3.4"></circle>
+          <circle cx="1142" cy="310" r="3.4"></circle>
+          <circle cx="1160" cy="272" r="3.4"></circle>
+          <circle cx="1240" cy="306" r="3.4"></circle>
+          <circle cx="1274" cy="338" r="3.4"></circle>
+        </g>
+      </g>
+
+      {{/* Drifting data motes (sky). */}}
+      <g class="dskc-art-scatter">
+        <circle class="dskc-mote" style="--dskc-mote-dur: 22s; --dskc-mote-delay: -4s" cx="180" cy="120" r="2.6"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 26s; --dskc-mote-delay: -13s" cx="420" cy="100" r="2.2"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 19s; --dskc-mote-delay: -8s" cx="660" cy="138" r="2.8"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 24s; --dskc-mote-delay: -17s" cx="900" cy="112" r="2.4"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 21s; --dskc-mote-delay: -2s" cx="1140" cy="112" r="2.6"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 27s; --dskc-mote-delay: -21s" cx="1300" cy="116" r="2.2"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 20s; --dskc-mote-delay: -10s" cx="540" cy="104" r="2.4"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 23s; --dskc-mote-delay: -6s" cx="300" cy="150" r="2"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 18s; --dskc-mote-delay: -14s" cx="760" cy="156" r="2.2"></circle>
+        <circle class="dskc-mote" style="--dskc-mote-dur: 25s; --dskc-mote-delay: -3s" cx="1020" cy="146" r="2"></circle>
+      </g>
+
+      {{/* Faint data constellation in the upper-right sky: dots rising
+           left-to-right, an echo of the trendline. Decorative only. */}}
+      <g class="dskc-constellation">
+        <circle class="dskc-const-dot" cx="975" cy="112" r="2.4" opacity="0.55"></circle>
+        <circle class="dskc-const-dot" cx="1063" cy="92" r="2.7" opacity="0.7"></circle>
+        <circle class="dskc-const-dot" cx="1151" cy="74" r="3" opacity="0.85"></circle>
+        <circle class="dskc-const-dot" cx="1239" cy="58" r="3.3"></circle>
+      </g>
+
+      {{/* Signal trendline: draws left-to-right through a sliding clip
+           window, holds, fades, and redraws on a slow cycle. Nodes pop
+           once, timed to the drawing front of the first pass. A wide
+           low-opacity glow under-stroke keeps it luminous over facades. */}}
+      <g class="dskc-trend-group" clip-path="url(#dskcTrendClip)">
+        <path class="dskc-art-trend dskc-art-trend-glow"
+          d="M170,318 L390,236 L639,258 L880,186 L1010,144 L1232,100"
+          fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path class="dskc-art-trend dskc-trend-path"
+          d="M170,318 L390,236 L639,258 L880,186 L1010,144 L1232,100"
+          fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <g class="dskc-art-node" stroke-width="2">
+          <circle class="dskc-node" style="--dskc-node-delay: 1.81s" cx="170" cy="318" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 2.44s" cx="390" cy="236" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 3.15s" cx="639" cy="258" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 3.84s" cx="880" cy="186" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 4.22s" cx="1010" cy="144" r="4"></circle>
+          <circle class="dskc-node" style="--dskc-node-delay: 4.85s" cx="1232" cy="100" r="4"></circle>
+        </g>
+      </g>
+
+      {{/* Draw-front head: a small glowing marker that rides the trendline's
+           leading edge so the tip always carries an anchor. Its translate stops
+           land exactly when the clip front crosses each vertex, so the head
+           tracks the tip at every instant. Fades in at the start, retires after
+           the line completes, hidden in the reduced-motion static frame. */}}
+      <g class="dskc-trend-head">
+        <circle class="dskc-head-halo-outer" cx="0" cy="0" r="10"></circle>
+        <circle class="dskc-head-halo-inner" cx="0" cy="0" r="6"></circle>
+        <circle class="dskc-head-core" cx="0" cy="0" r="3.2"></circle>
+      </g>
+
+      <line class="dskc-art-ground" x1="0" y1="401" x2="1440" y2="401" stroke-width="2"></line>
+    </svg>
+  </div>
+</section>

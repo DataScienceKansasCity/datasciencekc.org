@@ -64,7 +64,10 @@ test("home page smoke test", async ({ page }) => {
 });
 
 test("expired announcement is hidden from the home page", async ({ page }) => {
-  await page.goto("http://127.0.0.1:1314/");
+  // The clock server runs on a fixed port in CI (playwright.config.ts);
+  // DSKC_CLOCK_BASE_URL lets alternate configs (e.g. pwlocal) point at
+  // their own port without changing this test's behavior.
+  await page.goto(process.env.DSKC_CLOCK_BASE_URL ?? "http://127.0.0.1:1314/");
 
   await expect(
     page.getByText("Connecting, Learning, and Growing Together in the Heart of America")
