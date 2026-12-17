@@ -33,10 +33,14 @@
 }
 
 /* ---------------------------------------------------------------------------
-   "Skyline as Data" home hero: dark panel whose inline-SVG skyline doubles as
-   a data visualization (dot-window buildings, bar-chart towers, scatter +
-   trendline sky). The hero is dark in both color schemes, so its panel colors
-   are fixed; everything outside the hero uses theme variables.
+   "Skyline as Data" home hero ("Landmark Portrait" variant): dark panel whose
+   inline-SVG skyline doubles as a data visualization — a static Kansas City
+   landmark skyline (ziggurat + antenna peak, spire and dome-crowned towers,
+   obelisk, bridge ring, dome cluster) with dot-window buildings and bar-chart
+   towers, and twinkling stars hanging in the open sky above the rooftops.
+   The animated chart card is the hero's motion focal point. The hero is dark
+   in both color schemes, so its panel colors are fixed; everything outside
+   the hero uses theme variables.
    --------------------------------------------------------------------------- */
 
 .dskc-hero {
@@ -115,12 +119,17 @@
   }
 }
 
+/* Tagline kicker: longer than a typical eyebrow, so it gets tighter tracking,
+   a calm line-height for wrapping, and breathing room before the headline. */
 .dskc-hero-kicker {
-  margin: 0;
+  margin: 0 0 1rem;
+  max-width: 36rem;
   font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.09em;
+  line-height: 1.6;
   text-transform: uppercase;
+  text-wrap: balance;
   color: #dcfce9;
 }
 
@@ -247,9 +256,33 @@
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
 }
 
-.dark .dskc-hero-skyline .dskc-art-bldg,
-.dark .dskc-hero-skyline .dskc-art-bar {
-  stroke-width: 2.75;
+/* Skyline outlines stay a thin, absolute weight at every viewport: the svg
+   is slice-cropped and scales up on wide screens, so vector-effect keeps the
+   stroke from scaling with it. */
+.dskc-hero-skyline .dskc-art-bldg > *,
+.dskc-hero-skyline .dskc-art-bar > *,
+.dskc-hero-skyline .dskc-art-monument > *,
+.dskc-hero-skyline .dskc-art-silhouette > *,
+.dskc-hero-skyline .dskc-art-gridline > *,
+.dskc-hero-skyline .dskc-art-ground {
+  vector-effect: non-scaling-stroke;
+}
+.dskc-hero-skyline .dskc-art-bldg > *,
+.dskc-hero-skyline .dskc-art-bar > *,
+.dskc-hero-skyline .dskc-art-monument > * {
+  stroke-width: 1.25;
+}
+.dark .dskc-hero-skyline .dskc-art-bldg > *,
+.dark .dskc-hero-skyline .dskc-art-bar > *,
+.dark .dskc-hero-skyline .dskc-art-monument > * {
+  stroke-width: 1.5;
+}
+/* The ziggurat antenna is the thinnest line in the composition. */
+.dskc-hero-skyline .dskc-art-antenna {
+  stroke-width: 1.25;
+}
+.dark .dskc-hero-skyline .dskc-art-antenna {
+  stroke-width: 1.5;
 }
 
 .dskc-art-skydot {
@@ -272,6 +305,10 @@
 .dskc-art-bldg {
   stroke: var(--dskc-art-bldg-stroke);
 }
+.dskc-art-monument {
+  fill: var(--dskc-art-bldg-bg);
+  stroke: var(--dskc-art-bldg-stroke);
+}
 .dskc-art-bar {
   stroke: var(--dskc-art-bar-stroke);
   fill: var(--dskc-art-bar-fill);
@@ -280,6 +317,9 @@
   fill: var(--dskc-art-beacon);
 }
 .dskc-art-tw {
+  fill: var(--dskc-art-tw);
+}
+.dskc-art-stars {
   fill: var(--dskc-art-tw);
 }
 .dskc-art-trend {
@@ -321,16 +361,10 @@
     max-width: 1104px;
     margin-inline: auto;
   }
+  /* Taller band: after the slice crop eats the top of the viewBox on wide
+     screens, this keeps open sky visible above the rooftops for the stars. */
   .dskc-hero-skyline {
-    height: clamp(200px, 16vw, 320px);
-  }
-  .dskc-hero-skyline .dskc-art-bldg,
-  .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 2.5;
-  }
-  .dark .dskc-hero-skyline .dskc-art-bldg,
-  .dark .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 3;
+    height: clamp(220px, 18vw, 340px);
   }
 }
 
@@ -380,7 +414,7 @@
       0 12px 32px rgba(0, 0, 0, 0.45);
   }
   .dskc-hero-skyline {
-    height: 15vw;
+    height: 17vw;
     margin-top: -1.25rem;
   }
 }
