@@ -15,8 +15,9 @@
          buildings + landmark flourishes (accent), solid bar-chart towers
          (data);
        - glowing "star" dots hang in the free sky ABOVE the rooftops and
-         never sit on or over a building; rooftop beacons stay as building
-         lights;
+         never sit on or over a building, and stay clear of every roofline
+         and antenna tip; the antenna-tip beacons are diamond finials so
+         they never read as stars;
        - outlines use vector-effect="non-scaling-stroke" so they stay thin
          and absolute at every viewport (the svg is cropped at the sides via
          preserveAspectRatio slice, so no key element sits within 40 units of
@@ -90,8 +91,8 @@
       {{/* Faint backdrop silhouettes. */}}
       <g class="dskc-art-silhouette">
         <rect x="88" y="204" width="136" height="50" vector-effect="non-scaling-stroke"></rect>
-        <rect x="520" y="196" width="150" height="58" vector-effect="non-scaling-stroke"></rect>
-        <rect x="944" y="200" width="168" height="54" vector-effect="non-scaling-stroke"></rect>
+        <rect x="556" y="196" width="114" height="58" vector-effect="non-scaling-stroke"></rect>
+        <rect x="944" y="200" width="34" height="54" vector-effect="non-scaling-stroke"></rect>
         <rect x="1244" y="208" width="136" height="46" vector-effect="non-scaling-stroke"></rect>
       </g>
 
@@ -113,7 +114,7 @@
 
       {{/* KC landmarks — bolder flourishes with a subtle green accent so
            they pop as the landmarks within the field of plain bars. */}}
-      <g class="dskc-art-landmark" stroke-width="1.5">
+      <g class="dskc-art-landmark" stroke-width="2">
         {{/* Industrial smokestacks with finial caps. */}}
         <g class="dskc-art-lm">
           <rect x="190" y="118" width="12" height="136" vector-effect="non-scaling-stroke"></rect>
@@ -170,25 +171,26 @@
         </g>
       </g>
 
-      {{/* Rooftop beacons (building lights). */}}
-      <circle class="dskc-beacon" cx="745" cy="32" r="3.5"></circle>
-      <circle class="dskc-beacon dskc-beacon-late" cx="854" cy="89" r="3"></circle>
+      {{/* Rooftop beacons: diamond finials on the antenna tips (building
+           lights that never read as stars). */}}
+      <path class="dskc-beacon" d="M745,26 L749.5,32 L745,38 L740.5,32 Z"></path>
+      <path class="dskc-beacon dskc-beacon-late" d="M854,84 L858,89 L854,94 L850,89 Z"></path>
 
       {{/* Stars: glowing dots in the free sky above the rooftops — they never
-           sit on or over a building. */}}
-      <g class="dskc-art-tw" opacity="0.8">
+           sit on or over a building, and stay clear of antenna tips. */}}
+      <g class="dskc-art-tw" opacity="0.9">
         <circle class="dskc-tw" cx="96" cy="64" r="3"></circle>
-        <circle class="dskc-tw dskc-tw2" cx="164" cy="92" r="3"></circle>
-        <circle class="dcsc-tw-fix dskc-tw dskc-tw3" cx="296" cy="60" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="156" cy="56" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="296" cy="60" r="3"></circle>
         <circle class="dskc-tw" cx="516" cy="60" r="3"></circle>
         <circle class="dskc-tw dskc-tw2" cx="624" cy="56" r="3"></circle>
-        <circle class="dskc-tw dskc-tw3" cx="812" cy="52" r="3"></circle>
-        <circle class="dskc-tw" cx="886" cy="64" r="3"></circle>
-        <circle class="dskc-tw dskc-tw2" cx="972" cy="60" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="826" cy="42" r="3"></circle>
+        <circle class="dskc-tw" cx="902" cy="50" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="976" cy="42" r="3"></circle>
         <circle class="dskc-tw dskc-tw3" cx="1096" cy="56" r="3"></circle>
-        <circle class="dskc-tw" cx="1148" cy="84" r="3"></circle>
+        <circle class="dskc-tw" cx="1148" cy="48" r="3"></circle>
         <circle class="dskc-tw dskc-tw2" cx="1244" cy="60" r="3"></circle>
-        <circle class="dskc-tw dskc-tw3" cx="1330" cy="88" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="1324" cy="52" r="3"></circle>
         <circle class="dskc-tw" cx="1380" cy="60" r="3"></circle>
       </g>
 

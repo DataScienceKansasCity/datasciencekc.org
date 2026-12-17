@@ -45,6 +45,10 @@
   isolation: isolate;
   margin-top: 0.5rem;
   margin-bottom: 2rem;
+  /* Deliberate inset below the skyline band: the horizon reads intentional
+     (bars are never flush with the panel edge) and the rounded bottom
+     corners can't clip the outermost buildings' feet on narrow screens. */
+  padding-bottom: 0.75rem;
   border-radius: 0.75rem;
   background:
     radial-gradient(120% 95% at 88% -12%, rgba(16, 212, 142, 0.26), transparent 58%),
@@ -66,7 +70,7 @@
 }
 
 .dskc-hero-inner {
-  padding: 1.75rem 1.25rem 0.75rem;
+  padding: 1.75rem 1.25rem 0.5rem;
 }
 @media (min-width: 640px) {
   .dskc-hero-inner {
@@ -140,6 +144,9 @@
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.015em;
+  /* Balanced wrap keeps the headline from ending on a one-word orphan
+     line at narrow widths. */
+  text-wrap: balance;
   color: #f2fff8;
 }
 
@@ -230,13 +237,13 @@
   --dskc-art-bar-stroke: rgba(120, 243, 185, 1);
   --dskc-art-bar-fill: rgba(53, 217, 154, 0.42);
   --dskc-art-beacon: #6ee7b7;
-  --dskc-art-tw: #35d99a;
+  --dskc-art-tw: #46e8a8;
   --dskc-art-trend: #9df5cd;
   --dskc-art-node-bg: #0e3a2c;
   --dskc-art-node-stroke: #9df5cd;
   --dskc-art-ground: rgba(200, 248, 228, 0.88);
-  --dskc-art-lm-fill: rgba(94, 234, 177, 0.34);
-  --dskc-art-lm-stroke: rgba(190, 250, 220, 1);
+  --dskc-art-lm-fill: rgba(105, 237, 185, 0.46);
+  --dskc-art-lm-stroke: rgba(230, 255, 244, 1);
 }
 .dark .dskc-hero {
   --dskc-art-skydot: rgba(190, 245, 222, 0.38);
@@ -248,13 +255,13 @@
   --dskc-art-bar-stroke: rgba(182, 250, 218, 1);
   --dskc-art-bar-fill: rgba(96, 236, 182, 0.62);
   --dskc-art-beacon: #8df3c4;
-  --dskc-art-tw: #5ce4ae;
+  --dskc-art-tw: #78f2c2;
   --dskc-art-trend: #b9f9dc;
   --dskc-art-node-bg: #144c3a;
   --dskc-art-node-stroke: #b9f9dc;
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
-  --dskc-art-lm-fill: rgba(134, 244, 196, 0.52);
-  --dskc-art-lm-stroke: rgba(214, 253, 233, 1);
+  --dskc-art-lm-fill: rgba(150, 248, 209, 0.62);
+  --dskc-art-lm-stroke: rgba(244, 255, 250, 1);
 }
 
 /* Outlines are thin and absolute: the skyline svg uses
@@ -306,12 +313,17 @@
   stroke: var(--dskc-art-ground);
 }
 
-/* Bold Landmarks: landmark flourishes get a subtly brighter fill and a
-   thin accent stroke in the DSKC green family so they read as the KC
-   landmarks within the field of plain bars. Line-only landmarks (the
-   bridge arch) keep the panel fill and just take the accent stroke. */
+/* Bold Landmarks: the landmark flourishes are the highlight of the
+   skyline, so they get a brighter fill, a near-white accent stroke at a
+   heavier 2px weight, and a subtle rim glow that lifts them decisively
+   clear of the plain bars in both color schemes. Line-only landmarks
+   (the bridge arch) keep the panel fill and just take the accent stroke. */
 .dskc-art-landmark {
   stroke: var(--dskc-art-lm-stroke);
+  filter: drop-shadow(0 0 2px rgba(110, 231, 183, 0.5));
+}
+.dark .dskc-art-landmark {
+  filter: drop-shadow(0 0 2.5px rgba(134, 239, 190, 0.55));
 }
 .dskc-art-lm {
   fill: var(--dskc-art-lm-fill);
@@ -329,6 +341,10 @@
      of the 1440-unit viewBox) that the bridge and obelisk landmarks are
      not sliced at the band edges. */
   height: clamp(140px, 22vw, 280px);
+  /* The band's top strip is empty sky, so on narrow screens the band rides
+     up into the copy block's bottom padding and the dead zone between the
+     CTA row and the rooftops collapses without anything touching. */
+  margin-top: -0.5rem;
 }
 .dskc-hero-skyline svg {
   display: block;
@@ -413,19 +429,21 @@
 
 /* Gentle looping motion: twinkling windows, pulsing spire beacons, and data
    flowing along the trendline. Only enabled when motion is allowed. */
+/* Twinkle floor stays at 0.5 (the star group sits at 0.9) so even at the
+   trough of the cycle no star fades into the panel. */
 @keyframes dskc-twinkle {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.5;
   }
   50% {
-    opacity: 0.95;
+    opacity: 1;
   }
 }
 @keyframes dskc-beacon {
   0%,
   100% {
-    opacity: 0.35;
+    opacity: 0.55;
   }
   50% {
     opacity: 1;
