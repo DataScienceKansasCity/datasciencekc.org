@@ -90,18 +90,18 @@
     {{ if gt (len $upcomingEvents) 0 }}
       {{ $nextEvent := index $upcomingEvents 0 }}
       <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Next Event</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
+        <h2 class="dskc-card-kicker">Next Event</h2>
+        <div class="dskc-event-card">
+          <a href="{{ $nextEvent.url }}" target="_blank" rel="noopener noreferrer" class="dskc-event-title">
             {{ $nextEvent.title }}
           </a>
           {{ with $nextEvent.start }}
-            <p class="m-0 mt-2 text-sm text-neutral-600 dark:text-neutral-300">
+            <p class="dskc-event-meta">
               {{ . }}
             </p>
           {{ end }}
-          <div class="mt-4">
-            <a href="/meetup" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
+          <div class="dskc-event-actions">
+            <a href="/meetup" class="dskc-btn">
               See all events on Meetup
             </a>
           </div>
@@ -112,13 +112,13 @@
     {{ if $showAnnouncement }}
       {{ $announcementPost := index $announcementPosts 0 }}
       <div class="flex flex-col">
-        <h2 class="m-0 mb-2 text-sm font-semibold uppercase tracking-wide text-primary-700 dark:text-neutral-200">Announcements</h2>
-        <div class="h-full flex flex-col rounded-lg border border-primary-500 p-4 sm:p-5 bg-neutral-50 dark:bg-neutral-800/60">
-          <a href="{{ $announcementPost.RelPermalink }}" class="block text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral hover:underline hover:decoration-primary-500 hover:underline-offset-4">
+        <h2 class="dskc-card-kicker">Announcements</h2>
+        <div class="dskc-event-card">
+          <a href="{{ $announcementPost.RelPermalink }}" class="dskc-event-title">
             {{ $announcementPost.Title | emojify }}
           </a>
-          <div class="mt-4">
-            <a href="{{ $announcementPost.RelPermalink }}" class="inline-flex items-center rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400">
+          <div class="dskc-event-actions">
+            <a href="{{ $announcementPost.RelPermalink }}" class="dskc-btn">
               Read more
             </a>
           </div>

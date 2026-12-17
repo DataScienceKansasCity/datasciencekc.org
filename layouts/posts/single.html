@@ -16,10 +16,14 @@
       {{ if .Params.showBreadcrumbs | default (site.Params.article.showBreadcrumbs | default false) }}
         {{ partial "breadcrumbs.html" . }}
       {{ end }}
-      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+      {{/* Category kicker in the data-viz voice (uppercase, letter-spaced). */}}
+      {{ range first 1 (.GetTerms "categories") }}
+        <p class="dskc-kicker">{{ .Title | humanize }}</p>
+      {{ end }}
+      <h1 class="dskc-single-title mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
         {{ .Title | emojify }}
       </h1>
-      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+      <div class="dskc-meta-zone mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
         {{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
       </div>
       {{ if not (.Params.showAuthorBottom | default (site.Params.article.showAuthorBottom | default false)) }}
@@ -77,7 +81,7 @@
             </div>
           </div>
         {{ else }}
-          {{ warnf "[BLOWFISH] Comments are enabled for %s but no comments partial exists." .File.Path }}
+          {{ warnf "[BLOWFISH] Comments are enabled for {{ .File.Path }} but no comments partial exists." }}
         {{ end }}
       {{ end }}
     </footer>
@@ -109,7 +113,6 @@
           {{ $taxonomyLink = delimit (slice $baseURL "authors/" $author "/") "" }}
         {{ end }}
       {{ end }}
-
       {{ $finalLink := $taxonomyLink }}
       {{ $currentLang := site.Language.Lang }}
       {{ if eq site.LanguagePrefix "" }}
