@@ -115,12 +115,18 @@
   }
 }
 
+/* Tagline kicker: longer than a short eyebrow, so it drops the wide
+   tracking, gets a slightly smaller size, and wraps cleanly in balanced
+   lines above the headline. */
 .dskc-hero-kicker {
   margin: 0;
+  max-width: 34rem;
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
   text-transform: uppercase;
+  text-wrap: balance;
   color: #dcfce9;
 }
 
@@ -129,7 +135,7 @@
 }
 
 .dskc-hero-title {
-  margin: 0.5rem 0 0;
+  margin: 0.75rem 0 0;
   font-size: clamp(1.5rem, 1.05rem + 2.4vw, 2.6rem);
   font-weight: 800;
   line-height: 1.15;
@@ -229,6 +235,8 @@
   --dskc-art-node-bg: #0e3a2c;
   --dskc-art-node-stroke: #9df5cd;
   --dskc-art-ground: rgba(200, 248, 228, 0.88);
+  --dskc-art-ripple: rgba(200, 248, 228, 0.3);
+  --dskc-art-water: rgba(4, 30, 21, 0.55);
 }
 .dark .dskc-hero {
   --dskc-art-skydot: rgba(190, 245, 222, 0.38);
@@ -245,11 +253,21 @@
   --dskc-art-node-bg: #144c3a;
   --dskc-art-node-stroke: #b9f9dc;
   --dskc-art-ground: rgba(222, 253, 239, 0.88);
+  --dskc-art-ripple: rgba(222, 253, 239, 0.34);
+  --dskc-art-water: rgba(2, 18, 12, 0.6);
 }
 
+/* Non-scaling outlines: skyline shapes carry
+   vector-effect="non-scaling-stroke", so stroke-width is an absolute
+   screen-space weight — outlines stay equally fine at 390px and 1920px
+   instead of scaling up with the slice-cropped SVG. */
+.dskc-hero-skyline .dskc-art-bldg,
+.dskc-hero-skyline .dskc-art-bar {
+  stroke-width: 1.25;
+}
 .dark .dskc-hero-skyline .dskc-art-bldg,
 .dark .dskc-hero-skyline .dskc-art-bar {
-  stroke-width: 2.75;
+  stroke-width: 1.5;
 }
 
 .dskc-art-skydot {
@@ -292,6 +310,19 @@
 .dskc-art-ground {
   stroke: var(--dskc-art-ground);
 }
+.dskc-art-ripple line {
+  stroke: var(--dskc-art-ripple);
+}
+/* Water tint under the waterline (Kansas River at the waterfront): the
+   mirrored reflection fades out into this gradient. Static, decorative. */
+.dskc-water-stop-top {
+  stop-color: var(--dskc-art-water);
+  stop-opacity: 0;
+}
+.dskc-water-stop-bottom {
+  stop-color: var(--dskc-art-water);
+  stop-opacity: 1;
+}
 
 .dskc-hero-skyline {
   display: block;
@@ -323,14 +354,6 @@
   }
   .dskc-hero-skyline {
     height: clamp(200px, 16vw, 320px);
-  }
-  .dskc-hero-skyline .dskc-art-bldg,
-  .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 2.5;
-  }
-  .dark .dskc-hero-skyline .dskc-art-bldg,
-  .dark .dskc-hero-skyline .dskc-art-bar {
-    stroke-width: 3;
   }
 }
 

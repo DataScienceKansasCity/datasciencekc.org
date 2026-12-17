@@ -25,6 +25,52 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
   await expect(skyline.locator("svg")).toBeAttached();
 });
 
+test("home hero shows the full DSKC tagline above the headline", async ({ page }) => {
+  // The kicker is DSKC's real tagline; it renders as a standalone line above
+  // the headline. Prose content elsewhere on the page also contains a similar
+  // phrase, so scope the assertion to the hero kicker.
+  await page.goto("/");
+
+  await expect(page.locator(".dskc-hero-kicker")).toHaveText(
+    "Connecting, Learning, and Growing in the Heart of America"
+  );
+});
+
+test("home hero skyline is decorative and includes the water reflection", async ({ page }) => {
+  // Variant D adds a mirrored water reflection under the skyline. Both the
+  // skyline and the reflection are decorative artwork inside the
+  // aria-hidden band, so they must never surface to assistive tech.
+  await page.goto("/");
+
+  const skyline = page.locator(".dskc-hero-skyline");
+  await expect(skyline).toHaveAttribute("aria-hidden", "true");
+  await expect(skyline.locator("svg .dskc-art-reflection")).toBeAttached();
+  // Stars hang in the sky above the rooftops (decorative group inside the
+  // same aria-hidden band).
+  await expect(skyline.locator("svg .dskc-art-tw circle").first()).toBeAttached();
+});
+
+for (const viewport of [
+  { name: "mobile", width: 390, height: 844 },
+  { name: "desktop", width: 1920, height: 1080 }
+]) {
+  test(`home hero skyline band renders at ${viewport.name} width`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/");
+
+    const skyline = page.locator(".dskc-hero-skyline svg");
+    await expect(skyline).toBeVisible();
+    const box = await skyline.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.height).toBeGreaterThan(80); // band keeps its presence on mobile
+    // No horizontal overflow introduced by the slice-cropped skyline.
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1
+    );
+    expect(hasHorizontalOverflow).toBeFalsy();
+  });
+}
+
 test("home quick facts and partners strip render below the hero", async ({ page }) => {
   await page.goto("/");
 
