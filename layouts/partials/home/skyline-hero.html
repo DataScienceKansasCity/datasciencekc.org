@@ -2,8 +2,10 @@
      visualization. Composition rules:
        - desktop (lg+): two-column grid — copy left, a decorative "chart
          card" (rising bars + trendline) anchoring the upper right;
-       - the trendline motif lives in ONE place: the chart card. The
-         skyline sky keeps only particles (scatter dots, beacons);
+       - the trendline motif lives in the chart card and is projected
+         over the skyline as one dotted arc with ring nodes (same
+         grammar, a single continuation); the sky otherwise keeps only
+         particles (scatter dots, beacons);
        - building tiers: faint flat silhouettes (backdrop), outlined
          dot-window buildings (front row), solid bar-chart towers (data);
        - the svg is cropped at the sides (preserveAspectRatio slice), so no
@@ -12,10 +14,10 @@
 <section class="dskc-hero" aria-labelledby="dskc-hero-heading">
   <div class="dskc-hero-inner">
     <div class="dskc-hero-copy">
-      <p class="dskc-hero-kicker">Kansas City &middot; Crossroads</p>
-      <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for data professionals</h1>
+      <p class="dskc-hero-kicker">Heart of America</p>
+      <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for the data community</h1>
       <p class="dskc-hero-sub">
-        Monthly meetups for data scientists, analysts, engineers, and students.
+        Meetups for data scientists, analysts, engineers, and students.
         Free to attend, and open to all skill levels.
       </p>
       <div class="dskc-hero-actions">
@@ -127,6 +129,11 @@
         <circle class="dskc-tw" cx="1092" cy="46" r="3" opacity="0.6"></circle>
         <circle class="dskc-tw dskc-tw2" cx="1292" cy="86" r="2.5" opacity="0.5"></circle>
       </g>
+
+      <path class="dskc-art-arc" d="M 100 174 C 480 160, 860 148, 1240 136"></path>
+      <circle class="dskc-art-node" cx="385" cy="164" r="4" stroke-width="2"></circle>
+      <circle class="dskc-art-node" cx="670" cy="154" r="4" stroke-width="2"></circle>
+      <circle class="dskc-art-node" cx="955" cy="145" r="4" stroke-width="2"></circle>
 
       <line class="dskc-art-ground" x1="0" y1="354" x2="1440" y2="354" stroke-width="2"></line>
     </svg>

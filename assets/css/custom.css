@@ -114,7 +114,7 @@
 
 /* Data-viz voice for section headings: a mint rule on the leading edge. */
 .prose h2 {
-  border-inline-start: 3px solid var(--dskc-accent);
+  border-inline-start: 4px solid var(--dskc-accent);
   padding-inline-start: 0.75rem;
 }
 
@@ -124,12 +124,16 @@
   border-bottom: none;
 }
 
-/* Reading measure: long-form text gets an editorial column (~72ch); the
-   aggressive full-bleed voice lives in the hero, cards, and rules. Data
-   tables keep their natural width inside the column. */
-.article-content.prose,
-article.prose.max-w-full {
-  max-width: 72ch;
+/* Post template (theme's article-content wrapper): tight editorial column.
+   Calibrated in real characters, not ch: 1ch is the "0" glyph (~10.2px in
+   this stack, wider than average), and 58ch measures ~57-68 chars/line on
+   the real posts.
+   The home page body (welcome blurb + video embed) intentionally keeps the
+   theme's full-container width: right edges align with the stat-card row
+   and the video gets its cinematic width — a landing voice, not a reading
+   column. */
+.article-content.prose {
+  max-width: 58ch;
 }
 
 ::selection {
@@ -195,13 +199,13 @@ body > .main-menu {
   isolation: isolate;
   margin-top: 0.5rem;
   margin-bottom: 2rem;
-  border-radius: 0.75rem;
+  border-radius: 0.25rem;
   background:
-    radial-gradient(120% 95% at 88% -12%, rgba(52, 211, 153, 0.24), transparent 58%),
+    radial-gradient(120% 95% at 88% -12%, rgba(52, 211, 153, 0.28), transparent 58%),
     linear-gradient(158deg, #050d1c 0%, #0a1a33 55%, #0f2745 100%);
   box-shadow:
     inset 0 0 0 1px rgba(110, 231, 183, 0.3),
-    0 1px 2px rgba(4, 12, 24, 0.3);
+    0 14px 34px -18px rgba(4, 12, 24, 0.55);
 }
 
 /* Dark mode: the page background is also night, so lift the panel fill a
@@ -209,7 +213,7 @@ body > .main-menu {
    object. */
 .dark .dskc-hero {
   background:
-    radial-gradient(120% 95% at 88% -12%, rgba(52, 211, 153, 0.28), transparent 58%),
+    radial-gradient(120% 95% at 88% -12%, rgba(52, 211, 153, 0.32), transparent 58%),
     linear-gradient(158deg, #071327 0%, #0c2038 55%, #112c4e 100%);
   box-shadow:
     inset 0 0 0 1px rgba(134, 239, 190, 0.45),
@@ -251,13 +255,13 @@ body > .main-menu {
     display: block;
     width: clamp(240px, 24.5vw, 350px);
     padding: 0.875rem;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     background: rgba(4, 13, 26, 0.45);
-    box-shadow: inset 0 0 0 1px rgba(134, 239, 190, 0.35);
+    box-shadow: inset 0 0 0 1px rgba(134, 239, 190, 0.52);
   }
   .dark .dskc-hero-chart {
     background: rgba(3, 9, 19, 0.6);
-    box-shadow: inset 0 0 0 1px rgba(159, 247, 210, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(159, 247, 210, 0.62);
   }
   .dskc-hero-chart svg {
     display: block;
@@ -331,10 +335,14 @@ body > .main-menu {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem; /* 44px tap target */
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   padding: 0.625rem 1.125rem;
   font-size: 0.9375rem;
   font-weight: 600;
+  /* Data-voice label: uppercase + tracking. DOM text is unchanged, so
+     accessible names and e2e matchers hold. */
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   text-decoration: none;
   background: #34d399;
   color: #04121f;
@@ -466,11 +474,39 @@ body > .main-menu {
 .dskc-art-ground {
   stroke: var(--dskc-art-ground);
 }
+/* Trend arc projected over the skyline: the chart card's trendline
+   continued across the visible sky band, so the space between the CTA
+   row and the city reads as data in flight rather than dead space.
+   The three nodes reuse the chart card's ring style (.dskc-art-node),
+   placed inside the mobile slice-crop band (viewBox x 385-955).
+   Static by design — no motion contract to guard. */
+.dskc-art-arc {
+  fill: none;
+  stroke: var(--dskc-art-trend);
+  stroke-opacity: 0.95;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 10; /* chart-card rhythm, a touch sparser at distance */
+}
 
 .dskc-hero-skyline {
   display: block;
   width: 100%;
-  height: clamp(140px, 20vw, 250px);
+  /* Tighter band than the original 20vw/250px: at >=1280px the slice
+     crops the upper sky so the tallest building sits ~50px under the CTA
+     row instead of ~135px, closing the hero's mid-section dead space.
+     The trend arc fills the remaining band with the motif voice. */
+  height: clamp(140px, 11.5vw, 170px);
+}
+/* Mobile: the slice scale (~0.39) thins the arc to ~1.2px and the ring
+   nodes to a hairline; thicken them so the motif still reads at 390px. */
+@media (max-width: 639px) {
+  .dskc-art-arc {
+    stroke-width: 4.5;
+  }
+  .dskc-hero-skyline .dskc-art-node {
+    stroke-width: 3;
+  }
 }
 .dskc-hero-skyline svg {
   display: block;
@@ -532,11 +568,13 @@ body > .main-menu {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem; /* 44px tap target */
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   padding: 0.625rem 1.125rem;
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.4;
+  text-transform: uppercase; /* matches the hero CTA voice */
+  letter-spacing: 0.08em;
   text-decoration: none;
   background: #34d399;
   color: #04121f;
@@ -556,7 +594,7 @@ body > .main-menu {
   flex-direction: column;
   height: 100%;
   padding: 1.25rem;
-  border-radius: 0.625rem;
+  border-radius: 0.25rem;
   border: 1px solid rgb(var(--color-neutral-200));
   border-inline-start: 3px solid var(--dskc-accent);
   background: rgb(var(--color-neutral-50));
@@ -622,6 +660,32 @@ body > .main-menu {
   padding-top: 1rem;
 }
 
+/* On wide screens a single event card is a full-width band; stack the
+   text left and the action right so the card doesn't read as a sparse
+   column floating in dead width. Below 1280px (or with two cards side
+   by side) the stacked column stays. */
+@media (min-width: 1280px) {
+  .dskc-event-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    align-items: center;
+  }
+  .dskc-event-title {
+    grid-column: 1;
+  }
+  .dskc-event-meta {
+    grid-column: 1;
+  }
+  .dskc-event-actions {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
+
 .dskc-quickfacts {
   margin: 0 0 2.5rem;
 }
@@ -648,7 +712,7 @@ body > .main-menu {
   gap: 0.125rem;
   padding: 1.125rem 1.125rem 0.875rem;
   border: 1px solid rgb(var(--color-neutral-200));
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   background: rgb(var(--color-neutral-50));
   /* White card on paper is only 1.04:1 — a soft ink shadow carries the
      edge so the trio reads as three cards, not one sheet. */
@@ -656,7 +720,7 @@ body > .main-menu {
 }
 /* Night-surface lift: neutral-700 (#16243E) on the #0A1424 page is
    1.19:1; #1A2C4A (1.32:1) plus a #3E5878 edge reads as a distinct card.
-   Text on the lifted surface: label 6.34:1, value 7.27:1 (AA). */
+   Text on the lifted surface: label 9.23:1, value 7.27:1 (AA). */
 .dark .dskc-stat {
   background: #1a2c4a;
   border-color: #3e5878;
@@ -695,7 +759,9 @@ body > .main-menu {
   color: rgb(var(--color-neutral-600));
 }
 .dark .dskc-stat-label {
-  color: rgb(var(--color-neutral-400));
+  /* One luminance step up from neutral-400: 9.23:1 on the #1A2C4A
+     lifted surface (was 6.34:1). */
+  color: rgb(var(--color-neutral-300));
 }
 
 /* Colophon band: left-aligned under the stat grid and closed by a
@@ -772,9 +838,9 @@ body > .main-menu {
   height: 2.5rem;
   pointer-events: none;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cg fill='%230a7d54' fill-opacity='0.45'%3E%3Crect x='0' y='8' width='11' height='6'/%3E%3Crect x='14' y='3' width='7' height='11'/%3E%3Crect x='26' y='10' width='12' height='4'/%3E%3Crect x='43' y='1' width='8' height='13'/%3E%3Crect x='55' y='7' width='10' height='7'/%3E%3Crect x='70' y='4' width='6' height='10'/%3E%3Crect x='80' y='9' width='13' height='5'/%3E%3Crect x='97' y='2' width='8' height='12'/%3E%3Crect x='109' y='8' width='10' height='6'/%3E%3Crect x='123' y='5' width='7' height='9'/%3E%3Crect x='135' y='10' width='12' height='4'/%3E%3Crect x='150' y='6' width='7' height='8'/%3E%3C/g%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cg fill='%230a7d54' fill-opacity='0.6'%3E%3Crect x='0' y='8' width='11' height='6'/%3E%3Crect x='14' y='3' width='7' height='11'/%3E%3Crect x='26' y='10' width='12' height='4'/%3E%3Crect x='43' y='1' width='8' height='13'/%3E%3Crect x='55' y='7' width='10' height='7'/%3E%3Crect x='70' y='4' width='6' height='10'/%3E%3Crect x='80' y='9' width='13' height='5'/%3E%3Crect x='97' y='2' width='8' height='12'/%3E%3Crect x='109' y='8' width='10' height='6'/%3E%3Crect x='123' y='5' width='7' height='9'/%3E%3Crect x='135' y='10' width='12' height='4'/%3E%3Crect x='150' y='6' width='7' height='8'/%3E%3C/g%3E%3C/svg%3E")
       repeat-x left bottom / auto 14px,
-    linear-gradient(to right, rgba(10, 125, 84, 0.5), transparent 90%) no-repeat left bottom / 100% 1px;
+    linear-gradient(to right, rgba(10, 125, 84, 0.65), transparent 90%) no-repeat left bottom / 100% 1px;
 }
 
 .dark .dskc-post-list > article + article::before {
