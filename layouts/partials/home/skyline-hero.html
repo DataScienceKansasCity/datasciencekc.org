@@ -3,19 +3,18 @@
        - desktop (lg+): two-column grid — copy left, a decorative "chart
          card" (rising bars + animated dotted trendline) anchoring the upper
          right; the chart card is the hero's motion focal point;
-       - the skyline band is a static Kansas City landmark portrait: one tall
-         central stepped/ziggurat tower crowned with a thin antenna is the
-         dominant peak, flanked by a pointed-spire tower and a dome-crowned
-         tower; a slim obelisk and a curved bridge/ring motif sit toward the
-         left end, a small cluster of domes at the right end; the middle bars
-         stay plain rectangles. Flourishes are subtle, not cartoonish;
+       - the skyline band is a static Kansas City landmark portrait: One
+         Kansas City Place is the dominant peak, with a rectangular shaft,
+         layered crown and short antenna; KC City Hall and the Power & Light
+         Building add Art Deco setbacks; the Kauffman Center's overlapping
+         shell arches anchor the left end; the middle bars stay plain rectangles;
        - building tiers: faint flat silhouettes (backdrop), outlined
          dot-window buildings (front row), solid bar-chart towers (data);
        - building outlines use vector-effect="non-scaling-stroke" so they stay
          a thin, absolute weight at every viewport (the svg is cropped with
          preserveAspectRatio slice, which would otherwise scale strokes up);
        - the twinkling "stars" hang in the free sky ABOVE the rooftops and
-         never overlap a building; rooftop beacons stay as building lights;
+         never overlap a building;
        - no key element sits within 40 units of either edge (sides are
          cropped on narrow screens).
      All artwork is decorative (aria-hidden); all copy is real HTML. */}}
@@ -93,37 +92,36 @@
 
       <g class="dskc-art-bldg" fill="url(#dskcPatDot)">
         <rect x="40" y="285" width="70" height="49"></rect>
-        <rect style="fill:var(--dskc-art-bldg-bg)" x="160" y="316" width="10" height="18"></rect>
-        <rect style="fill:var(--dskc-art-bldg-bg)" x="230" y="318" width="10" height="16"></rect>
-        <path style="fill:var(--dskc-art-bldg-bg)" d="M130,298 Q200,324 270,298 L270,308 Q200,334 130,308 Z"></path>
-        <circle fill="none" cx="200" cy="286" r="13"></circle>
-        <path d="M300,334 V245 H420 V334 H398 A38,38 0 0 0 322,334 Z"></path>
-        <rect x="520" y="205" width="80" height="129"></rect>
-        <rect x="532" y="182" width="56" height="23"></rect>
-        <path d="M532,182 L560,124 L588,182 Z"></path>
-        <rect x="630" y="230" width="180" height="104"></rect>
-        <rect x="650" y="190" width="140" height="40"></rect>
-        <rect x="670" y="160" width="100" height="30"></rect>
-        <rect x="695" y="140" width="50" height="20"></rect>
-        <line class="dskc-art-antenna" x1="720" y1="140" x2="720" y2="102"></line>
-        <rect x="900" y="195" width="90" height="139"></rect>
-        <rect x="894" y="185" width="102" height="10"></rect>
-        <path d="M900,185 A45,45 0 0 1 990,185 Z"></path>
-        <line x1="945" y1="140" x2="945" y2="128"></line>
-        <rect x="1108" y="272" width="144" height="62"></rect>
-        <path d="M1112,272 A28,28 0 0 1 1168,272 Z"></path>
-        <line x1="1140" y1="244" x2="1140" y2="234"></line>
-        <path d="M1172,272 A22,22 0 0 1 1216,272 Z"></path>
-        <path d="M1220,272 A13,13 0 0 1 1246,272 Z"></path>
-        <rect x="1280" y="250" width="70" height="84"></rect>
-        <rect x="1292" y="228" width="46" height="22"></rect>
-        <rect x="1306" y="208" width="18" height="20"></rect>
-        <rect x="1372" y="264" width="24" height="70"></rect>
+        <!-- Kansas City City Hall: Art Deco setbacks with a flat cap. -->
+        <rect x="430" y="260" width="110" height="74"></rect>
+        <rect x="445" y="230" width="80" height="30"></rect>
+        <rect x="460" y="205" width="50" height="25"></rect>
+        <rect x="475" y="190" width="20" height="15"></rect>
+        <!-- One Kansas City Place: rectangular shaft, layered crown, short antenna. -->
+        <rect x="660" y="200" width="120" height="134"></rect>
+        <rect x="650" y="180" width="140" height="20"></rect>
+        <rect x="665" y="160" width="110" height="20"></rect>
+        <rect x="685" y="140" width="70" height="20"></rect>
+        <line class="dskc-art-antenna" x1="720" y1="140" x2="720" y2="126"></line>
+        <!-- Kansas City Power & Light Building: Art Deco setbacks. -->
+        <rect x="900" y="250" width="90" height="84"></rect>
+        <rect x="915" y="220" width="60" height="30"></rect>
+        <rect x="930" y="200" width="30" height="20"></rect>
+        <!-- Plain rectangular bars fill the rest of the skyline. -->
+        <rect x="1108" y="272" width="60" height="62"></rect>
+        <rect x="1180" y="250" width="54" height="84"></rect>
+        <rect x="1250" y="278" width="46" height="56"></rect>
+        <rect x="1310" y="240" width="70" height="94"></rect>
       </g>
 
       <g class="dskc-art-monument">
-        <rect x="452" y="312" width="36" height="22"></rect>
-        <path d="M458,312 L464,178 L470,152 L476,178 L482,312 Z"></path>
+        <!-- Kauffman Center: overlapping shell arches, tallest in the center. -->
+        <path d="M120,334 V306 C120,278 142,260 172,260 C202,260 224,278 224,306 V334 Z"></path>
+        <path d="M280,334 V300 C280,272 302,254 332,254 C362,254 384,272 384,300 V334 Z"></path>
+        <path d="M190,334 V292 C190,250 214,226 250,226 C286,226 310,250 310,292 V334 Z"></path>
+        <line x1="172" y1="260" x2="172" y2="334"></line>
+        <line x1="250" y1="226" x2="250" y2="334"></line>
+        <line x1="332" y1="254" x2="332" y2="334"></line>
       </g>
 
       <g class="dskc-art-bar">
@@ -134,8 +132,6 @@
         <rect x="1068" y="210" width="18" height="124"></rect>
       </g>
 
-      <circle class="dskc-beacon" cx="720" cy="100" r="3"></circle>
-      <circle class="dskc-beacon dskc-beacon-late" cx="945" cy="126" r="2.5"></circle>
 
       <g class="dskc-art-stars" opacity="0.8">
         <circle class="dskc-tw" cx="272" cy="206" r="2.5"></circle>
