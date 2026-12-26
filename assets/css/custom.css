@@ -261,7 +261,7 @@
    stroke from scaling with it. */
 .dskc-hero-skyline .dskc-art-bldg > *,
 .dskc-hero-skyline .dskc-art-bar > *,
-.dskc-hero-skyline .dskc-art-monument > *,
+.dskc-hero-skyline .dskc-art-monument *,
 .dskc-hero-skyline .dskc-art-silhouette > *,
 .dskc-hero-skyline .dskc-art-gridline > *,
 .dskc-hero-skyline .dskc-art-ground {
@@ -269,12 +269,12 @@
 }
 .dskc-hero-skyline .dskc-art-bldg > *,
 .dskc-hero-skyline .dskc-art-bar > *,
-.dskc-hero-skyline .dskc-art-monument > * {
+.dskc-hero-skyline .dskc-art-monument * {
   stroke-width: 1.25;
 }
 .dark .dskc-hero-skyline .dskc-art-bldg > *,
 .dark .dskc-hero-skyline .dskc-art-bar > *,
-.dark .dskc-hero-skyline .dskc-art-monument > * {
+.dark .dskc-hero-skyline .dskc-art-monument * {
   stroke-width: 1.5;
 }
 /* The antenna is the thinnest line in the composition. */
