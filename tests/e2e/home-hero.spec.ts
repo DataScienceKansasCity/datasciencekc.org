@@ -25,26 +25,11 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
   await expect(skyline.locator("svg")).toBeAttached();
 });
 
-test("home quick facts and partners strip render below the hero", async ({ page }) => {
+test("homepage keeps the welcome section without the quick facts strip", async ({ page }) => {
   await page.goto("/");
-
-  const stats = page.locator(".dskc-stat");
-  await expect(stats).toHaveCount(3);
-  await expect(stats.nth(0)).toContainText("2013");
-  await expect(stats.nth(1)).toContainText(/2,800\+/);
-  // Card 3 names the official channels. Dates, times, and venues are set per
-  // event, so the band must not assert a standing schedule.
-  await expect(stats.nth(2)).toContainText(/Official channels/i);
-  await expect(stats.nth(2)).toContainText(/LinkedIn/i);
-  await expect(page.locator(".dskc-quickfacts")).not.toContainText(/2nd Thursday/i);
-
-  // Scope to the partners strip: KC Digital Drive also appears in the
-  // sponsors list further down the page.
-  const partners = page
-    .locator(".dskc-partners")
-    .getByRole("link", { name: "KC Digital Drive" });
-  await expect(partners).toBeVisible();
-  await expect(partners).toHaveAttribute("href", "https://www.kcdigitaldrive.org/");
+  await expect(page.getByRole("heading", { name: /Welcome to the Data Science Kansas City/i })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Group at a glance" })).toHaveCount(0);
+  await expect(page.getByText(/In partnership with KC Digital Drive/i)).toHaveCount(0);
 });
 
 for (const viewport of [
