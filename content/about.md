@@ -18,7 +18,7 @@ Local volunteers have organized Data Science KC since 2013. Today, Aaron Moss, N
 
 {{< figure src="/img/meetup-photos/Showcase-2.jpg" alt="An audience seated at tables listening to a Data Science KC presentation" >}}
 
-We work with local universities and employers to help students find internships and jobs. We also partner with [KC Digital Drive](https://www.kcdigitaldrive.org/) to support technology and workforce development in the region. [Keystone Colab](https://www.keystonedistrict.org/) has hosted our meetups.
+We work with local universities and employers to help students find internships and jobs. We also partner with [KC Digital Drive](https://www.kcdigitaldrive.org/) to support technology and workforce development in the region. [Keystone Colab](https://www.keystonedistrict.org/) hosts many of our meetups.
 
 ## Topics we explore
 

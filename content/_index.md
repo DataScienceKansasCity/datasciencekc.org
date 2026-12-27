@@ -54,6 +54,15 @@ In the spring, local startups give lightning talks about how they use data to ma
 Join us at a local restaurant or brewery for a summer evening of conversation with fellow data enthusiasts.
 
 </div>
+<div>
+
+{{< program-icon "community-days" >}}
+
+### [Community Days](https://communitydays.info/)
+
+Join Kansas City tech meetup groups for two days of talks and conversations about data, AI, and more.
+
+</div>
 </div>
 </section>
 
@@ -99,8 +108,9 @@ Have a project to share or time to help out? Tell the organizers what you have i
 </div>
 </div>
 
-<details>
-<summary>Past sponsors</summary>
+<div class="kc-past-sponsors">
+
+### Past sponsors
 
 - [Americo](https://www.americo.com/)
 - [Black & Veatch](https://www.bv.com/)
@@ -112,7 +122,7 @@ Have a project to share or time to help out? Tell the organizers what you have i
 - [TEK Systems](https://www.teksystems.com/)
 - [Talent Scout](https://www.teamtalentscout.com/)
 
-</details>
+</div>
 
 Interested in partnering with us? [Contact us](#contact).
 

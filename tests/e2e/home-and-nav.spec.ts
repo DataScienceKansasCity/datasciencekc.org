@@ -50,7 +50,7 @@ test("home page smoke test", async ({ page }) => {
     "C2FO — Partner",
     "Burns & McDonnell — Partner"
   ]);
-  await page.getByText("Past sponsors", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Past sponsors" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Americo" })).toBeVisible();
 
   // The calendar subscribe link lives in the always-visible "Get Involved"
@@ -141,9 +141,12 @@ test("university showcase post loads", async ({ page }) => {
 test("community links lead to the contact section and About page", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Featured programs" })).toBeVisible();
-  for (const name of ["University Showcase", "Startup Showcase", "DSKC Social"]) {
+  for (const name of ["University Showcase", "Startup Showcase", "DSKC Social", "Community Days"]) {
     await expect(page.getByRole("heading", { name })).toBeVisible();
   }
+  await expect(page.getByRole("link", { name: "Community Days" })).toHaveAttribute(
+    "href", "https://communitydays.info/"
+  );
   for (const name of ["Propose a talk", "Volunteer", "Sponsor an event"]) {
     await expect(page.getByRole("link", { name })).toHaveAttribute("href", /^mailto:dskc\.group@gmail\.com/);
   }
@@ -152,6 +155,7 @@ test("community links lead to the contact section and About page", async ({ page
   await expect(page.locator("#contact a").first()).toHaveAttribute("href", "mailto:dskc.group@gmail.com");
   await page.getByRole("link", { name: /About our community/ }).click();
   await expect(page).toHaveURL(/\/about\/$/);
+  await expect(page.locator("main")).toContainText("Keystone Colab hosts many of our meetups.");
   await expect(page.getByRole("heading", { name: "Topics we explore" })).toBeVisible();
   await expect(page.locator('iframe[src*="youtube.com"]')).toBeAttached();
 });
