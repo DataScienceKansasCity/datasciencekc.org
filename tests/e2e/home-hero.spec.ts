@@ -10,6 +10,9 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
   await expect(
     page.getByRole("heading", { level: 1, name: /meetup for the data community/i })
   ).toBeVisible();
+  await expect(page.locator(".dskc-hero-sub")).toHaveText(
+    "Learn from local experts, share your experiences, and connect with others who love data. Free and open to everyone."
+  );
   await expect(page.getByRole("link", { name: "See upcoming events" })).toHaveAttribute(
     "href",
     "/meetup"
