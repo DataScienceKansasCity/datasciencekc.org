@@ -4,9 +4,9 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { promisify } from "node:util";
 
-// Build against a local feed so the card and download are covered even when
+// Build against a local feed so the card and RSVP links are covered even when
 // Meetup has no upcoming events or is unavailable during a CI run.
-test("next event links to the earliest active Meetup and downloads just that event", async ({ page }, testInfo) => {
+test("next event directs visitors to the earliest active Meetup for RSVPs", async ({ page }, testInfo) => {
   const event = (id: string, date: string, status = "CONFIRMED") => [
     "BEGIN:VEVENT",
     "UID:" + id,
@@ -56,8 +56,10 @@ test("next event links to the earliest active Meetup and downloads just that eve
   await expect(page.getByText("Main Hall, Kansas City")).toBeVisible();
   await expect(page.locator("time")).toHaveText("Thursday, January 14, 2027 at 6:00 PM CST");
   await expect(page.getByRole("link", { name: "RSVP on Meetup" })).toHaveAttribute("href", /events\/4\/$/);
-  await expect(page.getByRole("link", { name: "Add to calendar" })).toHaveAttribute("href", "/next-event.ics");
-  const calendar = await readFile(testInfo.outputPath("site", "next-event.ics"), "utf8");
-  expect(calendar.match(/BEGIN:VEVENT/g)).toHaveLength(1);
-  expect(calendar).toContain(event("4", "20270115T000000Z"));
+  const card = page.getByRole("region", { name: "Next event" });
+  await expect(card.locator("a[download]")).toHaveCount(0);
+  await expect(card.getByRole("link", { name: "Add to calendar" })).toHaveCount(0);
+  await expect(card.getByRole("link", { name: "Local data, shared discoveries" })).toHaveAttribute(
+    "href", "https://www.meetup.com/data-science-kc/events/4/"
+  );
 });

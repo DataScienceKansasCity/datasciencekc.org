@@ -551,7 +551,7 @@
   outline-offset: 4px;
 }
 
-/* Meetup date and actions */
+/* Meetup date and RSVP */
 .kc-event, .kc-news {
   background: var(--kc-wash);
   border: 1px solid var(--kc-line);
@@ -606,14 +606,9 @@
   font-size: .94rem;
   margin-top: .4rem;
 }
-.kc-event-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .8rem;
-  font-size: .93rem;
-}
 .kc-home .kc-rsvp {
+  font-size: .93rem;
+  text-align: center;
   padding: .7rem 1.15rem;
   border-radius: .55rem;
   color: var(--kc-wash);
@@ -787,13 +782,8 @@
   .kc-date strong {
     font-size: 1.75rem;
   }
-  .kc-event-actions {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    font-size: .875rem;
-  }
   .kc-home .kc-rsvp {
+    grid-column: 1 / -1;
     padding-inline: .75rem;
   }
 }

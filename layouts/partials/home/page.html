@@ -29,10 +29,7 @@
         <p><time datetime="{{ .start.Format "2006-01-02" }}">{{ .display }}</time></p>
         {{ with .location }}<p>{{ . }}</p>{{ end }}
       </div>
-      <div class="kc-event-actions">
-        <a class="kc-rsvp" href="{{ .url }}">RSVP on Meetup</a>
-        <a href="{{ .calendar }}" download>Add to calendar</a>
-      </div>
+      <a class="kc-rsvp" href="{{ .url }}">RSVP on Meetup</a>
     </section>
   {{ end }}
 

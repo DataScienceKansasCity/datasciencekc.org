@@ -10,13 +10,12 @@
   {{ end }}
 {{ end }}
 
-{{/* Keep folded lines for the download, unfold only for reading fields. */}}
+{{/* Unfold continued lines before reading event fields. */}}
 {{ $icalContent = replace $icalContent "\r\n" "\n" }}
 {{ $events := slice }}
 {{ $today := (time.In "America/Chicago" now).Format "2006-01-02" }}
 {{ range findRE `(?ms)^BEGIN:VEVENT\n.*?^END:VEVENT$` $icalContent }}
-  {{ $raw := . }}
-  {{ $fields := replaceRE "\n[ \t]" "" $raw }}
+  {{ $fields := replaceRE "\n[ \t]" "" . }}
   {{ if findRE `(?m)^STATUS:CANCELLED$` $fields }}{{ continue }}{{ end }}
   {{ $title := findRESubmatch `(?m)^SUMMARY(?:;[^:]+)?:(.+)$` $fields }}
   {{ $url := findRESubmatch `(?m)^URL(?:;[^:]+)?:(https?://.+)$` $fields }}
@@ -43,15 +42,11 @@
     {{ $location = replace (index . 0 1) `\,` "," }}
   {{ end }}
   {{ $events = $events | append (dict "start" $start "display" ($start.Format $layout)
-    "title" (replace (index $title 0 1) `\,` ",") "url" (index $url 0 1) "location" $location "raw" $raw) }}
+    "title" (replace (index $title 0 1) `\,` ",") "url" (index $url 0 1) "location" $location) }}
 {{ end }}
 
 {{ $next := dict }}
 {{ range first 1 (sort $events "start") }}
-  {{/* Retain Meetup's UID, description, end time, and timezone rules. */}}
-  {{ $zones := findRE `(?ms)^BEGIN:VTIMEZONE\n.*?^END:VTIMEZONE\n` $icalContent }}
-  {{ $calendar := printf "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Data Science KC//Meetup//EN\n%s%s\nEND:VCALENDAR\n" (delimit $zones "") .raw }}
-  {{ $file := resources.FromString "next-event.ics" (replace $calendar "\n" "\r\n") }}
-  {{ $next = merge . (dict "calendar" $file.RelPermalink) }}
+  {{ $next = . }}
 {{ end }}
 {{ return $next }}
