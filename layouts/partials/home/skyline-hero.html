@@ -3,14 +3,14 @@
        - desktop (lg+): two-column grid — copy left, a decorative "chart
          card" (rising bars + animated dotted trendline) anchoring the upper
          right; the chart card is the hero's motion focal point;
-       - the static skyline looks north from the south side of downtown.
+       - the skyline looks north from the south side of downtown.
          Keep the Kauffman Center, central crowns and Union Station's arches inside
          the mobile crop. The flanking neighborhoods bleed off the edges;
        - building outlines use vector-effect="non-scaling-stroke" so they stay
          a thin, absolute weight at every viewport (the svg is cropped with
          preserveAspectRatio slice, which would otherwise scale strokes up);
-       - the twinkling "stars" hang in the free sky ABOVE the rooftops and
-         never overlap a building;
+       - two layers of network edges recede behind the rooftops. The
+         brighter junctions twinkle in the open sky above the buildings.
      All artwork is decorative (aria-hidden); all copy is real HTML. */}}
 <section class="dskc-hero" aria-labelledby="dskc-hero-heading">
   <div class="dskc-hero-inner">
@@ -67,11 +67,11 @@
         <pattern id="dskcPatDot" width="36" height="36" patternUnits="userSpaceOnUse">
           <rect class="dskc-art-bldg-bg" width="36" height="36"></rect>
           <g class="dskc-art-win">
-            <circle cx="6" cy="6" r="1.8"></circle>
+            <circle class="dskc-window" cx="6" cy="6" r="1.8"></circle>
             <circle cx="18" cy="18" r="1.8"></circle>
             <circle cx="30" cy="6" r="1.8"></circle>
-            <circle cx="30" cy="30" r="1.8"></circle>
-            <g opacity=".35">
+            <circle class="dskc-window" style="animation-delay: -4s" cx="30" cy="30" r="1.8"></circle>
+            <g class="dskc-window" style="animation-delay: -7s" opacity=".35">
               <circle cx="18" cy="6" r="1.5"></circle>
               <circle cx="6" cy="18" r="1.5"></circle>
               <circle cx="30" cy="18" r="1.5"></circle>
@@ -120,6 +120,49 @@
       </defs>
 
       <path class="dskc-art-gridline" stroke-dasharray="2 10" d="M0 174H1440 M0 228H1440 M0 282H1440"></path>
+      <!-- Two projected meshes. Smaller, fainter nodes drift behind the fixed
+           star positions. Buildings occlude both layers at street level. -->
+      <g class="dskc-network" fill="none" stroke="var(--dskc-art-trend)">
+        <g class="dskc-network-back" opacity=".14">
+          <path d="M-20 140L86 115 172 188 298 168 382 112 477 182 558 162 648 110
+                   M-20 230L86 115 114 215 172 188 205 120 298 168 314 228 477 182 527 244 558 162 630 256
+                   M114 215L298 168 M205 120L86 115 M382 112L558 162
+                   M734 206L801 118 903 164 969 131 1094 125 1196 195 1290 119 1382 173 1460 135
+                   M801 118L846 222 903 164 963 247 1094 125 1150 246 1196 195 1382 173 1420 251
+                   M969 131L963 247 M1094 125L1290 119 M1196 195L1287 266 1382 173"></path>
+          <g fill="var(--dskc-art-trend)" stroke="none">
+            <circle cx="86" cy="115" r="2"></circle>
+            <circle cx="172" cy="188" r="2.5"></circle>
+            <circle cx="298" cy="168" r="2"></circle>
+            <circle cx="477" cy="182" r="2"></circle>
+            <circle cx="801" cy="118" r="2"></circle>
+            <circle cx="903" cy="164" r="2.5"></circle>
+            <circle cx="1094" cy="125" r="2"></circle>
+            <circle cx="1196" cy="195" r="2"></circle>
+            <circle cx="1382" cy="173" r="2.5"></circle>
+          </g>
+        </g>
+        <defs>
+          <path id="dskcRoute" d="M0 202L116 163 205 144 272 120 340 138 432 124 508 132 618 142 648 110
+                 M760 124L846 150 938 116 1008 132 1064 148 1150 165 1252 150 1330 116 1440 189"></path>
+        </defs>
+        <use href="#dskcRoute" opacity=".32"></use>
+        <path opacity=".21" d="M0 128L116 163 72 230 205 144 238 215 340 138 390 208 508 132 530 225 618 142
+                 M116 163L238 215 272 120 M432 124L390 208 530 225 M508 132L648 110
+                 M648 110L696 109 760 124 779 221 846 150 928 226 1008 132 1086 164 1150 165 1212 224 1252 150 1396 220 1440 189
+                 M760 124L938 116 928 226 M1064 148L1086 164 M1150 165L1330 116 1396 220"></path>
+        <use class="dskc-signal" href="#dskcRoute" stroke-dasharray="24 590" stroke-width="2" opacity="0"></use>
+        <g fill="var(--dskc-art-tw)" stroke="none" opacity=".7">
+          <circle cx="116" cy="163" r="3.5"></circle>
+          <circle cx="205" cy="144" r="2.5"></circle>
+          <circle cx="238" cy="215" r="3"></circle>
+          <circle cx="390" cy="208" r="3"></circle>
+          <circle cx="938" cy="116" r="3.5"></circle>
+          <circle cx="1212" cy="224" r="3"></circle>
+          <circle cx="1396" cy="220" r="3.5"></circle>
+        </g>
+      </g>
+
       <!-- Distant blocks and two runs of histogram bars. -->
       <path class="dskc-art-silhouette" opacity=".6"
         d="M0 334V286H60V257H108V280H178V239H238V272H300V222H356V259H418V203H468V230H505V185H564V215H623V163H678V201H793V179H914V219H961V244H1012V210H1086V248H1124V193H1170V259H1240V235H1300V290H1360V264H1440V334Z"></path>
@@ -144,8 +187,11 @@
         <use href="#dskcPeak" fill="url(#dskcGlass)"></use>
         <!-- Lit windows form a small dot plot even when the outer charts crop away. -->
         <path d="M672 180H720V240H672Z" fill="#10513e" stroke="none"></path>
-        <path d="M672 240V224H680V208H688V216H696V200H704V184H712V208H720V240Z"
-          fill="url(#dskcSamples)" stroke="none"></path>
+        <g class="dskc-plot" fill="url(#dskcSamples)" stroke="none">
+          <path d="M672 240V224H680V208H688V216H696V200H704V184H712V208H720V240Z"></path>
+          <path opacity="0" d="M672 240V208H680V192H688V200H696V224H704V216H712V200H720V240Z"></path>
+          <path opacity="0" d="M672 240V224H680V216H688V192H696V184H704V200H712V224H720V240Z"></path>
+        </g>
         <path d="M696 126V109 M654 144H738 M648 180H744 M660 180V334 M672 144V334 M720 144V334 M732 180V334" fill="none"></path>
 
         <!-- Town Pavilion: offset pyramid above a broad banded facade. -->
@@ -161,8 +207,11 @@
         <path d="M880 334V206L892 194H896V186H944V194H948L960 206V334Z"></path>
         <path d="M880 206L892 194H948L960 206Z M896 206H944V334H896Z" fill="url(#dskcGlass)"></path>
         <path d="M880 212H960 M888 206V334 M952 206V334 M904 186V194 M936 186V194" fill="none"></path>
-        <path d="M896 280V256H904V240H912V224H920V216H928V232H936V248H944V280Z"
-          fill="url(#dskcSamples)" stroke="none"></path>
+        <g class="dskc-plot" style="--plot-period: 21s" fill="url(#dskcSamples)" stroke="none">
+          <path d="M896 280V256H904V240H912V224H920V216H928V232H936V248H944V280Z"></path>
+          <path opacity="0" d="M896 280V232H904V216H912V232H920V248H928V256H936V240H944V280Z"></path>
+          <path opacity="0" d="M896 280V248H904V256H912V240H920V232H928V216H936V224H944V280Z"></path>
+        </g>
       </g>
 
       <!-- City Hall: narrow crown, stepped shoulders and vertical stone piers. -->

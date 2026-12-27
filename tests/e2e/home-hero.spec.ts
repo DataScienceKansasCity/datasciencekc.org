@@ -79,10 +79,37 @@ test("hero animations are disabled under prefers-reduced-motion", async ({ page 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  const animationName = await page
-    .locator(".dskc-trend-path")
-    .evaluate((el) => getComputedStyle(el).animationName);
-  expect(animationName).toBe("none");
+  const hero = page.locator(".dskc-hero");
+  expect(await hero.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+  for (const plot of await hero.locator(".dskc-plot").all()) {
+    await expect(plot.locator("path").first()).toHaveCSS("opacity", "1");
+  }
+});
+
+test("tower windows change patterns while the network carries a signal", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const skyline = page.locator(".dskc-hero-skyline");
+  await expect(skyline.locator(".dskc-plot")).toHaveCount(2);
+  // Sample the same animations at two instants without waiting for a real cycle.
+  const sample = (time: number) => skyline.evaluate((el, ms) => {
+    for (const animation of el.getAnimations({ subtree: true })) {
+      animation.pause();
+      animation.currentTime = ms;
+    }
+    return {
+      plots: Array.from(el.querySelectorAll(".dskc-plot"), (plot) =>
+        Array.from(plot.children, (layer) => getComputedStyle(layer).opacity)
+      ),
+      signal: getComputedStyle(el.querySelector(".dskc-signal")!).strokeDashoffset
+    };
+  }, time);
+  const start = await sample(0);
+  const later = await sample(7000);
+  expect(later.signal).not.toEqual(start.signal);
+  for (const [index, plot] of later.plots.entries()) {
+    expect(plot).not.toEqual(start.plots[index]);
+  }
 });
 
 test("hero has no axe violations", async ({ page }) => {
