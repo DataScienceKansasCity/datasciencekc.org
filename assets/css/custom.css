@@ -35,9 +35,8 @@
 /* ---------------------------------------------------------------------------
    "Skyline as Data" home hero ("Landmark Portrait" variant): dark panel whose
    inline-SVG skyline doubles as a data visualization — a static Kansas City
-   landmark skyline (ziggurat + antenna peak, spire and dome-crowned towers,
-   obelisk, bridge ring, dome cluster) with dot-window buildings and bar-chart
-   towers, and twinkling stars hanging in the open sky above the rooftops.
+   landmark skyline with a foreground station, dot windows, histogram bars
+   and stars in the open sky above the rooftops.
    The animated chart card is the hero's motion focal point. The hero is dark
    in both color schemes, so its panel colors are fixed; everything outside
    the hero uses theme variables.
@@ -259,30 +258,16 @@
 /* Skyline outlines stay a thin, absolute weight at every viewport: the svg
    is slice-cropped and scales up on wide screens, so vector-effect keeps the
    stroke from scaling with it. */
-.dskc-hero-skyline .dskc-art-bldg > *,
-.dskc-hero-skyline .dskc-art-bar > *,
-.dskc-hero-skyline .dskc-art-monument *,
-.dskc-hero-skyline .dskc-art-silhouette > *,
-.dskc-hero-skyline .dskc-art-gridline > *,
-.dskc-hero-skyline .dskc-art-ground {
+.dskc-hero-skyline :is(path, line) {
   vector-effect: non-scaling-stroke;
 }
-.dskc-hero-skyline .dskc-art-bldg > *,
-.dskc-hero-skyline .dskc-art-bar > *,
-.dskc-hero-skyline .dskc-art-monument * {
-  stroke-width: 1.25;
+.dskc-hero-skyline :is(.dskc-art-bldg, .dskc-art-bar, .dskc-art-monument) {
+  stroke-width: 1.15;
 }
-.dark .dskc-hero-skyline .dskc-art-bldg > *,
-.dark .dskc-hero-skyline .dskc-art-bar > *,
-.dark .dskc-hero-skyline .dskc-art-monument * {
-  stroke-width: 1.5;
-}
-/* The antenna is the thinnest line in the composition. */
-.dskc-hero-skyline .dskc-art-antenna {
-  stroke-width: 1.25;
-}
-.dark .dskc-hero-skyline .dskc-art-antenna {
-  stroke-width: 1.5;
+@media (max-width: 640px) {
+  .dskc-hero-skyline :is(.dskc-art-bldg, .dskc-art-bar, .dskc-art-monument) {
+    stroke-width: 0.8;
+  }
 }
 
 .dskc-art-skydot {
@@ -336,7 +321,7 @@
 .dskc-hero-skyline {
   display: block;
   width: 100%;
-  height: clamp(140px, 20vw, 250px);
+  height: min(34vw, clamp(140px, 20vw, 250px));
 }
 .dskc-hero-skyline svg {
   display: block;
