@@ -90,6 +90,12 @@
         <pattern id="dskcRoof" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(28)">
           <path d="M4 0V9" stroke="#b2f7d6" stroke-opacity=".55"></path>
         </pattern>
+        <!-- Bartle Hall's tapered supports and cable stays, centered on x=0. -->
+        <g id="dskcPylon" class="dskc-art-monument">
+          <path d="M0 176L-24 267 M0 176L24 267" fill="none" opacity=".3"></path>
+          <path d="M-3 170H3L5 271H-5Z"></path>
+          <path d="M-3 170H3L5 271H-5Z" fill="url(#dskcGlass)"></path>
+        </g>
         <g id="dskcArch" class="dskc-art-monument">
           <path d="M-5 322V295a18 18 0 0 1 36 0V322" fill="none"></path>
           <path d="M0 322V295a13 13 0 0 1 26 0V322Z" fill="#05261f"></path>
@@ -137,6 +143,27 @@
         <path d="M1044 334V240H1056V204H1068V192H1104V204H1116V240H1128V334Z"></path>
         <path d="M1068 204H1104V334H1068Z M396 334V228H492V334Z" fill="url(#dskcGlass)"></path>
         <path d="M396 334V228H492V334Z M888 219H960V334H888Z M1068 204H1104V334H1068Z" fill="url(#dskcFloors)"></path>
+      </g>
+
+      <!-- Sky Stations: distinct finials above the two foreground shells. -->
+      <g id="dskcSkyStations" class="dskc-art-monument">
+        <g transform="translate(270 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-10 163H10L3 170Z M-2 163L-5 155H5L2 163Z"></path>
+        </g>
+        <g transform="translate(320 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-7 165H7L3 170Z M0 165V151" fill="none"></path>
+          <ellipse cx="0" cy="159" rx="6" ry="3" fill="var(--dskc-art-beacon)"></ellipse>
+        </g>
+        <g transform="translate(370 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-8 158H8L3 170Z M-10 158H10 M-6 166H6"></path>
+        </g>
+        <g transform="translate(420 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-6 155H6L3 170Z M0 155V148 M-8 158H8 M-10 162H10 M-7 166H7"></path>
+        </g>
       </g>
 
       <!-- Kauffman Center: the two stepped fans share a bowed glass lobby. -->
