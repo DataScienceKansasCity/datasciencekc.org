@@ -80,6 +80,13 @@
             </g>
           </g>
         </pattern>
+        <!-- Each marker sits above the center of a histogram bin. -->
+        <marker id="dskcSample" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5">
+          <circle class="dskc-art-node" cx="5" cy="5" r="3.4" stroke-width="1.6"></circle>
+        </marker>
+        <pattern id="dskcSamples" width="8" height="8" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="2.1" fill="var(--dskc-art-node-stroke)"></circle>
+        </pattern>
         <linearGradient id="dskcGlass" x2="0" y2="1">
           <stop stop-color="#4be5b0" stop-opacity=".65"></stop>
           <stop offset="1" stop-color="#10745c" stop-opacity=".4"></stop>
@@ -118,7 +125,12 @@
         d="M0 334V286H60V257H108V280H178V239H238V272H300V222H356V259H418V203H468V230H505V185H564V215H623V163H678V201H793V179H914V219H961V244H1012V210H1086V248H1124V193H1170V259H1240V235H1300V290H1360V264H1440V334Z"></path>
       <g class="dskc-art-bar">
         <path d="M48 334V302H72V334 M82 334V273H106V334 M116 334V287H140V334 M150 334V251H174V334 M184 334V222H208V334 M218 334V241H242V334"></path>
-        <path d="M1164 334V239H1188V334 M1198 334V265H1222V334 M1232 334V248H1256V334 M1266 334V283H1290V334 M1300 334V271H1324V334 M1334 334V304H1358V334"></path>
+        <path d="M1164 334V239H1188V334 M1198 334V265H1222V334 M1232 334V225H1256V334 M1266 334V249H1290V334 M1300 334V271H1324V334 M1334 334V259H1358V334 M1368 334V301H1392V334"></path>
+      </g>
+      <g class="dskc-art-trend" fill="none" stroke-width="1.5" stroke-dasharray="2 4"
+         marker-start="url(#dskcSample)" marker-mid="url(#dskcSample)" marker-end="url(#dskcSample)">
+        <path d="M60 286L94 257 128 271 162 235 196 206 230 225"></path>
+        <path d="M1176 223L1210 249 1244 209 1278 233 1312 255 1346 243 1380 285"></path>
       </g>
 
       <g class="dskc-art-bldg" fill="url(#dskcPatDot)">
@@ -130,19 +142,35 @@
         <!-- One Kansas City Place: recessed glass tiers and vertical mullions. -->
         <path id="dskcPeak" d="M648 334V180H654V144H672V126H720V144H738V180H744V334Z"></path>
         <use href="#dskcPeak" fill="url(#dskcGlass)"></use>
+        <!-- Lit windows form a small dot plot even when the outer charts crop away. -->
+        <path d="M672 180H720V240H672Z" fill="#10513e" stroke="none"></path>
+        <path d="M672 240V224H680V208H688V216H696V200H704V184H712V208H720V240Z"
+          fill="url(#dskcSamples)" stroke="none"></path>
         <path d="M696 126V109 M654 144H738 M648 180H744 M660 180V334 M672 144V334 M720 144V334 M732 180V334" fill="none"></path>
 
         <!-- Town Pavilion: offset pyramid above a broad banded facade. -->
         <path d="M780 334V168H828V174H864V334Z"></path>
         <path d="M780 168L804 146 828 168Z M828 174H864V334H828Z" fill="url(#dskcGlass)"></path>
         <path d="M804 146V168 M780 180H828V334 M792 180V334" fill="none"></path>
-        <path d="M888 334V219L900 204H948L960 219V334Z" class="dskc-art-bldg-bg"></path>
-        <path d="M984 334V264H1044V334Z"></path>
+        <path d="M396 334V228H492V334Z" fill="url(#dskcGlass)"></path>
+        <path d="M396 334V228H492V334Z" fill="url(#dskcFloors)"></path>
+      </g>
 
-        <!-- City Hall and lower office blocks. -->
-        <path d="M1044 334V240H1056V204H1068V192H1104V204H1116V240H1128V334Z"></path>
-        <path d="M1068 204H1104V334H1068Z M396 334V228H492V334Z" fill="url(#dskcGlass)"></path>
-        <path d="M396 334V228H492V334Z M888 219H960V334H888Z M1068 204H1104V334H1068Z" fill="url(#dskcFloors)"></path>
+      <!-- Faceted glass tower. Stacked dots form a distribution across the windows. -->
+      <g class="dskc-art-monument">
+        <path d="M880 334V206L892 194H896V186H944V194H948L960 206V334Z"></path>
+        <path d="M880 206L892 194H948L960 206Z M896 206H944V334H896Z" fill="url(#dskcGlass)"></path>
+        <path d="M880 212H960 M888 206V334 M952 206V334 M904 186V194 M936 186V194" fill="none"></path>
+        <path d="M896 280V256H904V240H912V224H920V216H928V232H936V248H944V280Z"
+          fill="url(#dskcSamples)" stroke="none"></path>
+      </g>
+
+      <!-- City Hall: narrow crown, stepped shoulders and vertical stone piers. -->
+      <g id="dskcCityHall" class="dskc-art-bldg" fill="url(#dskcPatDot)">
+        <path d="M1032 334V258H1044V228H1056V196H1068V184H1104V196H1116V228H1128V258H1140V334Z"></path>
+        <path d="M1068 184V176H1104V184Z M1068 204H1104V334H1068Z" fill="url(#dskcGlass)"></path>
+        <path d="M1086 176V164 M1056 204H1116 M1056 204V334 M1116 205V334 M1068 204V334
+                 M1080 204V334 M1092 204V334 M1104 204V334 M1044 258V334 M1128 258V334" fill="none"></path>
       </g>
 
       <!-- Sky Stations: distinct finials above the two foreground shells. -->
@@ -206,8 +234,19 @@
         <use href="#dskcArch" x="620"></use>
         <use href="#dskcArch" x="672"></use>
       </g>
+      <!-- Downtown arena: a shallow elliptical roof above a triangulated glass bowl. -->
+      <g id="dskcArena" class="dskc-art-monument">
+        <path d="M862 334L838 289Q844 266 948 262Q1052 266 1058 289L1034 334Z"></path>
+        <path d="M838 289Q948 268 1058 289L1034 334H862Z" fill="url(#dskcGlass)"></path>
+        <path d="M838 289Q948 308 1058 289 M848 308Q948 326 1048 308 M860 279Q948 259 1036 279"
+          fill="none" opacity=".75"></path>
+        <path d="M838 289L868 326 874 283 900 326 910 280 932 326 948 279 964 326 986 280
+                 996 326 1022 283 1028 326 1058 289" fill="none" opacity=".8"></path>
+        <path d="M858 326H1038V334H858Z"></path>
+      </g>
       <g class="dskc-art-bldg" fill="url(#dskcPatDot)">
-        <path d="M840 334V276H936V334Z M936 334V300H1032V334Z M1104 334V288H1152V334Z"></path>
+        <path d="M1104 334V288H1152V276H1200V334Z"></path>
+        <path d="M1104 296H1152V284H1200 M1152 296V334" fill="none"></path>
       </g>
 
       <g class="dskc-art-stars" opacity="0.8">
