@@ -113,8 +113,7 @@
           <path d="M-3 322H29V326H-3Z M2 326V334 M13 326V334 M24 326V334"></path>
         </g>
         <g id="dskcWing" class="dskc-art-monument">
-          <path d="M0 334V298L12 288H86V334Z"></path>
-          <path d="M0 298L12 288H86V298Z" fill="url(#dskcRoof)"></path>
+          <path d="M0 334V298H86V334Z"></path>
           <path d="M0 334V294H18V334 M-2 294H20 M18 302H86"></path>
           <g stroke="var(--dskc-art-beacon)" stroke-width="5" opacity=".8">
             <path d="M9 304V326 M41 308V314 M67 320V330" style="vector-effect: none"></path>
@@ -282,6 +281,11 @@
       </g>
 
       <!-- Union Station: low wings, a ribbed roof and three recessed bays. -->
+      <!-- Only mirror the facades. Both roof planes share the hall's rib direction. -->
+      <g id="dskcWingRoof" class="dskc-art-monument">
+        <path d="M475 298L470 288H795L800 298Z"></path>
+        <path d="M475 298L470 288H795L800 298Z" fill="url(#dskcRoof)"></path>
+      </g>
       <use href="#dskcWing" x="464"></use>
       <use href="#dskcWing" transform="translate(802 0) scale(-1 1)"></use>
       <g class="dskc-art-monument">

@@ -135,6 +135,17 @@ test("hero has no axe violations", async ({ page }) => {
   ).toEqual([]);
 });
 
+test("Union Station's ribbed roof spans both wings without reflection", async ({ page }) => {
+  await page.goto("/");
+  const roof = page.locator("#dskcWingRoof");
+  const arches = (await page.locator("#dskcStationArches").boundingBox())!;
+  const ribs = roof.locator('path[fill="url(#dskcRoof)"]');
+  const span = (await ribs.boundingBox())!;
+  expect(span.x).toBeLessThan(arches.x);
+  expect(span.x + span.width).toBeGreaterThan(arches.x + arches.width);
+  expect(await ribs.evaluate((el) => (el as SVGPathElement).getScreenCTM()!.a)).toBeGreaterThan(0);
+});
+
 test("skyline keeps the four Sky Stations and downtown landmarks in frame", async ({ page }) => {
   await page.goto("/");
   const skyline = page.locator(".dskc-hero-skyline");
