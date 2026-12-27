@@ -13,9 +13,9 @@ showHeadingAnchors: false
 
 ## What to expect
 
-Our meetups bring together people from across Kansas City to explore real-world applications of data science, exchange ideas, and build lasting connections.
+Our meetups bring together people from across Kansas City to explore real-world applications of data science, exchange ideas, and build professional connections.
 
-Hear how a local team tackled a problem, ask questions, and meet other people working with data. You’re welcome to come on your own, even if it’s your first meetup.
+Hear how a local team tackled a problem, ask questions, and meet other people working with data.
 
 [About our community →](/about/)
 

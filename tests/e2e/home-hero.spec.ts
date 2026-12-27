@@ -31,6 +31,7 @@ test("home hero renders headline, CTAs, and decorative skyline", async ({ page }
 test("homepage shows what to expect without the quick facts strip", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /What to expect/i })).toBeVisible();
+  await expect(page.getByText(/and build professional connections\./)).toBeVisible();
   await expect(page.getByRole("region", { name: "Group at a glance" })).toHaveCount(0);
   await expect(page.getByText(/In partnership with KC Digital Drive/i)).toHaveCount(0);
 });
