@@ -101,11 +101,15 @@ test("tower windows change patterns while the network carries a signal", async (
       plots: Array.from(el.querySelectorAll(".dskc-plot"), (plot) =>
         Array.from(plot.children, (layer) => getComputedStyle(layer).opacity)
       ),
+      windows: Array.from(el.querySelectorAll(".dskc-window"), (light) =>
+        getComputedStyle(light).opacity
+      ),
       signal: getComputedStyle(el.querySelector(".dskc-signal")!).strokeDashoffset
     };
   }, time);
   const start = await sample(0);
-  const later = await sample(7000);
+  const later = await sample(4500);
+  expect(later.windows).not.toEqual(start.windows);
   expect(later.signal).not.toEqual(start.signal);
   for (const [index, plot] of later.plots.entries()) {
     expect(plot).not.toEqual(start.plots[index]);

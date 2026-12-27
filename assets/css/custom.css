@@ -440,6 +440,12 @@
 @keyframes dskc-transmit {
   to { stroke-dashoffset: -614; }
 }
+@keyframes dskc-light {
+  0%, 100% { opacity: .16; }
+  24%, 43% { opacity: 1; }
+  65% { opacity: .32; }
+  80% { opacity: .64; }
+}
 /* Crossfade three snapshots without moving the window grid. */
 @keyframes dskc-illuminate {
   0%, 20% { opacity: 1; }
@@ -451,14 +457,14 @@
     animation: dskc-drift 14s ease-in-out infinite alternate;
   }
   .dskc-signal {
-    opacity: .65;
-    animation: dskc-transmit 16s linear infinite;
+    opacity: 1;
+    animation: dskc-transmit 10s linear infinite;
   }
   .dskc-window {
-    animation: dskc-twinkle 11s ease-in-out infinite;
+    animation: dskc-light 6s ease-in-out infinite;
   }
   .dskc-plot {
-    --plot-period: 15s;
+    --plot-period: 9s;
   }
   .dskc-plot > path {
     animation: dskc-illuminate var(--plot-period) ease-in-out infinite;
