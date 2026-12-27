@@ -104,14 +104,19 @@ test("hero has no axe violations", async ({ page }) => {
   ).toEqual([]);
 });
 
-test("skyline keeps the central crown and station arches in frame", async ({ page }) => {
+test("skyline keeps the central crown, Kauffman Center and station arches in frame", async ({ page }) => {
   await page.goto("/");
   const skyline = page.locator(".dskc-hero-skyline");
   for (const width of [320, 390, 768, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
-    const frame = (await skyline.boundingBox())!;
-    for (const landmark of ["#dskcPeak", "#dskcStationArches"]) {
-      const box = (await skyline.locator(landmark).boundingBox())!;
+    // Measure the SVG geometry and viewport in the same layout pass.
+    const { frame, landmarks } = await skyline.evaluate((el) => ({
+      frame: el.getBoundingClientRect().toJSON(),
+      landmarks: ["#dskcPeak", "#dskcKauffman", "#dskcStationArches"].map((selector) =>
+        el.querySelector(selector)!.getBoundingClientRect().toJSON()
+      )
+    }));
+    for (const box of landmarks) {
       expect(box.height).toBeGreaterThan(0);
       expect(box.x).toBeGreaterThan(frame.x);
       expect(box.y).toBeGreaterThan(frame.y);

@@ -321,7 +321,8 @@
 .dskc-hero-skyline {
   display: block;
   width: 100%;
-  height: min(34vw, clamp(140px, 20vw, 250px));
+  /* Leave room for the west edge of the Kauffman Center on phones. */
+  height: min(28vw, clamp(140px, 20vw, 250px));
 }
 .dskc-hero-skyline svg {
   display: block;

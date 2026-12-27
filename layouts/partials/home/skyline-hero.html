@@ -4,7 +4,7 @@
          card" (rising bars + animated dotted trendline) anchoring the upper
          right; the chart card is the hero's motion focal point;
        - the static skyline looks north from the south side of downtown.
-         Keep the three central crowns and Union Station's arches inside
+         Keep the Kauffman Center, central crowns and Union Station's arches inside
          the mobile crop. The flanking neighborhoods bleed off the edges;
        - building outlines use vector-effect="non-scaling-stroke" so they stay
          a thin, absolute weight at every viewport (the svg is cropped with
@@ -87,10 +87,22 @@
         <pattern id="dskcFloors" width="10" height="8" patternUnits="userSpaceOnUse">
           <path d="M0 0H10" stroke="#adffdf" stroke-opacity=".55" stroke-width="2"></path>
         </pattern>
+        <pattern id="dskcRoof" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(28)">
+          <path d="M4 0V9" stroke="#b2f7d6" stroke-opacity=".55"></path>
+        </pattern>
         <g id="dskcArch" class="dskc-art-monument">
-          <path d="M0 334V293a16 16 0 0 1 32 0v41Z" fill="url(#dskcGlass)"></path>
-          <path d="M0 294H32 M16 278V334 M5 282L16 294 27 282 M8 294V334 M24 294V334"
-            fill="none" opacity=".6"></path>
+          <path d="M-5 322V295a18 18 0 0 1 36 0V322" fill="none"></path>
+          <path d="M0 322V295a13 13 0 0 1 26 0V322Z" fill="#05261f"></path>
+          <path d="M0 296H26 M0 312H26 M7 296V322 M13 283V322 M19 296V322" opacity=".48"></path>
+          <path d="M-3 322H29V326H-3Z M2 326V334 M13 326V334 M24 326V334"></path>
+        </g>
+        <g id="dskcWing" class="dskc-art-monument">
+          <path d="M0 334V298L12 288H86V334Z"></path>
+          <path d="M0 298L12 288H86V298Z" fill="url(#dskcRoof)"></path>
+          <path d="M0 334V294H18V334 M-2 294H20 M18 302H86"></path>
+          <path d="M9 304V326 M28 308V314 M41 308V314 M54 308V314 M67 308V314
+                   M28 320V330 M41 320V330 M54 320V330 M67 320V330"
+            stroke="var(--dskc-art-beacon)" stroke-width="5" opacity=".75" style="vector-effect: none"></path>
         </g>
       </defs>
 
@@ -127,28 +139,45 @@
         <path d="M396 334V228H492V334Z M888 219H960V334H888Z M1068 204H1104V334H1068Z" fill="url(#dskcFloors)"></path>
       </g>
 
-      <!-- Kauffman Center: paired shells, ribbed like nested curves. -->
-      <g class="dskc-art-monument">
-        <path d="M228 334Q266 199 361 260Q437 151 478 334Z"></path>
-        <path d="M228 334Q266 199 361 260Q437 151 478 334Z" fill="url(#dskcGlass)"></path>
-        <path d="M250 331Q283 211 358 264 M272 330Q303 225 350 277 M294 330Q318 246 342 289
-                 M320 330Q338 287 361 260 M346 330Q413 152 465 333 M372 330Q425 172 452 333 M398 330Q431 204 439 333" fill="none"></path>
-        <path d="M222 299Q346 337 474 286L466 334H232Z"></path>
-        <path d="M251 307L267 334 282 314 301 334 318 316 337 334 354 315 375 334 392 311 414 334 430 303 454 334 464 290" fill="none"></path>
+      <!-- Kauffman Center: the two stepped fans share a bowed glass lobby. -->
+      <g id="dskcKauffman" class="dskc-art-monument">
+        <path d="M222 334Q222 253 287 219H315V223H326V230H337V240H348V254H359V270H371
+                 Q391 242 409 239H425V244H434V251H442V262H450V275H458L468 292V334Z"></path>
+        <path d="M287 219H315V223H326V230H337V240H348V254H359V270H371L391 288
+                 Q329 316 273 294L246 272H258L248 257H261L254 245H268L263 235H276L273 227H284Z
+                 M409 239H425V244H434V251H442V262H450V275H458L468 292
+                 Q430 311 391 288L380 273H390L383 261H395L390 252H402L398 245H410Z" fill="url(#dskcGlass)"></path>
+        <path d="M246 272Q230 278 224 307 M248 257Q238 261 231 280 M254 245Q247 248 242 255
+                 M380 273L375 275 M383 261L379 262
+                 M259 258Q279 285 303 302 M268 245Q294 282 321 303 M277 235Q306 278 339 302
+                 M284 227Q318 276 356 299 M297 219Q329 270 371 295 M310 219Q344 269 384 291
+                 M326 230Q355 272 391 288
+                 M395 261Q407 282 430 299 M402 252Q422 283 443 298 M410 245Q434 281 455 296 M421 239L462 294"
+          fill="none" opacity=".8"></path>
+        <path d="M273 294Q361 328 468 292L458 334H273Z"></path>
+        <path d="M273 294Q361 328 468 292L458 334H273Z" fill="url(#dskcGlass)"></path>
+        <path d="M273 304Q361 335 465 302 M273 319Q367 339 461 316
+                 M287 299L280 334 M302 303L295 334 M317 306L310 334 M332 308L325 334
+                 M347 310L340 334 M362 310L355 334 M377 310L370 334 M392 309L385 334
+                 M407 308L400 334 M422 305L415 334 M437 301L430 334 M452 297L445 334" fill="none" opacity=".7"></path>
       </g>
 
-      <!-- Union Station spans the base of the towers in the foreground. -->
+      <!-- Union Station: low wings, a ribbed roof and three recessed bays. -->
+      <use href="#dskcWing" x="464"></use>
+      <use href="#dskcWing" transform="translate(802 0) scale(-1 1)"></use>
       <g class="dskc-art-monument">
-        <path d="M474 334V288H762V334Z" fill="url(#dskcPatDot)"></path>
-        <path d="M474 288L486 276H750L762 288Z M528 334V264H708V334Z"></path>
-        <path d="M516 264L538 244H698L720 264Z"></path>
-        <path d="M516 264L538 244H698L720 264Z" fill="url(#dskcGlass)"></path>
-        <path d="M528 270H708 M540 270V334 M592 270V334 M644 270V334 M696 270V334 M474 296H528 M708 296H762" fill="none"></path>
+        <path d="M540 334V264L552 242H714L726 264V334Z"></path>
+        <path d="M540 264L552 242H714L726 264Z" fill="url(#dskcRoof)"></path>
+        <path d="M540 264V253H558V258H708V253H726V264Z M535 264H731V269H535Z"></path>
+        <path d="M540 274H726 M554 274V334 M712 274V334
+                 M603 274V326H611V274 M655 274V326H663V274
+                 M600 326H614V334H600Z M652 326H666V334H652Z"></path>
+        <path d="M544 282H550V302H544Z M716 282H722V302H716Z" fill="url(#dskcGlass)"></path>
       </g>
       <g id="dskcStationArches">
-        <use href="#dskcArch" x="550"></use>
-        <use href="#dskcArch" x="602"></use>
-        <use href="#dskcArch" x="654"></use>
+        <use href="#dskcArch" x="568"></use>
+        <use href="#dskcArch" x="620"></use>
+        <use href="#dskcArch" x="672"></use>
       </g>
       <g class="dskc-art-bldg" fill="url(#dskcPatDot)">
         <path d="M840 334V276H936V334Z M936 334V300H1032V334Z M1104 334V288H1152V334Z"></path>
