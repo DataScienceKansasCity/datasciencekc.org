@@ -496,3 +496,304 @@
     animation: dskc-flow 24s linear infinite;
   }
 }
+
+/* Clip only the navigation copy of the square brand asset. */
+.main-menu img.logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  clip-path: circle(43.8%);
+}
+
+.kc-home {
+  --kc-accent: #086343;
+  --kc-line: #cce3da;
+  --kc-wash: #f0faf5;
+  --kc-ink: #102e28;
+  --kc-body: #37534c;
+  color: var(--kc-body);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.dark .kc-home {
+  --kc-accent: #70efbd;
+  --kc-line: #34574e;
+  --kc-wash: #102d29;
+  --kc-ink: #effff9;
+  --kc-body: #c4dcd5;
+}
+.kc-home :is(h2, h3) {
+  color: var(--kc-ink);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+.kc-home h2 {
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+}
+.kc-home h3 {
+  font-size: 1.25rem;
+}
+.kc-home p {
+  margin-top: 1rem;
+}
+.kc-home a, .kc-home summary {
+  color: var(--kc-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.kc-home a:hover, .kc-home summary:hover {
+  text-decoration-thickness: 2px;
+}
+.kc-home :focus-visible {
+  outline: 2px solid var(--kc-accent);
+  outline-offset: 4px;
+}
+
+/* Meetup date and actions */
+.kc-event, .kc-news {
+  background: var(--kc-wash);
+  border: 1px solid var(--kc-line);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.kc-event {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.75rem;
+  align-items: center;
+}
+.kc-date {
+  background: var(--kc-ink);
+  color: var(--kc-wash);
+  text-align: center;
+  border-radius: .75rem;
+  min-width: 5.25rem;
+  overflow: hidden;
+}
+.kc-date span, .kc-event h2, .kc-news h2 {
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 750;
+  color: var(--kc-accent);
+}
+.kc-date span {
+  display: block;
+  background: #41dcaa;
+  padding: .2rem;
+  color: #082a20;
+}
+.kc-date strong {
+  display: block;
+  font-size: 2.4rem;
+  line-height: 1.55;
+}
+.kc-event-info a, .kc-news a {
+  display: inline-block;
+  margin-top: .5rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.42rem);
+  font-weight: 700;
+  color: var(--kc-ink);
+  line-height: 1.3;
+  text-decoration: none;
+}
+.kc-event-info a:hover, .kc-news a:hover {
+  text-decoration: underline;
+}
+.kc-event-info p {
+  font-size: .94rem;
+  margin-top: .4rem;
+}
+.kc-event-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .8rem;
+  font-size: .93rem;
+}
+.kc-home .kc-rsvp {
+  padding: .7rem 1.15rem;
+  border-radius: .55rem;
+  color: var(--kc-wash);
+  background: var(--kc-accent);
+  text-decoration: none;
+}
+.kc-rsvp:hover {
+  filter: brightness(1.1);
+}
+.kc-news {
+  margin-top: 1rem;
+}
+
+/* Community photography and programs */
+.kc-feature, .kc-programs, .kc-support {
+  margin-block: clamp(2.75rem, 6vw, 5rem);
+}
+.kc-feature, .kc-support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 5vw, 4rem);
+}
+.kc-feature {
+  align-items: center;
+}
+.kc-feature figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+.kc-programs h2 {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.kc-programs h2::after {
+  content: "";
+  flex: 1;
+  height: 1.8rem;
+  background: radial-gradient(circle, var(--kc-accent) 1px, transparent 1.5px) 0 0 / 10px 10px;
+  opacity: .32;
+}
+.kc-program-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem;
+}
+.kc-program-grid > div + div {
+  border-left: 1px solid var(--kc-line);
+  padding-left: 2rem;
+}
+.kc-program-grid > div:not(:last-child) {
+  padding-right: 2rem;
+}
+.kc-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--kc-accent);
+  margin-bottom: 1rem;
+}
+.kc-program-grid p {
+  margin-top: .65rem;
+}
+.kc-involve {
+  --kc-ink: white;
+  --kc-accent: #89f6cb;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  color: #e2f6ee;
+  background: linear-gradient(120deg, #09271f, #114937);
+  border-radius: 1rem;
+}
+.kc-involve ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.25rem;
+}
+.kc-involve li a {
+  display: block;
+  font-size: .9rem;
+  border-radius: .5rem;
+  border: 1px solid #528d79;
+  padding: .5rem .75rem;
+  text-decoration: none;
+}
+.kc-involve li a:hover {
+  background: #175640;
+}
+.kc-support p a {
+  white-space: nowrap;
+}
+.kc-involve figure img {
+  aspect-ratio: 4 / 3;
+}
+.kc-support-grid {
+  margin-block: 1.75rem;
+}
+.kc-support li {
+  margin-top: .4rem;
+}
+.kc-support details, .kc-contact {
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--kc-line);
+}
+.kc-support summary {
+  cursor: pointer;
+}
+.kc-support details ul {
+  columns: 3 14rem;
+  margin-top: .75rem;
+}
+.kc-contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .8rem;
+  border-bottom: 0;
+}
+.kc-contact h2 {
+  font-size: 1.25rem;
+}
+.kc-contact p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin: 0;
+  line-height: 2;
+}
+
+@media (max-width: 800px) {
+  .kc-feature, .kc-program-grid, .kc-support-grid {
+    grid-template-columns: 1fr;
+  }
+  .kc-feature:not(.kc-involve) figure {
+    order: 1;
+  }
+  .kc-program-grid {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .kc-program-grid > div + div {
+    padding: 0;
+    border: 0;
+  }
+  .kc-program-grid > div:not(:last-child) {
+    padding-right: 0;
+  }
+  .kc-program-grid > div {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    column-gap: .9rem;
+  }
+  .kc-icon {
+    grid-row: span 2;
+    width: 2rem;
+    height: 2rem;
+  }
+  .kc-contact p a:first-child {
+    flex-basis: 100%;
+  }
+  .kc-event {
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .kc-date {
+    min-width: 3.5rem;
+  }
+  .kc-date strong {
+    font-size: 1.75rem;
+  }
+  .kc-event-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    font-size: .875rem;
+  }
+  .kc-home .kc-rsvp {
+    padding-inline: .75rem;
+  }
+}

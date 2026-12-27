@@ -1,0 +1,57 @@
+{{ $meetupIcalURL := site.Params.meetupIcalURL }}
+{{ $icalContent := "" }}
+{{ with try (resources.GetRemote $meetupIcalURL) }}
+  {{ with .Err }}
+    {{ warnf "Unable to fetch Meetup iCal feed: %s" . }}
+  {{ else }}
+    {{ with .Value }}
+      {{ $icalContent = .Content | string }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* Keep folded lines for the download, unfold only for reading fields. */}}
+{{ $icalContent = replace $icalContent "\r\n" "\n" }}
+{{ $events := slice }}
+{{ $today := (time.In "America/Chicago" now).Format "2006-01-02" }}
+{{ range findRE `(?ms)^BEGIN:VEVENT\n.*?^END:VEVENT$` $icalContent }}
+  {{ $raw := . }}
+  {{ $fields := replaceRE "\n[ \t]" "" $raw }}
+  {{ if findRE `(?m)^STATUS:CANCELLED$` $fields }}{{ continue }}{{ end }}
+  {{ $title := findRESubmatch `(?m)^SUMMARY(?:;[^:]+)?:(.+)$` $fields }}
+  {{ $url := findRESubmatch `(?m)^URL(?:;[^:]+)?:(https?://.+)$` $fields }}
+  {{ $date := findRESubmatch `(?m)^DTSTART([^:]*):(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$` $fields }}
+  {{ if not (and $title $url $date) }}{{ continue }}{{ end }}
+
+  {{ $parts := index $date 0 }}
+  {{ $zone := "America/Chicago" }}
+  {{ with findRESubmatch `TZID=([^;]+)` (index $parts 1) }}
+    {{ $zone = index . 0 1 }}
+  {{ end }}
+  {{ $iso := printf "%s-%s-%s" (index $parts 2) (index $parts 3) (index $parts 4) }}
+  {{ $layout := "Monday, January 2, 2006" }}
+  {{ if index $parts 5 }}
+    {{ $iso = printf "%sT%s:%s:%s%s" $iso (index $parts 5) (index $parts 6) (default "00" (index $parts 7)) (index $parts 8) }}
+    {{ $layout = "Monday, January 2, 2006 at 3:04 PM MST" }}
+  {{ end }}
+  {{ $parsed := try (time.AsTime $iso $zone) }}
+  {{ if $parsed.Err }}{{ continue }}{{ end }}
+  {{ $start := time.In "America/Chicago" $parsed.Value }}
+  {{ if lt ($start.Format "2006-01-02") $today }}{{ continue }}{{ end }}
+  {{ $location := "" }}
+  {{ with findRESubmatch `(?m)^LOCATION(?:;[^:]+)?:(.+)$` $fields }}
+    {{ $location = replace (index . 0 1) `\,` "," }}
+  {{ end }}
+  {{ $events = $events | append (dict "start" $start "display" ($start.Format $layout)
+    "title" (replace (index $title 0 1) `\,` ",") "url" (index $url 0 1) "location" $location "raw" $raw) }}
+{{ end }}
+
+{{ $next := dict }}
+{{ range first 1 (sort $events "start") }}
+  {{/* Retain Meetup's UID, description, end time, and timezone rules. */}}
+  {{ $zones := findRE `(?ms)^BEGIN:VTIMEZONE\n.*?^END:VTIMEZONE\n` $icalContent }}
+  {{ $calendar := printf "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Data Science KC//Meetup//EN\n%s%s\nEND:VCALENDAR\n" (delimit $zones "") .raw }}
+  {{ $file := resources.FromString "next-event.ics" (replace $calendar "\n" "\r\n") }}
+  {{ $next = merge . (dict "calendar" $file.RelPermalink) }}
+{{ end }}
+{{ return $next }}

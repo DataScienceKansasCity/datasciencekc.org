@@ -25,16 +25,16 @@ test("home page smoke test", async ({ page }) => {
   const socialCard = await page.request.get("/img/dskc-social.png");
   expect(socialCard.status()).toBe(200);
   await expect(
-    page.getByText("Connecting, Learning, and Growing Together in the Heart of America")
+    page.getByText("Connecting, Learning, and Growing in the Heart of America")
   ).toBeVisible();
-  // The top section (Next Event / Announcements) is intentionally not asserted:
+  // The live Next Event / Announcements section is optional here:
   // it renders only when the live Meetup feed has events or an announcement is
   // unexpired, and either input can be absent with no code change (the feed
   // fetch fails soft to empty; announcements expire by date). The hide-after
   // mechanism keeps deterministic coverage in the 2038-clock test below.
   await expect(page.getByRole("link", { name: "Home" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Announcements" })).toBeVisible();
-  await expect(page.locator('iframe[src*="youtube.com"]')).toBeAttached();
+  await expect(page.getByRole("link", { name: "About", exact: true })).toBeVisible();
   // Home photos live in assets/ and go through Blowfish figure processing:
   // lazy loading, responsive srcset, and intrinsic width/height (CLS).
   const firstPhoto = page.locator("figure img").first();
@@ -44,13 +44,14 @@ test("home page smoke test", async ({ page }) => {
   await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
   const currentSponsors = page
-    .getByText("2026-2027 Sponsors:")
+    .getByRole("heading", { name: /2026–2027 sponsors/i })
     .locator("xpath=following-sibling::ul[1]");
   await expect(currentSponsors.locator("li")).toHaveText([
     "C2FO — Partner",
     "Burns & McDonnell — Partner"
   ]);
-  await expect(page.getByText("Past sponsors include:")).toBeVisible();
+  await page.getByText("Past sponsors", { exact: true }).click();
+  await expect(page.getByRole("link", { name: "Americo" })).toBeVisible();
 
   // The calendar subscribe link lives in the always-visible "Get Involved"
   // section (the Next Event box above it is feed-dependent, so this is the
@@ -67,7 +68,7 @@ test("expired announcement is hidden from the home page", async ({ page }) => {
   await page.goto("http://127.0.0.1:1314/");
 
   await expect(
-    page.getByText("Connecting, Learning, and Growing Together in the Heart of America")
+    page.getByText("Connecting, Learning, and Growing in the Heart of America")
   ).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Announcements" })).toHaveCount(0);
 });
@@ -84,6 +85,7 @@ test("mobile nav opens, shows links, and closes", async ({ page }) => {
 
   await expect(menuWrapper).toHaveCSS("visibility", "visible");
   await expect(menuWrapper.getByRole("link", { name: "Home" })).toBeVisible();
+  await expect(menuWrapper.getByRole("link", { name: "About" })).toBeVisible();
   await expect(menuWrapper.getByRole("link", { name: "Announcements" })).toBeVisible();
 
   await page.getByTestId("mobile-menu-close-button").click();
@@ -134,4 +136,22 @@ test("university showcase post loads", async ({ page }) => {
   await expect(page.getByText(/Thursday, November 12, 2026 @ 6:00 PM/)).toBeVisible();
   await expect(page.getByText(/different building at Burns & McDonnell than last year/i)).toBeVisible();
   await expect(page.getByText(/submit a presentation idea/i)).toBeVisible();
+});
+
+test("community links lead to the contact section and About page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Featured programs" })).toBeVisible();
+  for (const name of ["University Showcase", "Startup Showcase", "DSKC Social"]) {
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+  }
+  for (const name of ["Propose a talk", "Volunteer", "Sponsor an event"]) {
+    await expect(page.getByRole("link", { name })).toHaveAttribute("href", /^mailto:dskc\.group@gmail\.com/);
+  }
+  await page.getByRole("link", { name: "Contact us" }).click();
+  await expect(page.locator("#contact")).toBeInViewport();
+  await expect(page.locator("#contact a").first()).toHaveAttribute("href", "mailto:dskc.group@gmail.com");
+  await page.getByRole("link", { name: /About our community/ }).click();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(page.getByRole("heading", { name: "Topics we explore" })).toBeVisible();
+  await expect(page.locator('iframe[src*="youtube.com"]')).toBeAttached();
 });

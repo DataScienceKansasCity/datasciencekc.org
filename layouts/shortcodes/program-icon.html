@@ -1,0 +1,12 @@
+<svg class="kc-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {{ if eq (.Get 0) "university" }}
+    <path d="M2 12 16 5 30 12 16 19Z M7 15v7q9 7 18 0v-7 M30 12v10"></path>
+  {{ else if eq (.Get 0) "startup" }}
+    <path d="M4 26H28 M7 21v-4 M15 21v-8 M23 21V9 M4 12l8-5 5 1 10-6"></path>
+    <circle cx="12" cy="7" r="2" fill="currentColor"></circle>
+  {{ else }}
+    <path d="M5 20a10 10 0 1 1 6 3L3 26Z M23 11a8 8 0 0 1 4 13l2 5-7-3a9 9 0 0 1-7-3"></path>
+    <path d="M9 13h.1 M13 13h.1 M17 13h.1" stroke-width="3"></path>
+  {{ end }}
+</svg>
