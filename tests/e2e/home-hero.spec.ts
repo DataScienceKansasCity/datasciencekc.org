@@ -80,6 +80,10 @@ test("tower windows change patterns while the network carries a signal", async (
   await page.goto("/");
   const skyline = page.locator(".dskc-hero-skyline");
   await expect(skyline.locator(".dskc-plot")).toHaveCount(2);
+  // The network mask must track the same geometry as the translucent foreground bars.
+  const bars = await skyline.locator(".dskc-art-bar").getAttribute("href");
+  await expect(skyline.locator(".dskc-network")).toHaveAttribute("mask", "url(#dskcNetworkMask)");
+  await expect(skyline.locator("#dskcNetworkMask use")).toHaveAttribute("href", bars!);
   // Sample the same animations at two instants without waiting for a real cycle.
   const sample = (time: number) => skyline.evaluate((el, ms) => {
     for (const animation of el.getAnimations({ subtree: true })) {

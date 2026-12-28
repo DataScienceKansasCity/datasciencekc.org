@@ -123,12 +123,21 @@
               style="vector-effect: none; animation-delay: -4.5s"></path>
           </g>
         </g>
+        <g id="dskcBars">
+          <path d="M48 334V302H72V334 M82 334V273H106V334 M116 334V287H140V334 M150 334V251H174V334 M184 334V222H208V334 M218 334V241H242V334"></path>
+          <path d="M1164 334V239H1188V334 M1198 334V265H1222V334 M1232 334V225H1256V334 M1266 334V249H1290V334 M1300 334V271H1324V334 M1334 334V259H1358V334 M1368 334V301H1392V334"></path>
+        </g>
+        <!-- Keep the translucent bars clear of both network layers and their pulses. -->
+        <mask id="dskcNetworkMask" maskUnits="userSpaceOnUse" width="1440" height="340" x="0" y="0">
+          <rect width="1440" height="340" fill="white"></rect>
+          <use href="#dskcBars" fill="black" stroke="black"></use>
+        </mask>
       </defs>
 
       <path class="dskc-art-gridline" stroke-dasharray="2 10" d="M0 174H1440 M0 228H1440 M0 282H1440"></path>
       <!-- Two projected meshes. Smaller, fainter nodes drift behind the fixed
            star positions. Buildings occlude both layers at street level. -->
-      <g class="dskc-network" fill="none" stroke="var(--dskc-art-trend)">
+      <g class="dskc-network" mask="url(#dskcNetworkMask)" fill="none" stroke="var(--dskc-art-trend)">
         <g class="dskc-network-back" opacity=".14">
           <path d="M-20 140L86 115 172 188 298 168 382 112 477 182 558 162 648 110
                    M-20 230L86 115 114 215 172 188 205 120 298 168 314 228 477 182 527 244 558 162 630 256
@@ -203,10 +212,7 @@
       <!-- Distant blocks and two runs of histogram bars. -->
       <path class="dskc-art-silhouette" opacity=".38"
         d="M0 334V286H60V257H108V280H178V239H238V272H300V222H356V259H418V203H468V230H505V185H564V215H623V163H678V201H793V179H914V219H961V244H1012V210H1086V248H1124V193H1170V259H1240V235H1300V290H1360V264H1440V334Z"></path>
-      <g class="dskc-art-bar" opacity=".76">
-        <path d="M48 334V302H72V334 M82 334V273H106V334 M116 334V287H140V334 M150 334V251H174V334 M184 334V222H208V334 M218 334V241H242V334"></path>
-        <path d="M1164 334V239H1188V334 M1198 334V265H1222V334 M1232 334V225H1256V334 M1266 334V249H1290V334 M1300 334V271H1324V334 M1334 334V259H1358V334 M1368 334V301H1392V334"></path>
-      </g>
+      <use href="#dskcBars" class="dskc-art-bar" opacity=".76"></use>
       <g class="dskc-art-trend" opacity=".85" fill="none" stroke-width="1.5" stroke-dasharray="2 4"
          marker-start="url(#dskcSample)" marker-mid="url(#dskcSample)" marker-end="url(#dskcSample)">
         <path d="M60 286L94 257 128 271 162 235 196 206 230 225"></path>
