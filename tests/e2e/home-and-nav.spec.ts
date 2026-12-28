@@ -60,6 +60,15 @@ test("home page smoke test", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Past sponsors" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Americo" })).toBeVisible();
 
+  const communities = page.locator("#communities");
+  await expect(communities.getByRole("heading", { name: "Local data communities" })).toBeVisible();
+  await expect(communities.getByRole("link", { name: "KC Data Professionals" })).toHaveAttribute(
+    "href", "https://kcdataprofessionals.org/"
+  );
+  await expect(communities.getByRole("link", { name: "Kansas City Postgres User Group" })).toHaveAttribute(
+    "href", "https://www.meetup.com/kansas-city-postgres-user-group/"
+  );
+
   // The calendar subscribe link lives in the always-visible "Get Involved"
   // section (the Next Event box above it is feed-dependent, so this is the
   // deterministic place to assert it).

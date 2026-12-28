@@ -126,6 +126,29 @@ Have a project to share or want to help out? Tell the organizers what you have i
 
 </section>
 
+<section class="kc-communities" id="communities">
+
+## Local data communities
+
+<div class="kc-community-grid">
+<div>
+
+### [KC Data Professionals](https://kcdataprofessionals.org/)
+
+Meet data engineers, analysts, and scientists at monthly talks in KC.
+
+</div>
+<div>
+
+### [Kansas City Postgres User Group](https://www.meetup.com/kansas-city-postgres-user-group/)
+
+Share tips with local PostgreSQL users at member-led talks.
+
+</div>
+</div>
+
+</section>
+
 <section class="kc-contact" id="contact" tabindex="-1">
 
 ## Contact & connect
