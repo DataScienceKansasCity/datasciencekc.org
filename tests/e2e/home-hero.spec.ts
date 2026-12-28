@@ -93,13 +93,19 @@ test("tower windows change patterns while the network carries a signal", async (
       windows: Array.from(el.querySelectorAll(".dskc-window"), (light) =>
         getComputedStyle(light).opacity
       ),
-      signal: getComputedStyle(el.querySelector(".dskc-signal")!).strokeDashoffset
+      signals: Array.from(el.querySelectorAll(".dskc-signal"), (signal) =>
+        getComputedStyle(signal).strokeDashoffset
+      )
     };
   }, time);
   const start = await sample(0);
   const later = await sample(4500);
   expect(later.windows).not.toEqual(start.windows);
-  expect(later.signal).not.toEqual(start.signal);
+  // The sky and both descending branches run at different phases.
+  expect(new Set(start.signals).size).toBe(3);
+  for (const [index, offset] of later.signals.entries()) {
+    expect(offset).not.toEqual(start.signals[index]);
+  }
   for (const [index, plot] of later.plots.entries()) {
     expect(plot).not.toEqual(start.plots[index]);
   }

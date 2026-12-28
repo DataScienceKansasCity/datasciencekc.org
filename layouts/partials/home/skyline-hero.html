@@ -151,6 +151,8 @@
         <defs>
           <path id="dskcRoute" d="M0 202L116 163 205 144 272 120 340 138 432 124 508 132 618 142 648 110
                  M760 124L846 150 938 116 1008 132 1064 148 1150 165 1252 150 1330 116 1440 189"></path>
+          <path id="dskcWestRoute" d="M205 144L113 244 72 230 24 258 77 307"></path>
+          <path id="dskcEastRoute" d="M1252 150L1334 205 1414 272 1363 310"></path>
         </defs>
         <use href="#dskcRoute" opacity=".32"></use>
         <path opacity=".21" d="M0 128L116 163 72 230 205 144 238 215 340 138 390 208 508 132 530 225 618 142
@@ -158,10 +160,13 @@
                  M648 110L696 109 760 124 779 221 846 150 928 226 1008 132 1086 164 1150 165 1212 224 1252 150 1396 220 1440 189
                  M760 124L938 116 928 226 M1064 148L1086 164 M1150 165L1330 116 1396 220"></path>
         <!-- Sparse branches descend behind the bars at the edges of the city. -->
-        <path opacity=".24" d="M0 202L24 258 72 230 113 244 205 144 M0 316L24 258 77 307 113 244 172 188
-                 M72 230L77 307 M113 244L164 279 238 215
-                 M1212 224L1260 278 1334 205 1396 220 1414 272 1440 248
-                 M1252 150L1334 205 1363 310 1414 272 1440 321 M1334 205L1414 272"></path>
+        <g opacity=".24">
+          <use href="#dskcWestRoute"></use>
+          <use href="#dskcEastRoute"></use>
+          <path d="M0 202L24 258 0 316 M77 307L113 244 172 188 M72 230L77 307 M113 244L164 279 238 215
+                   M1212 224L1260 278 1334 205 1396 220 1414 272 1440 248
+                   M1334 205L1363 310 M1414 272L1440 321"></path>
+        </g>
         <g fill="var(--dskc-art-tw)" stroke="none" opacity=".62">
           <circle cx="24" cy="258" r="3"></circle>
           <circle cx="72" cy="230" r="2.5"></circle>
@@ -174,13 +179,16 @@
         </g>
         <!-- Overlap dashes with a common leading edge. Each pattern repeats
              every 614 units so the inherited offset loops seamlessly. -->
-        <g class="dskc-signal" opacity="0" stroke-width="2">
-          <use href="#dskcRoute" stroke-dasharray="44 570" opacity=".13"></use>
-          <use href="#dskcRoute" stroke-dasharray="0 10 34 570" opacity=".2"></use>
-          <use href="#dskcRoute" stroke-dasharray="0 20 24 570" opacity=".32"></use>
-          <use href="#dskcRoute" stroke-dasharray="0 30 14 570" opacity=".55"></use>
-          <use href="#dskcRoute" stroke-dasharray="0 38 6 570" stroke="#edfff8" stroke-width="2.5"></use>
+        {{/* Phase each branch at its junction on the sky route (61.4 units/sec). */}}
+        {{ range $route, $delay := dict "dskcRoute" "0s" "dskcWestRoute" "-6.525s" "dskcEastRoute" "-1.714s" }}
+        <g class="dskc-signal" opacity="0" stroke-width="2" style="animation-delay: {{ $delay | safeCSS }}">
+          <use href="#{{ $route }}" stroke-dasharray="44 570" opacity=".13"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 10 34 570" opacity=".2"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 20 24 570" opacity=".32"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 30 14 570" opacity=".55"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 38 6 570" stroke="#edfff8" stroke-width="2.5"></use>
         </g>
+        {{ end }}
         <g fill="var(--dskc-art-tw)" stroke="none" opacity=".7">
           <circle cx="116" cy="163" r="3.5"></circle>
           <circle cx="205" cy="144" r="2.5"></circle>
