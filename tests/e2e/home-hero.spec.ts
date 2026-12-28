@@ -139,6 +139,16 @@ test("skyline keeps the four Sky Stations and downtown landmarks in frame", asyn
   await page.goto("/");
   const skyline = page.locator(".dskc-hero-skyline");
   await expect(skyline.locator("#dskcSkyStations use")).toHaveCount(4);
+  // Check both the shaft and its stays in the shared pylon definition.
+  const baseline = Number(await skyline.locator("line.dskc-art-ground").getAttribute("y1"));
+  const bases = await skyline.locator("#dskcPylon path").evaluateAll(paths =>
+    paths.map(path => {
+      const box = (path as SVGPathElement).getBBox();
+      return box.y + box.height;
+    })
+  );
+  expect(bases.length).toBeGreaterThan(0);
+  for (const base of bases) expect(base).toBe(baseline);
   for (const width of [320, 390, 768, 1280, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     // Measure the SVG geometry and viewport in the same layout pass.

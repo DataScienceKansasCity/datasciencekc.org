@@ -102,9 +102,9 @@
         </pattern>
         <!-- Bartle Hall's tapered supports and cable stays, centered on x=0. -->
         <g id="dskcPylon" class="dskc-art-monument">
-          <path d="M0 176L-24 267 M0 176L24 267" fill="none" opacity=".3"></path>
-          <path d="M-3 170H3L5 271H-5Z"></path>
-          <path d="M-3 170H3L5 271H-5Z" fill="url(#dskcGlass)"></path>
+          <path d="M0 176L-42 334 M0 176L42 334" fill="none" opacity=".3"></path>
+          <path d="M-3 170H3L6 334H-6Z"></path>
+          <path d="M-3 170H3L6 334H-6Z" fill="url(#dskcGlass)"></path>
         </g>
         <g id="dskcArch" class="dskc-art-monument">
           <path d="M-5 322V295a18 18 0 0 1 36 0V322" fill="none"></path>
@@ -132,10 +132,10 @@
         <g class="dskc-network-back" opacity=".14">
           <path d="M-20 140L86 115 172 188 298 168 382 112 477 182 558 162 648 110
                    M-20 230L86 115 114 215 172 188 205 120 298 168 314 228 477 182 527 244 558 162 630 256
-                   M114 215L298 168 M205 120L86 115 M382 112L558 162
+                   M-10 296L45 271 114 215 158 301 172 188 M45 271L86 115 M114 215L298 168 M205 120L86 115 M382 112L558 162
                    M734 206L801 118 903 164 969 131 1094 125 1196 195 1290 119 1382 173 1460 135
                    M801 118L846 222 903 164 963 247 1094 125 1150 246 1196 195 1382 173 1420 251
-                   M969 131L963 247 M1094 125L1290 119 M1196 195L1287 266 1382 173"></path>
+                   M1150 246L1262 303 1287 266 1365 239 1420 251 1450 308 M1365 239L1382 173 M969 131L963 247 M1094 125L1290 119 M1196 195L1287 266 1382 173"></path>
           <g fill="var(--dskc-art-trend)" stroke="none">
             <circle cx="86" cy="115" r="2"></circle>
             <circle cx="172" cy="188" r="2.5"></circle>
@@ -157,6 +157,21 @@
                  M116 163L238 215 272 120 M432 124L390 208 530 225 M508 132L648 110
                  M648 110L696 109 760 124 779 221 846 150 928 226 1008 132 1086 164 1150 165 1212 224 1252 150 1396 220 1440 189
                  M760 124L938 116 928 226 M1064 148L1086 164 M1150 165L1330 116 1396 220"></path>
+        <!-- Sparse branches descend behind the bars at the edges of the city. -->
+        <path opacity=".24" d="M0 202L24 258 72 230 113 244 205 144 M0 316L24 258 77 307 113 244 172 188
+                 M72 230L77 307 M113 244L164 279 238 215
+                 M1212 224L1260 278 1334 205 1396 220 1414 272 1440 248
+                 M1252 150L1334 205 1363 310 1414 272 1440 321 M1334 205L1414 272"></path>
+        <g fill="var(--dskc-art-tw)" stroke="none" opacity=".62">
+          <circle cx="24" cy="258" r="3"></circle>
+          <circle cx="72" cy="230" r="2.5"></circle>
+          <circle cx="77" cy="307" r="2.5"></circle>
+          <circle cx="113" cy="244" r="3"></circle>
+          <circle cx="1260" cy="278" r="2.5"></circle>
+          <circle cx="1334" cy="205" r="2.5"></circle>
+          <circle cx="1363" cy="310" r="2.5"></circle>
+          <circle cx="1414" cy="272" r="3"></circle>
+        </g>
         <!-- Overlap dashes with a common leading edge. Each pattern repeats
              every 614 units so the inherited offset loops seamlessly. -->
         <g class="dskc-signal" opacity="0" stroke-width="2">
@@ -331,7 +346,7 @@
 
       <!-- Sprint Center: bowed curtain wall, reflected towers and recessed entry. -->
       <g id="dskcArena" class="dskc-art-monument"
-        transform="translate(955 334) scale(1.08) translate(-948 -334)">
+        transform="translate(965 334) scale(1.188) translate(-948 -334)">
         <path id="dskcBowl" d="M847 321Q838 278 857 268C889 247 1007 247 1039 268Q1058 278 1049 321Z"></path>
         <use href="#dskcBowl" fill="url(#dskcGlass)"></use>
         <clipPath id="dskcBowlClip"><use href="#dskcBowl"></use></clipPath>
