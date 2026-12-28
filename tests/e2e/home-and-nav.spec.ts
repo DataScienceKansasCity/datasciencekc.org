@@ -43,6 +43,12 @@ test("home page smoke test", async ({ page }) => {
   await expect(firstPhoto).toHaveAttribute("width", /^\d+$/);
   await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
+  const logos = page.locator(".kc-support-grid a img");
+  await expect(logos).toHaveCount(4);
+  for (const logo of await logos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await logo.evaluate((img: HTMLImageElement) => img.decode());
+  }
   const currentSponsors = page
     .getByRole("heading", { name: /2026–2027 sponsors/i })
     .locator("xpath=following-sibling::ul[1]");

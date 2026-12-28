@@ -94,16 +94,16 @@ Have a project to share or want to help out? Tell the organizers what you have i
 
 ### 2026–2027 sponsors
 
-- [C2FO](https://www.c2fo.com/) — Partner
-- [Burns & McDonnell](https://www.burnsmcd.com/) — Partner
+- [<img src="/img/supporters/c2fo.svg" alt="" loading="lazy">C2FO](https://www.c2fo.com/) — Partner
+- [<img src="/img/supporters/burns.png" alt="" loading="lazy">Burns & McDonnell](https://www.burnsmcd.com/) — Partner
 
 </div>
 <div>
 
 ### Community partners
 
-- [Keystone Colab](https://www.keystonedistrict.org/)
-- [KC Digital Drive](https://www.kcdigitaldrive.org/)
+- [<img src="/img/supporters/keystone.png" alt="" loading="lazy">Keystone Colab](https://www.keystonedistrict.org/)
+- [<img src="/img/supporters/kcdd.png" alt="" loading="lazy">KC Digital Drive](https://www.kcdigitaldrive.org/)
 
 </div>
 </div>
