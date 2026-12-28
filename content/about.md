@@ -12,6 +12,10 @@ showTableOfContents: true
 
 Our mission is to strengthen Kansas City’s data community by connecting people, sharing knowledge, and creating opportunities to learn and grow together.
 
+## Meet the community
+
+{{< youtube JdYqYg-sWLo >}}
+
 ## Our story
 
 Local volunteers have organized Data Science KC since 2013. Today, Aaron Moss, Nathan Smith, and Bradley Dice organize the group. Our meetups bring students, researchers, engineers, analysts, and anyone curious about data into the same room.
@@ -46,7 +50,3 @@ Our speakers bring examples from their own work. We welcome new topics and use a
 - Natural language processing and computer vision
 
 [Propose a talk](mailto:dskc.group@gmail.com?subject=Talk%20proposal) or [see upcoming meetups](/meetup).
-
-## Meet the community
-
-{{< youtube JdYqYg-sWLo >}}
