@@ -132,6 +132,8 @@ Have a project to share or want to help out? Tell the organizers what you have i
 
 ## Local data communities
 
+Kansas City’s data community is stronger when we learn, share, and grow together—so here are other local groups helping people connect around data.
+
 <div class="kc-community-grid">
 <div>
 
