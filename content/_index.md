@@ -94,8 +94,8 @@ Have a project to share or want to help out? Tell the organizers what you have i
 
 ### 2026–2027 sponsors
 
-- [<img class="nozoom" src="/img/supporters/c2fo.svg" alt="" loading="lazy">C2FO](https://www.c2fo.com/) — Partner
-- [<img class="nozoom" src="/img/supporters/burns.png" alt="" loading="lazy">Burns & McDonnell](https://www.burnsmcd.com/) — Partner
+- [<img class="nozoom kc-partner-logo" src="/img/supporters/c2fo.svg" alt="" loading="lazy">C2FO](https://www.c2fo.com/) **Partner**
+- [<img class="nozoom kc-partner-logo" src="/img/supporters/burns.png" alt="" loading="lazy">Burns & McDonnell](https://www.burnsmcd.com/) **Partner**
 - [<img class="nozoom kc-secondary-logo" src="/img/supporters/snowflake.svg" alt="" loading="lazy">Snowflake](https://www.snowflake.com/)
 - [<img class="nozoom kc-secondary-logo" src="/img/supporters/caymus.png" alt="" loading="lazy">Caymus Partners](https://caymus-partners.com/)
 

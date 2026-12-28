@@ -54,12 +54,13 @@ test("home page smoke test", async ({ page }) => {
     .getByRole("heading", { name: /2026–2027 sponsors/i })
     .locator("xpath=following-sibling::ul[1]");
   await expect(currentSponsors.locator("li")).toHaveText([
-    "C2FO — Partner",
-    "Burns & McDonnell — Partner",
+    "C2FO Partner",
+    "Burns & McDonnell Partner",
     "Snowflake",
     "Caymus Partners"
   ]);
   const sponsorLogos = await currentSponsors.locator("img").all();
+  await expect(currentSponsors.locator("strong")).toHaveText(["Partner", "Partner"]);
   const primary = (await sponsorLogos[0].boundingBox())!;
   for (const logo of sponsorLogos.slice(2)) {
     const box = (await logo.boundingBox())!;

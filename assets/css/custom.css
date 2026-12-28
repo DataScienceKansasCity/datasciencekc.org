@@ -722,6 +722,17 @@
   border-radius: .65rem;
   margin-bottom: .5rem;
 }
+.kc-support-grid .kc-partner-logo {
+  height: 5.875rem;
+  padding: .625rem;
+}
+.kc-support-grid li:has(.kc-partner-logo) {
+  font-size: 1rem;
+}
+.kc-support-grid strong {
+  display: block;
+  font-weight: 700;
+}
 .kc-support-grid .kc-secondary-logo {
   width: 75%;
   height: 4rem;
