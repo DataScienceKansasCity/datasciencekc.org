@@ -123,6 +123,8 @@ test("announcements index page loads", async ({ page }) => {
   await page.goto("/posts/");
   await expect(page).toHaveTitle(/Announcements/i);
   await expect(page.locator("main header h1")).toHaveText(/Announcements/i);
+  const season = page.locator("article").filter({ hasText: "Save the Dates" }).first();
+  await expect(season.locator(".article-link__summary")).toContainText("Kansas City’s");
   await expect(
     page.getByRole("link", { name: /Call for Speakers: Startup Showcase \(May 14, 2026\)/i })
   ).toBeVisible();
