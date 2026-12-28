@@ -4,6 +4,14 @@ test("home page smoke test", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle(/Data Science Kansas City/i);
+  for (const size of ["256x256", "any"]) {
+    const icon = page.locator(`link[rel="icon"][sizes="${size}"]`);
+    await icon.evaluate(async (link: HTMLLinkElement) => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+    });
+  }
   // Social share metadata must reference the social card, and the card must
   // actually be served at its published URL. The tags come from the site-wide
   // `images` param, which Hugo's internal SEO templates also use to pick the
