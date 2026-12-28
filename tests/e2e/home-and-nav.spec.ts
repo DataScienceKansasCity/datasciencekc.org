@@ -4,6 +4,14 @@ test("home page smoke test", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle(/Data Science Kansas City/i);
+  for (const size of ["256x256", "any"]) {
+    const icon = page.locator(`link[rel="icon"][sizes="${size}"]`);
+    await icon.evaluate(async (link: HTMLLinkElement) => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+    });
+  }
   // Social share metadata must reference the social card, and the card must
   // actually be served at its published URL. The tags come from the site-wide
   // `images` param, which Hugo's internal SEO templates also use to pick the
@@ -25,16 +33,16 @@ test("home page smoke test", async ({ page }) => {
   const socialCard = await page.request.get("/img/dskc-social.png");
   expect(socialCard.status()).toBe(200);
   await expect(
-    page.getByText("Connecting, Learning, and Growing Together in the Heart of America")
+    page.getByText("Connecting, Learning, and Growing in the Heart of America")
   ).toBeVisible();
-  // The top section (Next Event / Announcements) is intentionally not asserted:
+  // The live Next Event / Announcements section is optional here:
   // it renders only when the live Meetup feed has events or an announcement is
   // unexpired, and either input can be absent with no code change (the feed
   // fetch fails soft to empty; announcements expire by date). The hide-after
   // mechanism keeps deterministic coverage in the 2038-clock test below.
   await expect(page.getByRole("link", { name: "Home" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Announcements" })).toBeVisible();
-  await expect(page.locator('iframe[src*="youtube.com"]')).toBeAttached();
+  await expect(page.getByRole("link", { name: "About", exact: true })).toBeVisible();
   // Home photos live in assets/ and go through Blowfish figure processing:
   // lazy loading, responsive srcset, and intrinsic width/height (CLS).
   const firstPhoto = page.locator("figure img").first();
@@ -43,14 +51,42 @@ test("home page smoke test", async ({ page }) => {
   await expect(firstPhoto).toHaveAttribute("width", /^\d+$/);
   await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
+  const logos = page.locator(".kc-support-grid a img, .kc-community-grid a img");
+  await expect(logos).toHaveCount(9);
+  for (const logo of await logos.all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect(logo).toHaveCSS("cursor", "pointer");
+    await logo.evaluate((img: HTMLImageElement) => img.decode());
+  }
   const currentSponsors = page
-    .getByText("2026-2027 Sponsors:")
+    .getByRole("heading", { name: /2026–2027 sponsors/i })
     .locator("xpath=following-sibling::ul[1]");
   await expect(currentSponsors.locator("li")).toHaveText([
-    "C2FO — Partner",
-    "Burns & McDonnell — Partner"
+    "C2FO Partner",
+    "Burns & McDonnell Partner",
+    "Snowflake",
+    "Caymus Partners"
   ]);
-  await expect(page.getByText("Past sponsors include:")).toBeVisible();
+  const sponsorLogos = await currentSponsors.locator("img").all();
+  await expect(currentSponsors.locator("strong")).toHaveText(["Partner", "Partner"]);
+  const primary = (await sponsorLogos[0].boundingBox())!;
+  for (const logo of sponsorLogos.slice(2)) {
+    const box = (await logo.boundingBox())!;
+    expect(box.y).toBeGreaterThan(primary.y + primary.height);
+    expect(box.width).toBeLessThan(primary.width);
+  }
+  await expect(page.getByRole("heading", { name: "Past sponsors" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Americo" })).toBeVisible();
+
+  const communities = page.locator("#communities");
+  await expect(communities.getByRole("link", { name: "TechKC" })).toHaveAttribute("href", "https://techkc.org/");
+  await expect(communities.getByRole("heading", { name: "Local data communities" })).toBeVisible();
+  await expect(communities.getByRole("link", { name: "KC Data Professionals" })).toHaveAttribute(
+    "href", "https://kcdataprofessionals.org/"
+  );
+  await expect(communities.getByRole("link", { name: "Kansas City Postgres User Group" })).toHaveAttribute(
+    "href", "https://www.meetup.com/kansas-city-postgres-user-group/"
+  );
 
   // The calendar subscribe link lives in the always-visible "Get Involved"
   // section (the Next Event box above it is feed-dependent, so this is the
@@ -67,7 +103,7 @@ test("expired announcement is hidden from the home page", async ({ page }) => {
   await page.goto("http://127.0.0.1:1314/");
 
   await expect(
-    page.getByText("Connecting, Learning, and Growing Together in the Heart of America")
+    page.getByText("Connecting, Learning, and Growing in the Heart of America")
   ).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Announcements" })).toHaveCount(0);
 });
@@ -84,6 +120,7 @@ test("mobile nav opens, shows links, and closes", async ({ page }) => {
 
   await expect(menuWrapper).toHaveCSS("visibility", "visible");
   await expect(menuWrapper.getByRole("link", { name: "Home" })).toBeVisible();
+  await expect(menuWrapper.getByRole("link", { name: "About" })).toBeVisible();
   await expect(menuWrapper.getByRole("link", { name: "Announcements" })).toBeVisible();
 
   await page.getByTestId("mobile-menu-close-button").click();
@@ -94,6 +131,8 @@ test("announcements index page loads", async ({ page }) => {
   await page.goto("/posts/");
   await expect(page).toHaveTitle(/Announcements/i);
   await expect(page.locator("main header h1")).toHaveText(/Announcements/i);
+  const season = page.locator("article").filter({ hasText: "Save the Dates" }).first();
+  await expect(season.locator(".article-link__summary")).toContainText("Kansas City’s");
   await expect(
     page.getByRole("link", { name: /Call for Speakers: Startup Showcase \(May 14, 2026\)/i })
   ).toBeVisible();
@@ -134,4 +173,26 @@ test("university showcase post loads", async ({ page }) => {
   await expect(page.getByText(/Thursday, November 12, 2026 @ 6:00 PM/)).toBeVisible();
   await expect(page.getByText(/different building at Burns & McDonnell than last year/i)).toBeVisible();
   await expect(page.getByText(/submit a presentation idea/i)).toBeVisible();
+});
+
+test("community links lead to the contact section and About page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Featured programs" })).toBeVisible();
+  for (const name of ["University Showcase", "Startup Showcase", "DSKC Social", "Community Days"]) {
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+  }
+  await expect(page.getByRole("link", { name: "Community Days" })).toHaveAttribute(
+    "href", "https://communitydays.info/"
+  );
+  for (const name of ["Propose a talk", "Volunteer", "Sponsor an event"]) {
+    await expect(page.getByRole("link", { name })).toHaveAttribute("href", /^mailto:dskc\.group@gmail\.com/);
+  }
+  await expect(page.locator("#sponsors")).not.toContainText("Interested in partnering");
+  await expect(page.locator("#contact")).toBeVisible();
+  await expect(page.locator("#contact a").first()).toHaveAttribute("href", "mailto:dskc.group@gmail.com");
+  await page.getByRole("link", { name: /About our community/ }).click();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(page.locator("main")).toContainText("Keystone Colab hosts many of our meetups.");
+  await expect(page.getByRole("heading", { name: "Topics we explore" })).toBeVisible();
+  await expect(page.locator('iframe[src*="youtube.com"]')).toBeAttached();
 });

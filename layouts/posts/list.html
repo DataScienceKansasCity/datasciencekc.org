@@ -32,7 +32,7 @@
               {{ partial "article-meta/basic.html" . }}
             </div>
             <div class="article-link__summary prose dark:prose-invert max-w-full mt-1 line-clamp-3">
-              {{ .Params.summary | default (.Plain | truncate 220) }}
+              {{ .Params.summary | default (.Plain | htmlUnescape | truncate 220) }}
             </div>
           </div>
           <div class="px-6 pt-4 pb-2"></div>

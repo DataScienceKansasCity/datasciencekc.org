@@ -1,0 +1,408 @@
+{{/* "Skyline as Data" home hero: dark gradient panel with inline SVG data
+     visualization. Composition rules ("Landmark Portrait" variant):
+       - desktop (lg+): two-column grid — copy left, a decorative "chart
+         card" (rising bars + animated dotted trendline) anchoring the upper
+         right; the chart card is the hero's motion focal point;
+       - the skyline looks north from the south side of downtown.
+         Keep the Kauffman Center, central crowns and Union Station's arches inside
+         the mobile crop. The flanking neighborhoods bleed off the edges;
+       - building outlines use vector-effect="non-scaling-stroke" so they stay
+         a thin, absolute weight at every viewport (the svg is cropped with
+         preserveAspectRatio slice, which would otherwise scale strokes up);
+       - two layers of network edges recede behind the rooftops. The
+         brighter junctions twinkle in the open sky above the buildings.
+     All artwork is decorative (aria-hidden); all copy is real HTML. */}}
+<section class="dskc-hero" aria-labelledby="dskc-hero-heading">
+  <div class="dskc-hero-inner">
+    <div class="dskc-hero-copy">
+      <p class="dskc-hero-kicker">Connecting, Learning, and Growing in the Heart of America</p>
+      <h1 id="dskc-hero-heading" class="dskc-hero-title">Kansas City&rsquo;s meetup for the data community</h1>
+      <p class="dskc-hero-sub">
+        Learn from local experts, share your experiences, and connect with others who love data.
+        Free and open to everyone.
+      </p>
+      <div class="dskc-hero-actions">
+        <a href="/meetup" class="dskc-hero-cta">See upcoming events</a>
+        <a href="/slack" class="dskc-hero-cta dskc-hero-cta-ghost">Join our Slack</a>
+      </div>
+    </div>
+    <div class="dskc-hero-chart" aria-hidden="true">
+      <svg viewBox="0 0 340 210" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dskcPatChart" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle class="dskc-art-skydot" cx="11" cy="11" r="1.4"></circle>
+          </pattern>
+        </defs>
+        <rect x="14" y="14" width="312" height="168" fill="url(#dskcPatChart)"></rect>
+        <g class="dskc-art-gridline" stroke-width="1" stroke-dasharray="2 8">
+          <line x1="14" y1="72" x2="326" y2="72"></line>
+          <line x1="14" y1="126" x2="326" y2="126"></line>
+        </g>
+        <g class="dskc-art-bar" stroke-width="2">
+          <rect x="40" y="128" width="30" height="52"></rect>
+          <rect x="86" y="112" width="30" height="68"></rect>
+          <rect x="132" y="120" width="30" height="60"></rect>
+          <rect x="178" y="92" width="30" height="88"></rect>
+          <rect x="224" y="76" width="30" height="104"></rect>
+          <rect x="270" y="56" width="30" height="124"></rect>
+        </g>
+        <path class="dskc-art-trend dskc-trend-path" d="M55,112 L101,96 L147,104 L193,76 L239,60 L285,40"
+          fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"></path>
+        <g class="dskc-art-node" stroke-width="2">
+          <circle cx="55" cy="112" r="3.5"></circle>
+          <circle cx="101" cy="96" r="3.5"></circle>
+          <circle cx="147" cy="104" r="3.5"></circle>
+          <circle cx="193" cy="76" r="3.5"></circle>
+          <circle cx="239" cy="60" r="3.5"></circle>
+          <circle cx="285" cy="40" r="3.5"></circle>
+        </g>
+        <line class="dskc-art-ground" x1="24" y1="180" x2="316" y2="180" stroke-width="2"></line>
+      </svg>
+    </div>
+  </div>
+  <div class="dskc-hero-skyline" aria-hidden="true">
+    <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Lit and dim observations repeat on a 12-unit lattice. -->
+        <pattern id="dskcPatDot" width="36" height="36" patternUnits="userSpaceOnUse">
+          <rect class="dskc-art-bldg-bg" width="36" height="36"></rect>
+          <g class="dskc-art-win">
+            <!-- Independent phases keep adjacent floors from blinking together. -->
+            <circle class="dskc-window" cx="6" cy="6" r="1.8"></circle>
+            <circle class="dskc-window" style="animation-delay: -2s" cx="18" cy="18" r="1.8"></circle>
+            <circle cx="30" cy="6" r="1.8"></circle>
+            <circle class="dskc-window" style="animation-delay: -4s" cx="30" cy="30" r="1.8"></circle>
+            <g class="dskc-window" style="animation-delay: -1s" opacity=".35">
+              <circle cx="18" cy="6" r="1.5"></circle>
+              <circle cx="6" cy="30" r="1.5"></circle>
+            </g>
+            <g class="dskc-window" style="animation-delay: -3s" opacity=".35">
+              <circle cx="6" cy="18" r="1.5"></circle>
+              <circle cx="30" cy="18" r="1.5"></circle>
+            </g>
+            <circle class="dskc-window" style="animation-delay: -5s" opacity=".35" cx="18" cy="30" r="1.5"></circle>
+          </g>
+        </pattern>
+        <!-- Each marker sits above the center of a histogram bin. -->
+        <marker id="dskcSample" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="5" refY="5">
+          <circle class="dskc-art-node" cx="5" cy="5" r="3.4" stroke-width="1.6"></circle>
+        </marker>
+        <pattern id="dskcSamples" width="8" height="8" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="2.1" fill="var(--dskc-art-node-stroke)"></circle>
+        </pattern>
+        <linearGradient id="dskcGlass" x2="0" y2="1">
+          <stop stop-color="#4be5b0" stop-opacity=".65"></stop>
+          <stop offset="1" stop-color="#10745c" stop-opacity=".4"></stop>
+        </linearGradient>
+        <pattern id="dskcFloors" width="10" height="8" patternUnits="userSpaceOnUse">
+          <path d="M0 0H10" stroke="#adffdf" stroke-opacity=".55" stroke-width="2"></path>
+        </pattern>
+        <pattern id="dskcRoof" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(28)">
+          <path d="M4 0V9" stroke="#b2f7d6" stroke-opacity=".55"></path>
+        </pattern>
+        <!-- Bartle Hall's tapered supports and cable stays, centered on x=0. -->
+        <g id="dskcPylon" class="dskc-art-monument">
+          <path d="M0 176L-42 334 M0 176L42 334" fill="none" opacity=".3"></path>
+          <path d="M-3 170H3L6 334H-6Z"></path>
+          <path d="M-3 170H3L6 334H-6Z" fill="url(#dskcGlass)"></path>
+        </g>
+        <g id="dskcArch" class="dskc-art-monument">
+          <path d="M-5 322V295a18 18 0 0 1 36 0V322" fill="none"></path>
+          <path d="M0 322V295a13 13 0 0 1 26 0V322Z" fill="#05261f"></path>
+          <path d="M0 296H26 M0 312H26 M7 296V322 M13 283V322 M19 296V322" opacity=".48"></path>
+          <path d="M-3 322H29V326H-3Z M2 326V334 M13 326V334 M24 326V334"></path>
+        </g>
+        <g id="dskcWing" class="dskc-art-monument">
+          <path d="M0 334V298H86V334Z"></path>
+          <path d="M0 334V298H18V334 M-2 298H86 M18 302H86"></path>
+          <g stroke="var(--dskc-art-beacon)" stroke-width="5" opacity=".8">
+            <path d="M9 304V326 M41 308V314 M67 320V330" style="vector-effect: none"></path>
+            <path class="dskc-window" d="M28 308V314 M54 320V330 M67 308V314"
+              style="vector-effect: none; animation-delay: -1.5s"></path>
+            <path class="dskc-window" d="M28 320V330 M41 320V330 M54 308V314"
+              style="vector-effect: none; animation-delay: -4.5s"></path>
+          </g>
+        </g>
+        <g id="dskcBars">
+          <path d="M48 334V302H72V334 M82 334V273H106V334 M116 334V287H140V334 M150 334V251H174V334 M184 334V222H208V334 M218 334V241H242V334"></path>
+          <path d="M1164 334V239H1188V334 M1198 334V265H1222V334 M1232 334V225H1256V334 M1266 334V249H1290V334 M1300 334V271H1324V334 M1334 334V259H1358V334 M1368 334V301H1392V334"></path>
+        </g>
+        <!-- Keep the translucent bars clear of both network layers and their pulses. -->
+        <mask id="dskcNetworkMask" maskUnits="userSpaceOnUse" width="1440" height="340" x="0" y="0">
+          <rect width="1440" height="340" fill="white"></rect>
+          <use href="#dskcBars" fill="black" stroke="black"></use>
+        </mask>
+      </defs>
+
+      <path class="dskc-art-gridline" stroke-dasharray="2 10" d="M0 174H1440 M0 228H1440 M0 282H1440"></path>
+      <!-- Two projected meshes. Smaller, fainter nodes drift behind the fixed
+           star positions. Buildings occlude both layers at street level. -->
+      <g class="dskc-network" mask="url(#dskcNetworkMask)" fill="none" stroke="var(--dskc-art-trend)">
+        <g class="dskc-network-back" opacity=".14">
+          <path d="M-20 140L86 115 172 188 298 168 382 112 477 182 558 162 648 110
+                   M-20 230L86 115 114 215 172 188 205 120 298 168 314 228 477 182 527 244 558 162 630 256
+                   M-10 296L45 271 114 215 158 301 172 188 M45 271L86 115 M114 215L298 168 M205 120L86 115 M382 112L558 162
+                   M734 206L801 118 903 164 969 131 1094 125 1196 195 1290 119 1382 173 1460 135
+                   M801 118L846 222 903 164 963 247 1094 125 1150 246 1196 195 1382 173 1420 251
+                   M1150 246L1262 303 1287 266 1365 239 1420 251 1450 308 M1365 239L1382 173 M969 131L963 247 M1094 125L1290 119 M1196 195L1287 266 1382 173"></path>
+          <g fill="var(--dskc-art-trend)" stroke="none">
+            <circle cx="86" cy="115" r="2"></circle>
+            <circle cx="172" cy="188" r="2.5"></circle>
+            <circle cx="298" cy="168" r="2"></circle>
+            <circle cx="477" cy="182" r="2"></circle>
+            <circle cx="801" cy="118" r="2"></circle>
+            <circle cx="903" cy="164" r="2.5"></circle>
+            <circle cx="1094" cy="125" r="2"></circle>
+            <circle cx="1196" cy="195" r="2"></circle>
+            <circle cx="1382" cy="173" r="2.5"></circle>
+          </g>
+        </g>
+        <defs>
+          <path id="dskcRoute" d="M0 202L116 163 205 144 272 120 340 138 432 124 508 132 618 142 648 110
+                 M760 124L846 150 938 116 1008 132 1064 148 1150 165 1252 150 1330 116 1440 189"></path>
+          <path id="dskcWestRoute" d="M205 144L113 244 72 230 24 258 77 307"></path>
+          <path id="dskcEastRoute" d="M1252 150L1334 205 1414 272 1363 310"></path>
+        </defs>
+        <use href="#dskcRoute" opacity=".32"></use>
+        <path opacity=".21" d="M0 128L116 163 72 230 205 144 238 215 340 138 390 208 508 132 530 225 618 142
+                 M116 163L238 215 272 120 M432 124L390 208 530 225 M508 132L648 110
+                 M648 110L696 109 760 124 779 221 846 150 928 226 1008 132 1086 164 1150 165 1212 224 1252 150 1396 220 1440 189
+                 M760 124L938 116 928 226 M1064 148L1086 164 M1150 165L1330 116 1396 220"></path>
+        <!-- Sparse branches descend behind the bars at the edges of the city. -->
+        <g opacity=".24">
+          <use href="#dskcWestRoute"></use>
+          <use href="#dskcEastRoute"></use>
+          <path d="M0 202L24 258 0 316 M77 307L113 244 172 188 M72 230L77 307 M113 244L164 279 238 215
+                   M1212 224L1260 278 1334 205 1396 220 1414 272 1440 248
+                   M1334 205L1363 310 M1414 272L1440 321"></path>
+        </g>
+        <g fill="var(--dskc-art-tw)" stroke="none" opacity=".62">
+          <circle cx="24" cy="258" r="3"></circle>
+          <circle cx="72" cy="230" r="2.5"></circle>
+          <circle cx="77" cy="307" r="2.5"></circle>
+          <circle cx="113" cy="244" r="3"></circle>
+          <circle cx="1260" cy="278" r="2.5"></circle>
+          <circle cx="1334" cy="205" r="2.5"></circle>
+          <circle cx="1363" cy="310" r="2.5"></circle>
+          <circle cx="1414" cy="272" r="3"></circle>
+        </g>
+        <!-- Overlap dashes with a common leading edge. Each pattern repeats
+             every 614 units so the inherited offset loops seamlessly. -->
+        {{/* Phase each branch at its junction on the sky route (61.4 units/sec). */}}
+        {{ range $route, $delay := dict "dskcRoute" "0s" "dskcWestRoute" "-6.525s" "dskcEastRoute" "-1.714s" }}
+        <g class="dskc-signal" opacity="0" stroke-width="2" style="animation-delay: {{ $delay | safeCSS }}">
+          <use href="#{{ $route }}" stroke-dasharray="44 570" opacity=".13"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 10 34 570" opacity=".2"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 20 24 570" opacity=".32"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 30 14 570" opacity=".55"></use>
+          <use href="#{{ $route }}" stroke-dasharray="0 38 6 570" stroke="#edfff8" stroke-width="2.5"></use>
+        </g>
+        {{ end }}
+        <g fill="var(--dskc-art-tw)" stroke="none" opacity=".7">
+          <circle cx="116" cy="163" r="3.5"></circle>
+          <circle cx="205" cy="144" r="2.5"></circle>
+          <circle cx="238" cy="215" r="3"></circle>
+          <circle cx="390" cy="208" r="3"></circle>
+          <circle cx="938" cy="116" r="3.5"></circle>
+          <circle cx="1212" cy="224" r="3"></circle>
+          <circle cx="1396" cy="220" r="3.5"></circle>
+        </g>
+      </g>
+
+      <!-- Distant blocks and two runs of histogram bars. -->
+      <path class="dskc-art-silhouette" opacity=".38"
+        d="M0 334V286H60V257H108V280H178V239H238V272H300V222H356V259H418V203H468V230H505V185H564V215H623V163H678V201H793V179H914V219H961V244H1012V210H1086V248H1124V193H1170V259H1240V235H1300V290H1360V264H1440V334Z"></path>
+      <use href="#dskcBars" class="dskc-art-bar" opacity=".76"></use>
+      <g class="dskc-art-trend" opacity=".85" fill="none" stroke-width="1.5" stroke-dasharray="2 4"
+         marker-start="url(#dskcSample)" marker-mid="url(#dskcSample)" marker-end="url(#dskcSample)">
+        <path d="M60 286L94 257 128 271 162 235 196 206 230 225"></path>
+        <path d="M1176 223L1210 249 1244 209 1278 233 1312 255 1346 243 1380 285"></path>
+      </g>
+
+      <g class="dskc-art-bldg" fill="url(#dskcPatDot)" opacity=".86">
+        <!-- Power & Light: fluted shoulders and a faceted lantern. -->
+        <path d="M540 334V204H552V168H564V156H588V168H600V204H612V334Z"></path>
+        <path d="M564 156L569 133 576 124 583 133 588 156Z" fill="url(#dskcGlass)"></path>
+        <path d="M576 124V156 M564 168V246 M588 168V246 M552 204V252 M600 204V252" fill="none"></path>
+
+        <!-- One Kansas City Place: recessed glass tiers and vertical mullions. -->
+        <path id="dskcPeak" d="M648 334V180H654V144H672V126H720V144H738V180H744V334Z"></path>
+        <use href="#dskcPeak" fill="url(#dskcGlass)"></use>
+        <!-- Lit windows form a small dot plot even when the outer charts crop away. -->
+        <path d="M672 180H720V240H672Z" fill="#10513e" stroke="none"></path>
+        <g class="dskc-plot" fill="url(#dskcSamples)" stroke="none">
+          <path d="M672 240V224H680V208H688V216H696V200H704V184H712V208H720V240Z"></path>
+          <path opacity="0" d="M672 240V208H680V192H688V200H696V224H704V216H712V200H720V240Z"></path>
+          <path opacity="0" d="M672 240V224H680V216H688V192H696V184H704V200H712V224H720V240Z"></path>
+        </g>
+        <path d="M696 126V109 M654 144H738 M648 180H744 M660 180V334 M672 144V334 M720 144V334 M732 180V334" fill="none"></path>
+
+        <!-- Town Pavilion: offset pyramid above a broad banded facade. -->
+        <path d="M780 334V168H828V174H864V334Z"></path>
+        <path d="M780 168L804 146 828 168Z M828 174H864V334H828Z" fill="url(#dskcGlass)"></path>
+        <path d="M804 146V168 M780 180H828V334 M792 180V334" fill="none"></path>
+        <path d="M396 334V228H492V334Z" fill="url(#dskcGlass)"></path>
+        <path d="M396 334V228H492V334Z" fill="url(#dskcFloors)"></path>
+      </g>
+
+      <!-- Faceted glass tower. Stacked dots form a distribution across the windows. -->
+      <g class="dskc-art-monument" opacity=".81">
+        <path d="M880 334V206L892 194H896V186H944V194H948L960 206V334Z"></path>
+        <path d="M880 206L892 194H948L960 206Z M896 206H944V334H896Z" fill="url(#dskcGlass)"></path>
+        <path d="M880 212H960 M888 206V334 M952 206V334 M904 186V194 M936 186V194" fill="none"></path>
+        <g class="dskc-plot" style="--plot-period: 13s" fill="url(#dskcSamples)" stroke="none">
+          <path d="M896 280V256H904V240H912V224H920V216H928V232H936V248H944V280Z"></path>
+          <path opacity="0" d="M896 280V232H904V216H912V232H920V248H928V256H936V240H944V280Z"></path>
+          <path opacity="0" d="M896 280V248H904V256H912V240H920V232H928V216H936V224H944V280Z"></path>
+        </g>
+      </g>
+
+      <!-- City Hall: narrow crown, stepped shoulders and vertical stone piers. -->
+      <g id="dskcCityHall" opacity=".77" class="dskc-art-bldg" fill="url(#dskcPatDot)">
+        <path d="M1032 334V258H1044V228H1056V196H1068V184H1104V196H1116V228H1128V258H1140V334Z"></path>
+        <path d="M1068 184V176H1104V184Z M1068 204H1104V334H1068Z" fill="url(#dskcGlass)"></path>
+        <path d="M1086 176V164 M1056 204H1116 M1056 204V334 M1116 205V334 M1068 204V334
+                 M1080 204V334 M1092 204V334 M1104 204V334 M1044 258V334 M1128 258V334" fill="none"></path>
+      </g>
+
+      <!-- Sky Stations: distinct finials above the two foreground shells. -->
+      <g id="dskcSkyStations" opacity=".83" class="dskc-art-monument">
+        <g transform="translate(270 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-10 163H10L3 170Z M-2 163L-5 155H5L2 163Z"></path>
+        </g>
+        <g transform="translate(320 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-7 165H7L3 170Z M0 165V151" fill="none"></path>
+          <ellipse cx="0" cy="159" rx="6" ry="3" fill="var(--dskc-art-beacon)"></ellipse>
+        </g>
+        <g transform="translate(370 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-8 158H8L3 170Z M-10 158H10 M-6 166H6"></path>
+        </g>
+        <g transform="translate(420 0)">
+          <use href="#dskcPylon"></use>
+          <path d="M-3 170L-6 155H6L3 170Z M0 155V148 M-8 158H8 M-10 162H10 M-7 166H7"></path>
+        </g>
+      </g>
+
+      <!-- Kauffman Center: two sweeping shells share a bowed glass lobby. -->
+      <g id="dskcKauffman" class="dskc-art-monument" stroke-linejoin="round"
+        transform="translate(350 334) scale(.84) translate(-350 -344)">
+        <path d="M222 344Q222 253 287 219H311L364 277Q374 264 382 256Q390 246 401 239H421L435 271L468 290V304L458 344Z"></path>
+        <path d="M246 272Q232 277 224.6 309.9 M251 253Q239 259 232.4 280.3
+                 M260 239Q251 244 245.4 255.3 M272 228Q266 230 260.5 237.5"
+          fill="none" opacity=".8"></path>
+        <!-- The terraced shells flatten onto one continuous glass canopy. -->
+        <path id="dskcShells" d="M287 219H311L316 226H325L332 236H341L351 251H359Q365 262 375 271
+                 H393L382 256H395L389 248H407L401 239H421L427 247H432L440 259H444Q452 278 468 290
+                 L451 291C446 299 420 300 402 293H369C362 303 321 304 299 291L273 290
+                 Q258 284 246 272H264L251 253H269L260 239H279L272 228H292Z"></path>
+        <use href="#dskcShells" fill="url(#dskcGlass)"></use>
+        <clipPath id="dskcShellClip"><use href="#dskcShells"></use></clipPath>
+        <path clip-path="url(#dskcShellClip)" fill="none" opacity=".8"
+          d="M264 272Q280 292 314 307 M269 253Q292 286 336 309 M279 239Q307 282 353 308
+             M292 228Q321 276 369 305 M298 219Q331 274 383 302 M316 226Q346 273 396 300
+             M332 236Q358 275 398 298 M351 251Q373 280 405 296 M375 271Q390 287 421 299
+             M393 271Q409 291 437 304 M395 256Q416 286 451 305 M407 248Q428 279 461 302
+             M411 239Q437 277 469 300 M427 247Q447 280 471 298"></path>
+        <!-- The skylight runs from the shell lips out to the cable-supported eave. -->
+        <path id="dskcSkylight" d="M273 290L299 291C321 304 362 303 369 293H402
+                 C420 300 446 299 451 291L468 290V304Q378 320 288 304Z" fill="url(#dskcGlass)"></path>
+        <clipPath id="dskcSkylightClip"><use href="#dskcSkylight"></use></clipPath>
+        <path clip-path="url(#dskcSkylightClip)" fill="none" opacity=".45"
+          d="M273 296Q370 315 468 296 M280 301Q374 317 468 301
+             M283 290L310 316 M299 290L325 316 M315 290L340 316 M331 290L355 316
+             M347 290L370 316 M363 290L385 316 M379 290L400 316 M395 290L415 316
+             M411 290L430 316 M427 290L445 316 M443 290L460 316 M459 290L475 316"></path>
+        <path id="dskcLobby" d="M273 290L288 304Q378 320 468 304L458 344H273Z"></path>
+        <use href="#dskcLobby" fill="url(#dskcGlass)"></use>
+        <clipPath id="dskcLobbyClip"><use href="#dskcLobby"></use></clipPath>
+        <path clip-path="url(#dskcLobbyClip)" fill="none" opacity=".42"
+          d="M273 310L284 318Q378 331 468 318 M273 327L280 332Q378 338 468 332
+             M289 300L279 344 M304 300L294 344 M319 300L309 344 M334 300L324 344
+             M349 300L339 344 M364 300L354 344 M379 300L369 344 M394 300L384 344
+             M409 300L399 344 M424 300L414 344 M439 300L429 344 M454 300L444 344"></path>
+        <!-- Stays fan out from the bowed eave to the plaza. -->
+        <path id="dskcStays" fill="none" d="M288 304L295 344 M303 306.44L310 344 M318 308.44L325.5 344
+             M333 310L340.5 344 M348 311.11L356 344 M363 311.78L371 344 M378 312L386.5 344
+             M393 311.78L402 344 M408 311.11L417 344 M423 310L432.5 344 M438 308.44L447.5 344
+             M453 306.44L463 344 M468 304L478 344"></path>
+        <path fill="none" stroke-linecap="round" stroke-width="2.6"
+          d="M295 343h0 M310 343h0 M325.5 343h0 M340.5 343h0 M356 343h0 M371 343h0 M386.5 343h0
+             M402 343h0 M417 343h0 M432.5 343h0 M447.5 343h0 M463 343h0 M478 343h0"></path>
+      </g>
+
+      <!-- Union Station: low wings, a ribbed roof and three recessed bays. -->
+      <!-- Only mirror the facades. Both roof planes share the hall's rib direction. -->
+      <g id="dskcUnionStation" transform="translate(20 0)">
+        <g id="dskcWingRoof" class="dskc-art-monument">
+          <path d="M464 298L472 286H794L802 298Z"></path>
+          <path d="M464 298L472 286H794L802 298Z" fill="url(#dskcRoof)"></path>
+        </g>
+        <use href="#dskcWing" x="464"></use>
+        <use href="#dskcWing" transform="translate(802 0) scale(-1 1)"></use>
+        <g class="dskc-art-monument">
+          <path d="M540 334V258L550 242H716L726 258V334Z"></path>
+          <path d="M540 258L550 242H716L726 258Z" fill="url(#dskcRoof)"></path>
+          <path d="M540 264V258H726V264Z M535 264H731V269H535Z"></path>
+          <path d="M540 274H726 M554 274V334 M712 274V334
+                   M603 274V326H611V274 M655 274V326H663V274
+                   M600 326H614V334H600Z M652 326H666V334H652Z"></path>
+          <path d="M544 282H550V302H544Z M716 282H722V302H716Z" fill="url(#dskcGlass)"></path>
+        </g>
+        <g id="dskcStationArches">
+          <use href="#dskcArch" x="568"></use>
+          <use href="#dskcArch" x="620"></use>
+          <use href="#dskcArch" x="672"></use>
+        </g>
+      </g>
+
+      <!-- Sprint Center: bowed curtain wall, reflected towers and recessed entry. -->
+      <g id="dskcArena" class="dskc-art-monument"
+        transform="translate(965 334) scale(1.188) translate(-948 -334)">
+        <path id="dskcBowl" d="M847 321Q838 278 857 268C889 247 1007 247 1039 268Q1058 278 1049 321Z"></path>
+        <use href="#dskcBowl" fill="url(#dskcGlass)"></use>
+        <clipPath id="dskcBowlClip"><use href="#dskcBowl"></use></clipPath>
+        <g clip-path="url(#dskcBowlClip)">
+          <path stroke="none" opacity=".56" d="M842 321V296H858V284H870V290H889V278H902V269H912V283H928V294H944V288H964V282H982V290H998V274H1009V268H1019V281H1030V294H1053V321Z"></path>
+          <g fill="none">
+            <path d="M842 285C865 252 1031 252 1054 285 M842 313Q948 304 1054 313"></path>
+            <path opacity=".52" d="M842 293C873 266 1023 266 1054 293 M842 303Q948 279 1054 303
+              M859 264Q848 284 853 321 M866 262Q857 284 861 321 M875 259Q868 282 871 321
+              M886 256Q880 281 883 321 M899 253Q895 280 897 321 M914 251Q911 280 913 321
+              M930 250Q929 280 930 321 M948 250V321 M966 250Q967 280 966 321
+              M982 251Q985 280 983 321 M997 253Q1001 280 999 321 M1010 256Q1016 281 1013 321
+              M1021 259Q1028 282 1025 321 M1030 262Q1039 284 1035 321 M1037 264Q1048 284 1043 321"></path>
+          </g>
+        </g>
+        <path d="M855 321H1041V334H855Z M844 320Q948 314 1052 320L1049 323H847Z"></path>
+        <path d="M866 323V334 M878 323V334 M890 323V334 M902 323V334 M914 323V334
+                 M926 323V334 M938 323V334 M950 323V334 M962 323V334 M974 323V334
+                 M986 323V334 M998 323V334 M1010 323V334 M1022 323V334 M1034 323V334" opacity=".6"></path>
+      </g>
+      <g class="dskc-art-bldg" fill="url(#dskcPatDot)">
+        <path d="M1104 334V288H1152V276H1200V334Z"></path>
+        <path d="M1104 296H1152V284H1200 M1152 296V334" fill="none"></path>
+      </g>
+
+      <g class="dskc-art-stars" opacity="0.8">
+        <circle class="dskc-tw" cx="272" cy="120" r="2.5"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="340" cy="138" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="432" cy="124" r="2.5"></circle>
+        <circle class="dskc-tw" cx="508" cy="132" r="2.5"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="618" cy="142" r="3"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="648" cy="110" r="2.5"></circle>
+        <circle class="dskc-tw" cx="760" cy="124" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="846" cy="150" r="2.5"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="1008" cy="132" r="2.5"></circle>
+        <circle class="dskc-tw" cx="1064" cy="148" r="3"></circle>
+        <circle class="dskc-tw dskc-tw2" cx="1150" cy="165" r="2.5"></circle>
+        <circle class="dskc-tw dskc-tw3" cx="1252" cy="150" r="2.5"></circle>
+        <circle class="dskc-tw" cx="1330" cy="116" r="2.5"></circle>
+      </g>
+
+      <line class="dskc-art-ground" x1="0" y1="334" x2="1440" y2="334" stroke-width="1.5"></line>
+    </svg>
+  </div>
+</section>

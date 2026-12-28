@@ -79,3 +79,11 @@ enableEmoji = true
       name = "fragmentrefs"
       type = "fragments"
       weight = 10
+
+[mediaTypes."text/calendar"]
+  suffixes = ["ics"]
+
+# Meetup serves an extensionless /ical/ URL. Use the calendar content type
+# even on systems without a registered .ics file association.
+[security.http]
+  mediaTypes = ['^text/calendar$']
