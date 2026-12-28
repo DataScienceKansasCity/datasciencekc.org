@@ -146,9 +146,12 @@ test("skyline keeps the four Sky Stations and downtown landmarks in frame", asyn
       frame: el.getBoundingClientRect().toJSON(),
       landmarks: [
         "#dskcPeak", "#dskcSkyStations", "#dskcKauffman",
-        "#dskcStationArches", "#dskcArena", "#dskcCityHall"
+        "#dskcUnionStation", "#dskcArena", "#dskcCityHall"
       ].map((selector) => el.querySelector(selector)!.getBoundingClientRect().toJSON())
     }));
+    const [, , kauffman, station, arena] = landmarks;
+    expect(kauffman.right).toBeLessThan(station.left);
+    expect(station.right).toBeLessThan(arena.left);
     for (const box of landmarks) {
       expect(box.height).toBeGreaterThan(0);
       expect(box.x).toBeGreaterThan(frame.x);

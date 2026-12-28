@@ -114,7 +114,7 @@
         </g>
         <g id="dskcWing" class="dskc-art-monument">
           <path d="M0 334V298H86V334Z"></path>
-          <path d="M0 334V294H18V334 M-2 294H20 M18 302H86"></path>
+          <path d="M0 334V298H18V334 M-2 298H86 M18 302H86"></path>
           <g stroke="var(--dskc-art-beacon)" stroke-width="5" opacity=".8">
             <path d="M9 304V326 M41 308V314 M67 320V330" style="vector-effect: none"></path>
             <path class="dskc-window" d="M28 308V314 M54 320V330 M67 308V314"
@@ -260,7 +260,16 @@
       <!-- Kauffman Center: the two stepped fans share a bowed glass lobby. -->
       <g id="dskcKauffman" class="dskc-art-monument">
         <path d="M222 334Q222 253 287 219H315V223H326V230H337V240H348V254H359V270H371
-                 Q391 242 409 239H425V244H434V251H442V262H450V275H458L468 292V334Z"></path>
+                 Q391 242 409 239H425V244H434V251H442V262H450V275H458L468 292L458 334Z"></path>
+        <!-- The lobby follows the lower edges of both shells, including the valley. -->
+        <path id="dskcLobby" d="M273 294Q329 316 391 288Q430 311 468 292L458 334H273Z"></path>
+        <use href="#dskcLobby" fill="url(#dskcGlass)"></use>
+        <clipPath id="dskcLobbyClip"><use href="#dskcLobby"></use></clipPath>
+        <path clip-path="url(#dskcLobbyClip)" fill="none" opacity=".7"
+          d="M273 306Q361 325 468 305 M273 320Q367 330 465 319
+             M290 284L280 334 M305 284L295 334 M320 284L310 334 M335 284L325 334
+             M350 284L340 334 M365 284L355 334 M380 284L370 334 M395 284L385 334
+             M410 284L400 334 M425 284L415 334 M440 284L430 334 M455 284L445 334"></path>
         <path d="M287 219H315V223H326V230H337V240H348V254H359V270H371L391 288
                  Q329 316 273 294L246 272H258L248 257H261L254 245H268L263 235H276L273 227H284Z
                  M409 239H425V244H434V251H442V262H450V275H458L468 292
@@ -272,45 +281,54 @@
                  M326 230Q355 272 391 288
                  M395 261Q407 282 430 299 M402 252Q422 283 443 298 M410 245Q434 281 455 296 M421 239L462 294"
           fill="none" opacity=".8"></path>
-        <path d="M273 294Q361 328 468 292L458 334H273Z"></path>
-        <path d="M273 294Q361 328 468 292L458 334H273Z" fill="url(#dskcGlass)"></path>
-        <path d="M273 304Q361 335 465 302 M273 319Q367 339 461 316
-                 M287 299L280 334 M302 303L295 334 M317 306L310 334 M332 308L325 334
-                 M347 310L340 334 M362 310L355 334 M377 310L370 334 M392 309L385 334
-                 M407 308L400 334 M422 305L415 334 M437 301L430 334 M452 297L445 334" fill="none" opacity=".7"></path>
       </g>
 
       <!-- Union Station: low wings, a ribbed roof and three recessed bays. -->
       <!-- Only mirror the facades. Both roof planes share the hall's rib direction. -->
-      <g id="dskcWingRoof" class="dskc-art-monument">
-        <path d="M475 298L470 288H795L800 298Z"></path>
-        <path d="M475 298L470 288H795L800 298Z" fill="url(#dskcRoof)"></path>
+      <g id="dskcUnionStation" transform="translate(20 0)">
+        <g id="dskcWingRoof" class="dskc-art-monument">
+          <path d="M464 298L472 286H794L802 298Z"></path>
+          <path d="M464 298L472 286H794L802 298Z" fill="url(#dskcRoof)"></path>
+        </g>
+        <use href="#dskcWing" x="464"></use>
+        <use href="#dskcWing" transform="translate(802 0) scale(-1 1)"></use>
+        <g class="dskc-art-monument">
+          <path d="M540 334V258L550 242H716L726 258V334Z"></path>
+          <path d="M540 258L550 242H716L726 258Z" fill="url(#dskcRoof)"></path>
+          <path d="M540 264V258H726V264Z M535 264H731V269H535Z"></path>
+          <path d="M540 274H726 M554 274V334 M712 274V334
+                   M603 274V326H611V274 M655 274V326H663V274
+                   M600 326H614V334H600Z M652 326H666V334H652Z"></path>
+          <path d="M544 282H550V302H544Z M716 282H722V302H716Z" fill="url(#dskcGlass)"></path>
+        </g>
+        <g id="dskcStationArches">
+          <use href="#dskcArch" x="568"></use>
+          <use href="#dskcArch" x="620"></use>
+          <use href="#dskcArch" x="672"></use>
+        </g>
       </g>
-      <use href="#dskcWing" x="464"></use>
-      <use href="#dskcWing" transform="translate(802 0) scale(-1 1)"></use>
-      <g class="dskc-art-monument">
-        <path d="M540 334V264L552 242H714L726 264V334Z"></path>
-        <path d="M540 264L552 242H714L726 264Z" fill="url(#dskcRoof)"></path>
-        <path d="M540 264V253H558V258H708V253H726V264Z M535 264H731V269H535Z"></path>
-        <path d="M540 274H726 M554 274V334 M712 274V334
-                 M603 274V326H611V274 M655 274V326H663V274
-                 M600 326H614V334H600Z M652 326H666V334H652Z"></path>
-        <path d="M544 282H550V302H544Z M716 282H722V302H716Z" fill="url(#dskcGlass)"></path>
-      </g>
-      <g id="dskcStationArches">
-        <use href="#dskcArch" x="568"></use>
-        <use href="#dskcArch" x="620"></use>
-        <use href="#dskcArch" x="672"></use>
-      </g>
-      <!-- Downtown arena: a shallow elliptical roof above a triangulated glass bowl. -->
+
+      <!-- Sprint Center: bowed curtain wall, reflected towers and recessed entry. -->
       <g id="dskcArena" class="dskc-art-monument">
-        <path d="M862 334L838 289Q844 266 948 262Q1052 266 1058 289L1034 334Z"></path>
-        <path d="M838 289Q948 268 1058 289L1034 334H862Z" fill="url(#dskcGlass)"></path>
-        <path d="M838 289Q948 308 1058 289 M848 308Q948 326 1048 308 M860 279Q948 259 1036 279"
-          fill="none" opacity=".75"></path>
-        <path d="M838 289L868 326 874 283 900 326 910 280 932 326 948 279 964 326 986 280
-                 996 326 1022 283 1028 326 1058 289" fill="none" opacity=".8"></path>
-        <path d="M858 326H1038V334H858Z"></path>
+        <path id="dskcBowl" d="M847 321Q838 278 857 268C889 247 1007 247 1039 268Q1058 278 1049 321Z"></path>
+        <use href="#dskcBowl" fill="url(#dskcGlass)"></use>
+        <clipPath id="dskcBowlClip"><use href="#dskcBowl"></use></clipPath>
+        <g clip-path="url(#dskcBowlClip)">
+          <path stroke="none" opacity=".56" d="M842 321V296H858V284H870V290H889V278H902V269H912V283H928V294H944V288H964V282H982V290H998V274H1009V268H1019V281H1030V294H1053V321Z"></path>
+          <g fill="none">
+            <path d="M842 285C865 252 1031 252 1054 285 M842 313Q948 304 1054 313"></path>
+            <path opacity=".52" d="M842 293C873 266 1023 266 1054 293 M842 303Q948 279 1054 303
+              M859 264Q848 284 853 321 M866 262Q857 284 861 321 M875 259Q868 282 871 321
+              M886 256Q880 281 883 321 M899 253Q895 280 897 321 M914 251Q911 280 913 321
+              M930 250Q929 280 930 321 M948 250V321 M966 250Q967 280 966 321
+              M982 251Q985 280 983 321 M997 253Q1001 280 999 321 M1010 256Q1016 281 1013 321
+              M1021 259Q1028 282 1025 321 M1030 262Q1039 284 1035 321 M1037 264Q1048 284 1043 321"></path>
+          </g>
+        </g>
+        <path d="M855 321H1041V334H855Z M844 320Q948 314 1052 320L1049 323H847Z"></path>
+        <path d="M866 323V334 M878 323V334 M890 323V334 M902 323V334 M914 323V334
+                 M926 323V334 M938 323V334 M950 323V334 M962 323V334 M974 323V334
+                 M986 323V334 M998 323V334 M1010 323V334 M1022 323V334 M1034 323V334" opacity=".6"></path>
       </g>
       <g class="dskc-art-bldg" fill="url(#dskcPatDot)">
         <path d="M1104 334V288H1152V276H1200V334Z"></path>
