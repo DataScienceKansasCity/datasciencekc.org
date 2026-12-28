@@ -257,10 +257,23 @@
         </g>
       </g>
 
-      <!-- Kauffman Center: the two stepped fans share a bowed glass lobby. -->
-      <g id="dskcKauffman" class="dskc-art-monument">
-        <path d="M222 334Q222 253 287 219H315V223H326V230H337V240H348V254H359V270H371
-                 Q391 242 409 239H425V244H434V251H442V262H450V275H458L468 292L458 334Z"></path>
+      <!-- Kauffman Center: two sweeping shells share a bowed glass lobby. -->
+      <g id="dskcKauffman" class="dskc-art-monument" stroke-linejoin="round">
+        <path d="M222 334Q222 253 287 219L273 294V334Z"></path>
+        <path d="M246 272Q232 277 224.6 303.5 M252 254.4Q240 260 232.4 276.7 M260.8 239.8Q251 245 245.4 253.7"
+          fill="none" opacity=".8"></path>
+        <!-- Clip the ribs to the same curves that draw the roof and its eaves. -->
+        <path id="dskcShells" d="M246 272Q255 234 287 219C327 201 337 246 369 273Q379 282 391 288
+                 Q329 316 273 294Q258 284 246 272Z
+                 M369 273Q391 235 414 239C439 241 448 273 468 292
+                 Q430 311 391 288Q379 282 369 273Z"></path>
+        <use href="#dskcShells" fill="url(#dskcGlass)"></use>
+        <clipPath id="dskcShellClip"><use href="#dskcShells"></use></clipPath>
+        <path clip-path="url(#dskcShellClip)" fill="none" opacity=".8"
+          d="M242 235Q270 282 313 310 M252 221Q289 280 333 311 M264 213Q302 278 350 309
+             M277 209Q319 275 369 306 M290 206Q332 272 383 302 M304 205Q346 269 397 296
+             M370 251Q387 281 423 306 M378 237Q400 277 441 306 M390 230Q415 274 453 304
+             M402 229Q428 271 464 302 M415 229Q441 270 475 301"></path>
         <!-- The lobby follows the lower edges of both shells, including the valley. -->
         <path id="dskcLobby" d="M273 294Q329 316 391 288Q430 311 468 292L458 334H273Z"></path>
         <use href="#dskcLobby" fill="url(#dskcGlass)"></use>
@@ -270,17 +283,6 @@
              M290 284L280 334 M305 284L295 334 M320 284L310 334 M335 284L325 334
              M350 284L340 334 M365 284L355 334 M380 284L370 334 M395 284L385 334
              M410 284L400 334 M425 284L415 334 M440 284L430 334 M455 284L445 334"></path>
-        <path d="M287 219H315V223H326V230H337V240H348V254H359V270H371L391 288
-                 Q329 316 273 294L246 272H258L248 257H261L254 245H268L263 235H276L273 227H284Z
-                 M409 239H425V244H434V251H442V262H450V275H458L468 292
-                 Q430 311 391 288L380 273H390L383 261H395L390 252H402L398 245H410Z" fill="url(#dskcGlass)"></path>
-        <path d="M246 272Q230 278 224 307 M248 257Q238 261 231 280 M254 245Q247 248 242 255
-                 M380 273L375 275 M383 261L379 262
-                 M259 258Q279 285 303 302 M268 245Q294 282 321 303 M277 235Q306 278 339 302
-                 M284 227Q318 276 356 299 M297 219Q329 270 371 295 M310 219Q344 269 384 291
-                 M326 230Q355 272 391 288
-                 M395 261Q407 282 430 299 M402 252Q422 283 443 298 M410 245Q434 281 455 296 M421 239L462 294"
-          fill="none" opacity=".8"></path>
       </g>
 
       <!-- Union Station: low wings, a ribbed roof and three recessed bays. -->
