@@ -47,6 +47,7 @@ test("home page smoke test", async ({ page }) => {
   await expect(logos).toHaveCount(4);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
+    await expect(logo).toHaveCSS("cursor", "pointer");
     await logo.evaluate((img: HTMLImageElement) => img.decode());
   }
   const currentSponsors = page
