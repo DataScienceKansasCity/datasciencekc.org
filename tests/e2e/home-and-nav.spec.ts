@@ -157,8 +157,8 @@ test("community links lead to the contact section and About page", async ({ page
   for (const name of ["Propose a talk", "Volunteer", "Sponsor an event"]) {
     await expect(page.getByRole("link", { name })).toHaveAttribute("href", /^mailto:dskc\.group@gmail\.com/);
   }
-  await page.getByRole("link", { name: "Contact us" }).click();
-  await expect(page.locator("#contact")).toBeInViewport();
+  await expect(page.locator("#sponsors")).not.toContainText("Interested in partnering");
+  await expect(page.locator("#contact")).toBeVisible();
   await expect(page.locator("#contact a").first()).toHaveAttribute("href", "mailto:dskc.group@gmail.com");
   await page.getByRole("link", { name: /About our community/ }).click();
   await expect(page).toHaveURL(/\/about\/$/);

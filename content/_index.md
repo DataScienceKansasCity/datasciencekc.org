@@ -124,8 +124,6 @@ Have a project to share or want to help out? Tell the organizers what you have i
 
 </div>
 
-Interested in partnering with us? [Contact us](#contact).
-
 </section>
 
 <section class="kc-contact" id="contact" tabindex="-1">

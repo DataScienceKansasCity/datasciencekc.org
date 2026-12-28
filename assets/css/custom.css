@@ -696,8 +696,8 @@
 .kc-involve li a:hover {
   background: #175640;
 }
-.kc-support p a {
-  white-space: nowrap;
+.kc-support {
+  margin-bottom: 0;
 }
 .kc-involve figure img {
   aspect-ratio: 4 / 3;
@@ -724,7 +724,7 @@
 }
 .kc-past-sponsors, .kc-contact {
   padding-block: 1.25rem;
-  border-block: 1px solid var(--kc-line);
+  border-top: 1px solid var(--kc-line);
 }
 .kc-past-sponsors ul {
   columns: 3 14rem;
@@ -737,7 +737,6 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: .8rem;
-  border-bottom: 0;
 }
 .kc-contact h2 {
   font-size: 1.25rem;
