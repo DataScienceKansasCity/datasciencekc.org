@@ -149,6 +149,13 @@ Meet data engineers, analysts, and scientists at monthly talks in KC.
 Share tips with local PostgreSQL users at member-led talks.
 
 </div>
+<div>
+
+### [<img class="nozoom" src="/img/communities/techkc.svg" alt="" loading="lazy">TechKC](https://techkc.org/)
+
+Browse local tech groups and find meetups, workshops, and conferences across the Kansas City metro.
+
+</div>
 </div>
 
 </section>

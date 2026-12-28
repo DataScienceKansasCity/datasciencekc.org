@@ -44,7 +44,7 @@ test("home page smoke test", async ({ page }) => {
   await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
   const logos = page.locator(".kc-support-grid a img, .kc-community-grid a img");
-  await expect(logos).toHaveCount(8);
+  await expect(logos).toHaveCount(9);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
     await expect(logo).toHaveCSS("cursor", "pointer");
@@ -71,6 +71,7 @@ test("home page smoke test", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Americo" })).toBeVisible();
 
   const communities = page.locator("#communities");
+  await expect(communities.getByRole("link", { name: "TechKC" })).toHaveAttribute("href", "https://techkc.org/");
   await expect(communities.getByRole("heading", { name: "Local data communities" })).toBeVisible();
   await expect(communities.getByRole("link", { name: "KC Data Professionals" })).toHaveAttribute(
     "href", "https://kcdataprofessionals.org/"

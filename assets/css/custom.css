@@ -744,6 +744,8 @@
   border-top: 1px solid var(--kc-line);
 }
 .kc-community-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
   margin-top: 1rem;
   text-align: center;
 }
