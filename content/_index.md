@@ -73,7 +73,7 @@ Join Kansas City tech meetup groups for two days of talks and conversations abou
 
 [Attend a meetup](/meetup) or {{< meetup-ical-link "subscribe to our event calendar" >}}.
 
-Have a project to share or time to help out? Tell the organizers what you have in mind.
+Have a project to share or want to help out? Tell the organizers what you have in mind.
 
 - [Propose a talk](mailto:dskc.group@gmail.com?subject=Talk%20proposal)
 - [Volunteer](mailto:dskc.group@gmail.com?subject=Volunteering)
