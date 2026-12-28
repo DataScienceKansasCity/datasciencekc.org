@@ -258,13 +258,12 @@
       </g>
 
       <!-- Kauffman Center: two sweeping shells share a bowed glass lobby. -->
-      <g id="dskcKauffman" class="dskc-art-monument" stroke-linejoin="round">
-        <path d="M222 334Q222 253 287 219H311L364 277Q374 264 382 256Q390 246 401 239H421L435 271L468 290L458 334Z"></path>
-        <path d="M246 272Q232 277 224.6 303.5 M251 253Q239 259 232.4 276.7
-                 M260 239Q251 244 245.4 253.7 M272 228Q266 230 260.5 237"
+      <g id="dskcKauffman" class="dskc-art-monument" stroke-linejoin="round" transform="translate(0 -10)">
+        <path d="M222 344Q222 253 287 219H311L364 277Q374 264 382 256Q390 246 401 239H421L435 271L468 290V304L458 344Z"></path>
+        <path d="M246 272Q232 277 224.6 309.9 M251 253Q239 259 232.4 280.3
+                 M260 239Q251 244 245.4 255.3 M272 228Q266 230 260.5 237.5"
           fill="none" opacity=".8"></path>
         <!-- The terraced shells flatten onto one continuous glass canopy. -->
-        <path d="M273 290L370 285L468 290Q370.5 324 273 290Z" fill="url(#dskcGlass)" stroke="none"></path>
         <path id="dskcShells" d="M287 219H311L316 226H325L332 236H341L351 251H359Q365 262 375 271
                  H393L382 256H395L389 248H407L401 239H421L427 247H432L440 259H444Q452 278 468 290
                  L451 291C446 299 420 300 402 293H369C362 303 321 304 299 291L273 290
@@ -277,14 +276,31 @@
              M332 236Q358 275 398 298 M351 251Q373 280 405 296 M375 271Q390 287 421 299
              M393 271Q409 291 437 304 M395 256Q416 286 451 305 M407 248Q428 279 461 302
              M411 239Q437 277 469 300 M427 247Q447 280 471 298"></path>
-        <path id="dskcLobby" d="M273 290Q370.5 324 468 290L458 334H273Z"></path>
+        <!-- The skylight runs from the shell lips out to the cable-supported eave. -->
+        <path id="dskcSkylight" d="M273 290L299 291C321 304 362 303 369 293H402
+                 C420 300 446 299 451 291L468 290V304Q378 320 288 304Z" fill="url(#dskcGlass)"></path>
+        <clipPath id="dskcSkylightClip"><use href="#dskcSkylight"></use></clipPath>
+        <path clip-path="url(#dskcSkylightClip)" fill="none" opacity=".45"
+          d="M273 296Q370 315 468 296 M280 301Q374 317 468 301
+             M283 290L310 316 M299 290L325 316 M315 290L340 316 M331 290L355 316
+             M347 290L370 316 M363 290L385 316 M379 290L400 316 M395 290L415 316
+             M411 290L430 316 M427 290L445 316 M443 290L460 316 M459 290L475 316"></path>
+        <path id="dskcLobby" d="M273 290L288 304Q378 320 468 304L458 344H273Z"></path>
         <use href="#dskcLobby" fill="url(#dskcGlass)"></use>
         <clipPath id="dskcLobbyClip"><use href="#dskcLobby"></use></clipPath>
-        <path clip-path="url(#dskcLobbyClip)" fill="none" opacity=".7"
-          d="M273 307Q370.5 329 468 307 M273 321Q370.5 332 465 321
-             M290 284L280 334 M305 284L295 334 M320 284L310 334 M335 284L325 334
-             M350 284L340 334 M365 284L355 334 M380 284L370 334 M395 284L385 334
-             M410 284L400 334 M425 284L415 334 M440 284L430 334 M455 284L445 334"></path>
+        <path clip-path="url(#dskcLobbyClip)" fill="none" opacity=".42"
+          d="M273 310L284 318Q378 331 468 318 M273 327L280 332Q378 338 468 332
+             M289 300L279 344 M304 300L294 344 M319 300L309 344 M334 300L324 344
+             M349 300L339 344 M364 300L354 344 M379 300L369 344 M394 300L384 344
+             M409 300L399 344 M424 300L414 344 M439 300L429 344 M454 300L444 344"></path>
+        <!-- Stays fan out from the bowed eave to the plaza. -->
+        <path id="dskcStays" fill="none" d="M288 304L295 344 M303 306.44L310 344 M318 308.44L325.5 344
+             M333 310L340.5 344 M348 311.11L356 344 M363 311.78L371 344 M378 312L386.5 344
+             M393 311.78L402 344 M408 311.11L417 344 M423 310L432.5 344 M438 308.44L447.5 344
+             M453 306.44L463 344 M468 304L478 344"></path>
+        <path fill="none" stroke-linecap="round" stroke-width="2.6"
+          d="M295 343h0 M310 343h0 M325.5 343h0 M340.5 343h0 M356 343h0 M371 343h0 M386.5 343h0
+             M402 343h0 M417 343h0 M432.5 343h0 M447.5 343h0 M463 343h0 M478 343h0"></path>
       </g>
 
       <!-- Union Station: low wings, a ribbed roof and three recessed bays. -->
