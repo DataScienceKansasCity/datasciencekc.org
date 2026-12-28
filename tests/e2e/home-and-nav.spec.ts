@@ -43,8 +43,8 @@ test("home page smoke test", async ({ page }) => {
   await expect(firstPhoto).toHaveAttribute("width", /^\d+$/);
   await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
-  const logos = page.locator(".kc-support-grid a img");
-  await expect(logos).toHaveCount(6);
+  const logos = page.locator(".kc-support-grid a img, .kc-community-grid a img");
+  await expect(logos).toHaveCount(8);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
     await expect(logo).toHaveCSS("cursor", "pointer");

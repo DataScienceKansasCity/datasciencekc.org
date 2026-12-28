@@ -745,9 +745,20 @@
 }
 .kc-community-grid {
   margin-top: 1rem;
+  text-align: center;
+}
+.kc-community-grid img {
+  width: min(100%, 18rem);
+  height: 6rem;
+  object-fit: contain;
+  background: white;
+  padding: .625rem;
+  border-radius: .65rem;
+  margin: 0 auto .5rem;
 }
 .kc-community-grid p {
   margin-top: .35rem;
+  text-wrap: balance;
 }
 .kc-past-sponsors ul {
   columns: 3 14rem;

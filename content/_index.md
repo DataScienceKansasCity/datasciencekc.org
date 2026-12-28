@@ -135,14 +135,14 @@ Have a project to share or want to help out? Tell the organizers what you have i
 <div class="kc-community-grid">
 <div>
 
-### [KC Data Professionals](https://kcdataprofessionals.org/)
+### [<img class="nozoom" src="/img/communities/kcdp.png" alt="" loading="lazy">KC Data Professionals](https://kcdataprofessionals.org/)
 
 Meet data engineers, analysts, and scientists at monthly talks in KC.
 
 </div>
 <div>
 
-### [Kansas City Postgres User Group](https://www.meetup.com/kansas-city-postgres-user-group/)
+### [<img class="nozoom" src="/img/communities/pgkc.webp" alt="" loading="lazy">Kansas City Postgres User Group](https://www.meetup.com/kansas-city-postgres-user-group/)
 
 Share tips with local PostgreSQL users at member-led talks.
 
