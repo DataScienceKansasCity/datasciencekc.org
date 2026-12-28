@@ -44,7 +44,7 @@ test("home page smoke test", async ({ page }) => {
   await expect(firstPhoto).toHaveAttribute("height", /^\d+$/);
 
   const logos = page.locator(".kc-support-grid a img");
-  await expect(logos).toHaveCount(4);
+  await expect(logos).toHaveCount(6);
   for (const logo of await logos.all()) {
     await logo.scrollIntoViewIfNeeded();
     await expect(logo).toHaveCSS("cursor", "pointer");
@@ -55,8 +55,17 @@ test("home page smoke test", async ({ page }) => {
     .locator("xpath=following-sibling::ul[1]");
   await expect(currentSponsors.locator("li")).toHaveText([
     "C2FO — Partner",
-    "Burns & McDonnell — Partner"
+    "Burns & McDonnell — Partner",
+    "Snowflake",
+    "Caymus Partners"
   ]);
+  const sponsorLogos = await currentSponsors.locator("img").all();
+  const primary = (await sponsorLogos[0].boundingBox())!;
+  for (const logo of sponsorLogos.slice(2)) {
+    const box = (await logo.boundingBox())!;
+    expect(box.y).toBeGreaterThan(primary.y + primary.height);
+    expect(box.width).toBeLessThan(primary.width);
+  }
   await expect(page.getByRole("heading", { name: "Past sponsors" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Americo" })).toBeVisible();
 

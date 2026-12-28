@@ -722,6 +722,12 @@
   border-radius: .65rem;
   margin-bottom: .5rem;
 }
+.kc-support-grid .kc-secondary-logo {
+  width: 75%;
+  height: 4rem;
+  margin-inline: auto;
+  padding: .625rem;
+}
 .kc-past-sponsors, .kc-communities, .kc-contact {
   padding-block: 1.25rem;
   border-top: 1px solid var(--kc-line);
