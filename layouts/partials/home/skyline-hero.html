@@ -259,21 +259,23 @@
 
       <!-- Kauffman Center: two sweeping shells share a bowed glass lobby. -->
       <g id="dskcKauffman" class="dskc-art-monument" stroke-linejoin="round">
-        <path d="M222 334Q222 253 287 219L273 294V334Z"></path>
-        <path d="M246 272Q232 277 224.6 303.5 M252 254.4Q240 260 232.4 276.7 M260.8 239.8Q251 245 245.4 253.7"
+        <path d="M222 334Q222 253 287 219H311L364 277Q374 264 382 256Q390 246 399 241Q407 239 414 239H423L468 292L458 334Z"></path>
+        <path d="M246 272Q232 277 224.6 303.5 M251 253Q239 259 232.4 276.7
+                 M260 239Q251 244 245.4 253.7 M272 228Q266 230 260.5 237"
           fill="none" opacity=".8"></path>
-        <!-- Clip the ribs to the same curves that draw the roof and its eaves. -->
-        <path id="dskcShells" d="M246 272Q255 234 287 219C327 201 337 246 369 273Q379 282 391 288
-                 Q329 316 273 294Q258 284 246 272Z
-                 M369 273Q391 235 414 239C439 241 448 273 468 292
-                 Q430 311 391 288Q379 282 369 273Z"></path>
+        <!-- Each setback follows the slope of its rib. Both fans meet at the valley. -->
+        <path id="dskcShells" d="M287 219H311L316 226H325L332 236H341L351 251H359Q372 274 391 288
+                 Q329 316 273 294Q258 284 246 272H264L251 253H269L260 239H279L272 228H292Z
+                 M382 256H395L389 248H405L399 241Q407 239 414 239H423L429 247H437L446 260H453
+                 Q459 278 468 292Q430 311 391 288Q381.5 281 373.5 271.75H393Z"></path>
         <use href="#dskcShells" fill="url(#dskcGlass)"></use>
         <clipPath id="dskcShellClip"><use href="#dskcShells"></use></clipPath>
         <path clip-path="url(#dskcShellClip)" fill="none" opacity=".8"
-          d="M242 235Q270 282 313 310 M252 221Q289 280 333 311 M264 213Q302 278 350 309
-             M277 209Q319 275 369 306 M290 206Q332 272 383 302 M304 205Q346 269 397 296
-             M370 251Q387 281 423 306 M378 237Q400 277 441 306 M390 230Q415 274 453 304
-             M402 229Q428 271 464 302 M415 229Q441 270 475 301"></path>
+          d="M264 272Q280 292 310 309 M269 253Q292 286 329 310 M279 239Q307 282 347 308
+             M292 228Q321 276 363 305 M298 219Q331 274 377 300 M316 226Q346 273 386 298
+             M332 236Q354 274 390 294 M351 251Q365 275 390 290
+             M393 271.75Q405 288 426 303 M395 256Q413 281 443 305 M405 248Q425 278 456 302
+             M412 239Q438 277 467 300 M429 247Q450 279 472 298"></path>
         <!-- The lobby follows the lower edges of both shells, including the valley. -->
         <path id="dskcLobby" d="M273 294Q329 316 391 288Q430 311 468 292L458 334H273Z"></path>
         <use href="#dskcLobby" fill="url(#dskcGlass)"></use>
