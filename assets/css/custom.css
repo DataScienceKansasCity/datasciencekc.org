@@ -493,11 +493,11 @@
   }
 }
 
-/* Clip only the navigation copy of the square brand asset. */
+/* Center on the green disc at (199, 200) and inset the crop to avoid navy bleed when scaled. */
 .main-menu img.logo {
   width: 3.5rem;
   height: 3.5rem;
-  clip-path: circle(43.8%);
+  clip-path: circle(42% at 49.75% 50%);
 }
 
 .kc-home {
